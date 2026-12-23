@@ -533,6 +533,85 @@ section#signup.page {
   .auth-side { display: none; }
  .auth-main { padding: 1.75rem 1.35rem; }
 }
+    /* 2026 Holiday / Year-in-Review Promo Banner (FxPro-inspired) */
+.promo-2026 {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 75% 30%, rgba(220, 38, 38, 0.35), transparent 50%),
+              linear-gradient(135deg, #090d16 0%, #1a0b12 55%, #071426 100%);
+  color: #fff;
+  padding: 4.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.promo-2026-bg {
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(8rem, 22vw, 18rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+  color: rgba(220, 38, 38, 0.14);
+  pointer-events: none;
+  user-select: none;
+}
+.promo-2026-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  text-align: center;
+}
+.promo-pill {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fca5a5;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1.25rem;
+}
+.promo-2026 h2 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0 auto 0.75rem;
+  max-width: 40rem;
+}
+.promo-2026 h2 span {
+  background: #2563eb;
+  padding: 0.05em 0.3em;
+  border-radius: 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.promo-2026 p {
+  font-size: 1.15rem;
+  color: #e2e8f0;
+  margin: 0 auto 2rem;
+  max-width: 34rem;
+}
+.promo-2026-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+}
+.promo-btn-blue {
+  background: #2563eb;
+  color: #fff;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+}
+.promo-btn-blue:hover { background: #1d4ed8; }
 </style>
 </head>
 <body>
@@ -621,7 +700,19 @@ section#signup.page {
         </div>
       </div>
     </div>
-
+<!-- 2026 Holiday / Year-in-Review Promo Banner -->
+<div class="promo-2026" aria-label="BitBud 2026 Highlights">
+  <div class="promo-2026-bg" aria-hidden="true">26</div>
+  <div class="promo-2026-inner">
+    <span class="promo-pill">2026 · Year-End Special</span>
+    <h2><span>Another Year of Investing Like a Pro!</span></h2>
+    <p>Explore BitBud's 2026 milestones, compare all 5 investment plans, and get started in minutes.</p>
+    <div class="promo-2026-ctas">
+      <a class="btn promo-btn-blue" href="#signup">Get Started</a>
+      <a class="btn btn-outline" href="#plans">Explore Plans</a>
+    </div>
+  </div>
+</div>
     <!-- Feature Highlights Grid -->
     <div class="band">
       <div class="w">
