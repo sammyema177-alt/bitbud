@@ -130,410 +130,68 @@
     section.page.on { display: block; }
     section#home.page { padding-block: 0; }
 
-    /* Hero (FxPro-inspired dark banner) */
-    .hero-wrap {
-      background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.22), transparent 45%), var(--navy);
-      color: #fff;
-      padding: 4.5rem 0 4rem;
-    }
-    .hero {
-      display: grid;
-      gap: 2.5rem;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-      align-items: center;
-    }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.15);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
-    h1 {
-      font-size: clamp(2.1rem, 5.2vw, 3.6rem);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin: 0 0 1rem;
-      font-weight: 800;
-    }
-    .hero p.lead {
-      font-size: 1.1rem;
-      color: #cbd5e1;
-      max-width: 34rem;
-      margin: 0 0 1.75rem;
-    }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .track {
-      background: var(--navy-card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      list-style: none;
-      margin: 0;
-    }
-    .track li {
-      border-left: 2px solid var(--g);
-      padding: 0 0 1.15rem 1.25rem;
-      position: relative;
-      font-weight: 600;
-    }
-    .track li::before {
-      content: "";
-      position: absolute;
-      left: -7px;
-      top: 0.4rem;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--g);
-    }
-    .track li:last-child { border-color: transparent; padding-bottom: 0; }
-    .track small { display: block; color: #94a3b8; font-weight: 400; margin-top: 0.15rem; }
-
-    /* Live Ticker Strip */
-    .ticker-band {
-      background: var(--bg-alt);
-      border-bottom: 1px solid var(--line);
-      padding: 1.25rem 0;
-    }
-    .ticker-tabs {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.9rem;
-      flex-wrap: wrap;
-    }
-    .ticker-tab {
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.3rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--mute);
-    }
-    .ticker-tab.active {
-      border-color: var(--g);
-      color: var(--ink);
-      background: rgba(16, 185, 129, 0.1);
-    }
-    .ticker-status { margin-left: auto; font-size: 0.78rem; color: var(--mute); }
-    .ticker-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 0.85rem;
-    }
-    .ticker-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 0.65rem 0.9rem 0.65rem 1.1rem;
-      box-shadow: var(--shadow);
-    }
-    .ticker-left { display: flex; align-items: center; gap: 0.65rem; }
-    .ticker-arrow {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      font-weight: 800;
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--g);
-    }
-    .ticker-arrow.down { background: rgba(239, 68, 68, 0.15); color: var(--red); }
-    .ticker-sym { font-weight: 800; font-size: 0.95rem; line-height: 1.2; }
-    .ticker-price { font-size: 0.82rem; color: var(--mute); font-variant-numeric: tabular-nums; }
-    .ticker-btn {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--g-hover);
-      text-decoration: none;
-    }
-    .ticker-btn:hover { background: var(--g); color: var(--on-g); }
-
-    /* Home Content Bands */
-    .band { padding: 3.5rem 0; }
-    .band.alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .band-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem; }
-    .band-head h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -0.02em; }
-    .band-head p { margin: 0.35rem 0 0; color: var(--mute); }
-
-    /* Feature Grid */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.25rem;
-    }
-    .feat-card {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 1.35rem;
-    }
-    .feat-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--g); }
-    .feat-val { font-size: 1.55rem; font-weight: 800; margin: 0.2rem 0 0.4rem; }
-    .feat-desc { margin: 0; font-size: 0.9rem; color: var(--mute); }
-
-    /* Investment Plans Cards */
-    .plan-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.25rem;
-      margin: 1rem 0 2rem;
-    }
-    .plan-card {
-      display: flex;
-      flex-direction: column;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      box-shadow: var(--shadow);
-      transition: transform 0.15s, border-color 0.15s;
-    }
-    .plan-card:hover { transform: translateY(-3px); border-color: var(--g); }
-    .plan-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
-    .plan-name { font-size: 1.2rem; font-weight: 800; margin: 0; }
-    .plan-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--g-hover);
-    }
-    .plan-desc { color: var(--mute); font-size: 0.92rem; margin: 0 0 1rem; }
-    .plan-specs {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 1.25rem;
-      border-top: 1px solid var(--line);
-      font-size: 0.88rem;
-    }
-    .plan-specs li {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.45rem 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .plan-specs span { color: var(--mute); }
-    .plan-specs strong { text-align: right; }
-    .plan-card .btn { margin-top: auto; width: 100%; }
-
-    /* Shared Lists / Accordions / Forms */
-    h2 { font-size: 1.45rem; margin: 2rem 0 0.75rem; }
-    p { max-width: 44rem; }
-    dl {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-      gap: 0 2rem;
-      margin: 0;
-    }
-    dl div { border-top: 1px solid var(--line); padding: 1rem 0; }
-    dt { font-weight: 700; }
-    dd { margin: 0.2rem 0 0; color: var(--mute); }
-    details { border-bottom: 1px solid var(--line); padding: 0.95rem 0; }
-    summary { cursor: pointer; font-weight: 600; }
-    .note { background: var(--bg-alt); border-left: 4px solid var(--g); padding: 0.9rem 1.15rem; border-radius: 6px; }
-    form { display: grid; gap: 0.85rem; max-width: 28rem; }
-    label { display: grid; gap: 0.3rem; font-weight: 600; font-size: 0.92rem; }
-    input, select {
-      font: inherit;
-      padding: 0.6rem 0.75rem;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--bg);
-      color: var(--ink);
-    }
-    .form-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-
-    /* Footer */
-    footer {
-      background: var(--navy);
-      color: #cbd5e1;
-      padding: 3rem 0 2rem;
-      font-size: 0.86rem;
-    }
-    .footer-cols {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1.75rem;
-      margin-bottom: 2rem;
-    }
-    .footer-cols h3 { color: #fff; font-size: 0.95rem; margin: 0 0 0.75rem; }
-    .footer-cols a { display: block; color: #94a3b8; text-decoration: none; margin-bottom: 0.4rem; }
-    .footer-cols a:hover { color: var(--g); }
-    .footer-legal {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding-top: 1.25rem;
-      color: #94a3b8;
-      font-size: 0.8rem;
-    }
-    .footer-legal strong { color: #fff; }
-  /* Split-screen Registration Card (FxPro-inspired) */
-section#signup.page {
-  background: var(--bg-alt);
-  padding: 2.5rem 1rem 4rem;
-}
-.auth-modal {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.85fr) 1.35fr;
-  max-width: 54rem;
-  margin: 0 auto;
-  background: var(--bg);
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  box-shadow: 0 20px 50px rgba(7, 20, 38, 0.14);
-}
-.auth-side {
-  background: linear-gradient(160deg, var(--navy) 0%, #0d2b4e 100%);
-  color: #fff;
-  padding: 2.5rem 2rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1.5rem;
-}
-.auth-stat-val {
-  font-size: 1.6rem;
-  font-weight: 800;
-  font-style: italic;
-  color: var(--g);
-  line-height: 1.1;
-}
-.auth-stat-lbl {
-  font-size: 0.9rem;
-  color: #cbd5e1;
-  margin-top: 0.2rem;
-}
-.auth-main {
-  padding: 2.25rem 2.5rem;
+  /* Unified Animated Hero (Merged Hero + 2027 Banner) */
+.hero-wrap {
   position: relative;
+  overflow: hidden;
+  background: linear-gradient(-45deg, #071426, #0d2b4e, #063d2d, #071426);
+  background-size: 300% 300%;
+  animation: bitbudGradient 12s ease infinite;
+  color: #fff;
+  padding: 4.5rem 0 4rem;
 }
-.auth-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.25rem;
-}
-.auth-brand {
-  font-weight: 800;
-  font-size: 1.25rem;
-  color: var(--ink);
-  text-decoration: none;
-}
-.auth-brand::after {
+.hero-wrap::before,
+.hero-wrap::after {
   content: "";
-  display: inline-block;
-  width: 0.42em;
-  height: 0.42em;
-  border-radius: 50%;
-  background: var(--g);
-  margin-left: 0.15em;
-}
-.auth-close {
-  text-decoration: none;
-  font-size: 1.5rem;
-  line-height: 1;
-  color: var(--mute);
-}
-.auth-close:hover { color: var(--ink); }
-.auth-main h1 {
-  font-size: 1.65rem;
-  margin: 0 0 0.75rem;
-  letter-spacing: -0.02em;
-}
-#authmsg {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--g-hover);
-  margin: 0 0 1rem;
-  min-height: 1.2em;
-}
-.auth-main form { max-width: 100%; gap: 0.95rem; }
-.auth-field label {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--mute);
-  margin-bottom: 0.25rem;
-  display: block;
-}
-.auth-field input, .auth-field select {
-  width: 100%;
-  padding: 0.75rem 0.9rem;
-  background: var(--bg-alt);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  font-size: 0.95rem;
-}
-.pw-wrap { position: relative; }
-.pw-wrap input { padding-right: 2.75rem; }
-.pw-toggle {
   position: absolute;
-  right: 0.65rem;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: 0;
-  cursor: pointer;
-  color: var(--mute);
-  font-size: 1rem;
+  border-radius: 50%;
+  filter: blur(65px);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: floatOrb 10s ease-in-out infinite alternate;
 }
-.pw-hint { font-size: 0.78rem; color: var(--mute); margin: 0.25rem 0 0; }
-.auth-submit { width: 100%; padding: 0.85rem; font-size: 0.98rem; margin-top: 0.25rem; }
-.auth-google {
-  width: 100%;
-  background: var(--bg-alt);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  margin-top: 0.25rem;
+.hero-wrap::before {
+  width: 340px;
+  height: 340px;
+  background: #10b981;
+  top: -90px;
+  left: -60px;
 }
-.auth-google:hover { background: var(--line); }
-.auth-divider {
-  text-align: center;
-  font-size: 0.8rem;
-  color: var(--mute);
-  margin: 0.5rem 0;
+.hero-wrap::after {
+  width: 400px;
+  height: 400px;
+  background: #0ea5e9;
+  bottom: -110px;
+  right: -80px;
+  animation-duration: 14s;
+  animation-direction: alternate-reverse;
 }
-.auth-switch {
-  font-size: 0.88rem;
-  margin: 1rem 0 0.35rem;
-  color: var(--mute);
+.hero-wrap .hero {
+  position: relative;
+  z-index: 2;
 }
-.auth-switch button {
-  background: none;
-  border: 0;
-  padding: 0;
-  color: var(--ink);
-  font-weight: 700;
-  text-decoration: underline;
-  cursor: pointer;
-  font: inherit;
+.hero-wm {
+  position: absolute;
+  right: 4%;
+  bottom: -1rem;
+  font-size: clamp(7rem, 18vw, 13rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+  color: rgba(16, 185, 129, 0.08);
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
 }
-.auth-terms { font-size: 0.8rem; color: var(--mute); margin: 0; }
-@media (max-width: 720px) {
-  .auth-modal { grid-template-columns: 1fr; }
-  .auth-side { display: none; }
- .auth-main { padding: 1.75rem 1.35rem; }
+@keyframes bitbudGradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
- 
+@keyframes floatOrb {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(60px, 40px) scale(1.18); }
+}
 </style>
 </head>
 <body>
@@ -559,26 +217,26 @@ section#signup.page {
 <main>
   <!-- HOME (FxPro-style scrolling landing page) -->
   <section id="home" class="page">
-    <div class="hero-wrap">
-      <div class="w hero">
-        <div>
-          <span class="hero-badge">Structured Crypto Investing</span>
-          <h1>Trade &amp; Invest in Crypto Like a Pro</h1>
-          <p class="lead">Transparent investment plans, clear fee schedules, and real-time BTC, ETH, and USDC market pricing—built for clarity.</p>
-          <div class="hero-ctas">
-            <a class="btn" href="#signup">Get started</a>
-            <a class="btn btn-outline" href="#plans">View Plans</a>
-          </div>
-        </div>
-        <ol class="track" aria-label="How a deposit reaches your dashboard">
-          <li>Create &amp; verify your account<small>Quick email or Google sign-in</small></li>
-          <li>Choose a plan &amp; review terms<small>Limits, coins, and duration upfront</small></li>
-          <li>Track live crypto markets<small>BTC, ETH &amp; USDC price updates</small></li>
-          <li>Manage everything in one place<small>Clear balances and withdrawal terms</small></li>
-        </ol>
+   <div class="hero-wrap">
+  <div class="hero-wm" aria-hidden="true">27</div>
+  <div class="w hero">
+    <div>
+      <span class="hero-badge">2027 · New Year Special</span>
+      <h1>Another Year of Investing Like a Pro!</h1>
+      <p class="lead">Explore BitBud's 2027 milestones, compare all 5 investment plans, and get started in minutes.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#signup">Get Started</a>
+        <a class="btn btn-outline" href="#plans">View Plans</a>
       </div>
     </div>
-
+    <ol class="track" aria-label="How a deposit reaches your dashboard">
+      <li>Create &amp; verify your account<small>Quick email or Google sign-in</small></li>
+      <li>Choose a plan &amp; review terms<small>Limits, coins, and duration upfront</small></li>
+      <li>Track live crypto markets<small>BTC, ETH &amp; USDC price updates</small></li>
+      <li>Manage everything in one place<small>Clear balances and withdrawal terms</small></li>
+    </ol>
+  </div>
+</div>
     <!-- Live BTC / ETH / USDC Price Ticker -->
     <div class="ticker-band">
       <div class="w">
