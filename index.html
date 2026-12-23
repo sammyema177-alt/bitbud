@@ -533,125 +533,7 @@ section#signup.page {
   .auth-side { display: none; }
  .auth-main { padding: 1.75rem 1.35rem; }
 }
- /* 2027 Promo Banner with Smooth Animated Moving Background */
-.promo-2027 {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(-45deg, #071426, #0d2b4e, #063d2d, #071426);
-  background-size: 300% 300%;
-  animation: bitbudGradient 12s ease infinite;
-  color: #fff;
-  padding: 4rem 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* Moving glowing orbs */
-.promo-2027::before,
-.promo-2027::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(60px);
-  opacity: 0.35;
-  pointer-events: none;
-  animation: floatOrb 10s ease-in-out infinite alternate;
-}
-.promo-2027::before {
-  width: 320px;
-  height: 320px;
-  background: #10b981;
-  top: -80px;
-  left: -60px;
-}
-.promo-2027::after {
-  width: 380px;
-  height: 380px;
-  background: #0ea5e9;
-  bottom: -100px;
-  right: -80px;
-  animation-duration: 14s;
-  animation-direction: alternate-reverse;
-}
-
-@keyframes bitbudGradient {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-@keyframes floatOrb {
-  0%   { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(60px, 40px) scale(1.18); }
-}
-
-.promo-2027-bg {
-  position: absolute;
-  right: 5%;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: clamp(7rem, 18vw, 13rem);
-  font-weight: 900;
-  letter-spacing: -0.05em;
-  line-height: 0.9;
-  color: rgba(16, 185, 129, 0.1);
-  pointer-events: none;
-  user-select: none;
-  z-index: 1;
-}
-.promo-2027-inner {
-  position: relative;
-  z-index: 2;
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 0 1.25rem;
-  text-align: center;
-}
-.promo-pill {
-  display: inline-block;
-  background: rgba(16, 185, 129, 0.16);
-  border: 1px solid rgba(16, 185, 129, 0.4);
-  color: #6ee7b7;
-  padding: 0.25rem 0.85rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 1rem;
-}
-.promo-2027 h2 {
-  font-size: clamp(1.85rem, 4.2vw, 2.8rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  margin: 0 auto 0.75rem;
-  max-width: 38rem;
-  color: #fff;
-}
-.promo-2027 h2 span {
-  background: none;
-  padding: 0;
-  color: #fff;
-}
-.promo-2027 p {
-  font-size: 1.05rem;
-  color: #cbd5e1;
-  margin: 0 auto 1.65rem;
-  max-width: 34rem;
-}
-.promo-2027-ctas {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.85rem;
-}
-.promo-btn-blue {
-  background: var(--g);
-  color: var(--on-g);
-  padding: 0.75rem 1.85rem;
-  font-size: 0.96rem;
-}
-.promo-btn-blue:hover { background: var(--g-hover); }
+ 
 </style>
 </head>
 <body>
@@ -739,18 +621,6 @@ section#signup.page {
           </div>
         </div>
       </div>
-    </div>
-<!-- 2027 Holiday / Year-in-Review Promo Banner -->
-<div class="promo-2027" aria-label="BitBud 2027 Highlights">
-  <div class="promo-2027-bg" aria-hidden="true">27</div>
-  <div class="promo-2027-inner">
-    <span class="promo-pill">2027 · New Year Special</span>
-    <h2><span>Another Year of Investing Like a Pro!</span></h2>
-    <p>Explore BitBud's 2027 milestones, compare all 5 investment plans, and get started in minutes.</p>
-    <div class="promo-2027-ctas">
-      <a class="btn promo-btn-blue" href="#signup">Get Started</a>
-    </div>
-  </div>
 </div>
     <!-- Feature Highlights Grid -->
     <div class="band">
