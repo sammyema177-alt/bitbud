@@ -1,206 +1,878 @@
 <!doctype html>
 <html lang="en-US">
 <head>
-<meta charset="utf-8">
-<title>BitBud</title>
-<meta name="claude:search" content="Preview of the public pages for BitBud, a beginner-friendly US crypto investing website. Visitors browse markets, how it works, fees, security, FAQ and legal drafts. Navy and white with emerald green; accounts and deposits are not yet open.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--bg:#fff;--ink:#0b1f3a;--mute:#4a5a73;--line:#d8dee9;--soft:#f2f5f9;--g:#10b981;--on:#062b1f;--navy:#0b1f3a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#08162b;--ink:#eef3fb;--mute:#a9b7ce;--line:#253a5c;--soft:#10233f}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#08162b;--ink:#eef3fb;--mute:#a9b7ce;--line:#253a5c;--soft:#10233f}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
-.w{max-width:64rem;margin:auto;padding:0 1.25rem}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-header{border-bottom:1px solid var(--line)}
-header .w{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.1rem;padding-block:.8rem}
-.logo{font-weight:800;font-size:1.35rem;text-decoration:none;margin-right:auto}
-.logo::after{content:"";display:inline-block;width:.45em;height:.45em;border-radius:50%;background:var(--g);margin-left:.15em}
-nav{display:flex;flex-wrap:wrap;gap:.25rem 1rem}
-nav a{text-decoration:none;color:var(--mute);font-size:.93rem}
-nav a[aria-current]{color:var(--ink);font-weight:600;border-bottom:2px solid var(--g)}
-.btn{display:inline-block;background:var(--g);color:var(--on);padding:.65rem 1.15rem;border-radius:6px;font-weight:600;text-decoration:none}
-h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.08;letter-spacing:-.025em;margin:0 0 1rem;font-weight:800}
-h2{font-size:1.4rem;margin:2.5rem 0 .75rem}
-p{max-width:40rem}
-section{display:none;padding-block:2.75rem;min-height:60vh}
-section.on{display:block}
-.hero{display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));align-items:center}
-.track{background:var(--navy);color:#fff;border-radius:14px;padding:1.5rem;list-style:none;margin:0}
-.track li{border-left:2px solid var(--g);padding:0 0 1.1rem 1.1rem;position:relative}
-.track li::before{content:"";position:absolute;left:-7px;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--g)}
-.track li:last-child{border-color:transparent;padding-bottom:0}
-.track small{display:block;color:#b8c6dd}
-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:0 2rem;margin:0}
-dl div{border-top:1px solid var(--line);padding:1rem 0}
-dt{font-weight:600}dd{margin:0;color:var(--mute)}
-details{border-bottom:1px solid var(--line);padding:.9rem 0}summary{cursor:pointer;font-weight:600}
-.note{background:var(--soft);border-left:4px solid var(--g);padding:.9rem 1.1rem}
-footer{border-top:1px solid var(--line);background:var(--soft);color:var(--mute);font-size:.8rem;padding:1.5rem 0}
-footer .w{display:flex;flex-direction:column;gap:.75rem}
-footer nav{gap:.5rem 1.25rem}
-footer nav a{color:var(--ink);font-size:inherit;font-weight:600}
-footer nav a:hover{color:var(--g);text-decoration:underline}
-footer p{margin:0}
-footer strong{color:var(--ink)}
-form{display:grid;gap:.75rem;max-width:28rem}label{display:grid;font-weight:600}input,select{font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}[hidden]{display:none!important}
-</style>
+  <meta charset="utf-8">
+  <title>BitBud — Crypto Investing Made Clear</title>
+  <meta name="description" content="Explore crypto markets, transparent fees, and structured investment plans with BitBud.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --bg-alt: #f4f6fa;
+      --ink: #0b1f3a;
+      --mute: #52627a;
+      --line: #e2e8f0;
+      --navy: #071426;
+      --navy-card: #0e223d;
+      --g: #10b981;
+      --g-hover: #059669;
+      --on-g: #042419;
+      --red: #ef4444;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(7, 20, 38, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #071426;
+        --bg-alt: #0b1d35;
+        --ink: #f1f5f9;
+        --mute: #9fb0c9;
+        --line: #1e3352;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .w { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+    a { color: inherit; }
+    [hidden] { display: none !important; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 20, 38, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+    header .w {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.5rem;
+      padding-block: 0.85rem;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      margin-right: auto;
+      display: inline-flex;
+      align-items: center;
+    }
+    .logo::after {
+      content: "";
+      width: 0.45em;
+      height: 0.45em;
+      border-radius: 50%;
+      background: var(--g);
+      margin-left: 0.18em;
+    }
+    nav.main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.2rem;
+    }
+    nav.main-nav a {
+      text-decoration: none;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    nav.main-nav a:hover,
+    nav.main-nav a[aria-current] { color: #fff; }
+    .hdr-actions { display: flex; align-items: center; gap: 0.75rem; }
+    .link-login {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+    .link-login:hover { color: var(--g); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--g);
+      color: var(--on-g);
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn:hover { background: var(--g-hover); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
+
+    /* Views */
+    section.page { display: none; padding-block: 3rem; min-height: 60vh; }
+    section.page.on { display: block; }
+    section#home.page { padding-block: 0; }
+
+    /* Hero (FxPro-inspired dark banner) */
+    .hero-wrap {
+      background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.22), transparent 45%), var(--navy);
+      color: #fff;
+      padding: 4.5rem 0 4rem;
+    }
+    .hero {
+      display: grid;
+      gap: 2.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 5.2vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 1rem;
+      font-weight: 800;
+    }
+    .hero p.lead {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      max-width: 34rem;
+      margin: 0 0 1.75rem;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .track {
+      background: var(--navy-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      list-style: none;
+      margin: 0;
+    }
+    .track li {
+      border-left: 2px solid var(--g);
+      padding: 0 0 1.15rem 1.25rem;
+      position: relative;
+      font-weight: 600;
+    }
+    .track li::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 0.4rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--g);
+    }
+    .track li:last-child { border-color: transparent; padding-bottom: 0; }
+    .track small { display: block; color: #94a3b8; font-weight: 400; margin-top: 0.15rem; }
+
+    /* Live Ticker Strip */
+    .ticker-band {
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--line);
+      padding: 1.25rem 0;
+    }
+    .ticker-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .ticker-tab {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--mute);
+    }
+    .ticker-tab.active {
+      border-color: var(--g);
+      color: var(--ink);
+      background: rgba(16, 185, 129, 0.1);
+    }
+    .ticker-status { margin-left: auto; font-size: 0.78rem; color: var(--mute); }
+    .ticker-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+    }
+    .ticker-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.65rem 0.9rem 0.65rem 1.1rem;
+      box-shadow: var(--shadow);
+    }
+    .ticker-left { display: flex; align-items: center; gap: 0.65rem; }
+    .ticker-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--g);
+    }
+    .ticker-arrow.down { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+    .ticker-sym { font-weight: 800; font-size: 0.95rem; line-height: 1.2; }
+    .ticker-price { font-size: 0.82rem; color: var(--mute); font-variant-numeric: tabular-nums; }
+    .ticker-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--g-hover);
+      text-decoration: none;
+    }
+    .ticker-btn:hover { background: var(--g); color: var(--on-g); }
+
+    /* Home Content Bands */
+    .band { padding: 3.5rem 0; }
+    .band.alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .band-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem; }
+    .band-head h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -0.02em; }
+    .band-head p { margin: 0.35rem 0 0; color: var(--mute); }
+
+    /* Feature Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .feat-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+    }
+    .feat-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--g); }
+    .feat-val { font-size: 1.55rem; font-weight: 800; margin: 0.2rem 0 0.4rem; }
+    .feat-desc { margin: 0; font-size: 0.9rem; color: var(--mute); }
+
+    /* Investment Plans Cards */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+      margin: 1rem 0 2rem;
+    }
+    .plan-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .plan-card:hover { transform: translateY(-3px); border-color: var(--g); }
+    .plan-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
+    .plan-name { font-size: 1.2rem; font-weight: 800; margin: 0; }
+    .plan-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--g-hover);
+    }
+    .plan-desc { color: var(--mute); font-size: 0.92rem; margin: 0 0 1rem; }
+    .plan-specs {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.25rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.88rem;
+    }
+    .plan-specs li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .plan-specs span { color: var(--mute); }
+    .plan-specs strong { text-align: right; }
+    .plan-card .btn { margin-top: auto; width: 100%; }
+
+    /* Shared Lists / Accordions / Forms */
+    h2 { font-size: 1.45rem; margin: 2rem 0 0.75rem; }
+    p { max-width: 44rem; }
+    dl {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: 0 2rem;
+      margin: 0;
+    }
+    dl div { border-top: 1px solid var(--line); padding: 1rem 0; }
+    dt { font-weight: 700; }
+    dd { margin: 0.2rem 0 0; color: var(--mute); }
+    details { border-bottom: 1px solid var(--line); padding: 0.95rem 0; }
+    summary { cursor: pointer; font-weight: 600; }
+    .note { background: var(--bg-alt); border-left: 4px solid var(--g); padding: 0.9rem 1.15rem; border-radius: 6px; }
+    form { display: grid; gap: 0.85rem; max-width: 28rem; }
+    label { display: grid; gap: 0.3rem; font-weight: 600; font-size: 0.92rem; }
+    input, select {
+      font: inherit;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .form-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 3rem 0 2rem;
+      font-size: 0.86rem;
+    }
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .footer-cols h3 { color: #fff; font-size: 0.95rem; margin: 0 0 0.75rem; }
+    .footer-cols a { display: block; color: #94a3b8; text-decoration: none; margin-bottom: 0.4rem; }
+    .footer-cols a:hover { color: var(--g); }
+    .footer-legal {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1.25rem;
+      color: #94a3b8;
+      font-size: 0.8rem;
+    }
+    .footer-legal strong { color: #fff; }
+  </style>
 </head>
 <body>
-<header><div class="w">
-<a class="logo" href="#home">BitBud</a>
-<nav aria-label="Main"><a href="#markets">Markets</a><a href="#how-it-works">How it works</a><a href="#plans">Plans</a><a href="#fees">Fees</a><a href="#security">Security</a><a href="#learn">Learn</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
-<a class="btn" href="#signup">Get started</a>
-</div></header>
-<main class="w">
-<section id="home">
-<div class="hero"><div>
-<h1>Your first crypto, one clear step at a time</h1>
-<p>BitBud is being built to help US beginners add dollars, choose a plan and see exactly where their money is.</p>
-<p><a class="btn" href="#how-it-works">See how it works</a></p>
-</div>
-<ol class="track" aria-label="How a deposit reaches your dashboard">
-<li>You send a bank transfer<small>In US dollars, from your own account</small></li>
-<li>It shows as pending<small>You can see it while it travels</small></li>
-<li>Our partner confirms it arrived<small>Nothing is credited before this</small></li>
-<li>Your balance updates<small>Then you decide what to do with it</small></li>
-</ol></div>
-<p class="note">Crypto prices can fall sharply. You can lose some or all of your money. BitBud promises no fixed returns. Investing and deposits are not open yet.</p>
-</section>
-<section id="markets">
-<h1>Markets</h1>
-<p>These are the coins proposed for launch, subject to partner support. Live prices will appear once a licensed partner is connected.</p>
-<dl><div><dt>Bitcoin (BTC)</dt><dd>The first and best-known cryptocurrency. Its price can move a lot in a day.</dd></div><div><dt>Ethereum (ETH)</dt><dd>The coin of a network that runs applications. Also volatile.</dd></div><div><dt>USD Coin (USDC)</dt><dd>A stablecoin designed to track the US dollar. It still carries issuer and market risk.</dd></div></dl>
-</section>
-<section id="how-it-works">
-<h1>How it works</h1>
-<dl><div><dt>1. Create your account</dt><dd>Sign up and turn on two-factor login.</dd></div><div><dt>2. Verify your identity</dt><dd>US rules require an identity check before money moves.</dd></div><div><dt>3. Deposit dollars</dt><dd>Your balance updates after the partner confirms the transfer.</dd></div><div><dt>4. Buy crypto or join a plan</dt><dd>Read the terms, fees and risk level before you accept.</dd></div><div><dt>5. Withdraw</dt><dd>Request a payout, subject to the terms of any plan you joined.</dd></div></dl>
-<p>You can read about <a href="#plans">investment plans</a> on their own page.</p>
-</section>
-<section id="plans">
-<h1>Investment plans</h1>
-<p class="note">Investing is not open yet. BitBud promises no fixed returns, and you can lose money.</p>
-<div id="planlist"></div>
-<p>Before you accept a plan, you’ll see:</p>
-<dl><div><dt>Coins held</dt><dd>What your money goes into.</dd></div><div><dt>Limits and term</dt><dd>The smallest and largest amount, and how long it runs.</dd></div><div><dt>Fees</dt><dd>What the plan costs.</dd></div><div><dt>Withdrawal rules</dt><dd>When and how you can take money out.</dd></div><div><dt>Risk level</dt><dd>How much the value may move.</dd></div></dl>
-<p>If terms change, money you already invested stays on the version you accepted.</p>
-</section>
-<section id="fees">
-<h1>Fees</h1>
-<dl id="feelist"></dl>
-<p>Fees are not set yet. You’ll see the price and fee before you confirm any order.</p>
-<dl><div><dt>Deposits and withdrawals</dt><dd>To be announced</dd></div><div><dt>Buying and selling</dt><dd>To be announced</dd></div><div><dt>Investment plans</dt><dd>Listed on each plan when it opens</dd></div></dl>
-</section>
-<section id="security">
-<h1>Security</h1>
-<p>This is the protection we’re designing for launch.</p>
-<dl><div><dt>Two-factor login</dt><dd>A second step when you sign in and withdraw.</dd></div><div><dt>Licensed custody</dt><dd>A licensed partner will hold customer crypto.</dd></div><div><dt>A record of every movement</dt><dd>Balances come from a ledger and can’t be typed over.</dd></div><div><dt>Independent testing</dt><dd>A security test before real money is accepted.</dd></div></dl>
-<p class="note">Crypto is not protected by FDIC insurance.</p>
-</section>
-<section id="learn">
-<h1>Learn the basics</h1>
-<details open><summary>What is cryptocurrency?</summary><p>Digital money recorded on a shared network called a blockchain.</p></details>
-<details><summary>What does volatile mean?</summary><p>The price can rise or fall a lot, quickly. Only use money you can afford to lose.</p></details>
-<details><summary>How do I avoid scams?</summary><p>Be wary of guaranteed profits, pressure to act now, and anyone asking for your password or login code.</p></details>
-</section>
-<section id="about">
-<h1>About BitBud</h1>
-<p>BitBud is a project to make crypto investing understandable for first-time investors in the United States.</p>
-<p class="note">Company name, address and licensing details: <strong>[to be added after registration]</strong>.</p>
-</section>
-<section id="faq">
-<h1>Questions</h1>
-<details><summary>Can I invest today?</summary><p>No. Investing and deposits are not open yet.</p></details>
-<details><summary>Are profits guaranteed?</summary><p>No. Gains and losses follow the value of the assets.</p></details>
-<details><summary>Can I withdraw at any time?</summary><p>It depends on the plan. Its withdrawal terms are shown before you accept.</p></details>
-</section>
-<section id="contact">
-<h1>Contact</h1>
-<p><strong>Support:</strong> support@bitbud.com <span style="color:var(--mute)">(active at launch)</span></p>
-<p><strong>Mailing Address:</strong> To be announced prior to public launch</p>
-</section>
-<section id="signup">
-<h1 id="authtitle">Create your account or log in</h1>
-<p>Investing and deposits are not open yet. An account doesn’t let you send money.</p>
-<p id="authmsg" role="status"></p>
-<div id="out">
-<p><button class="btn" id="google" type="button">Continue with Google</button></p>
-<p>or use your email</p>
-<form id="auth"><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password (8 characters or more)<input name="password" type="password" minlength="8" autocomplete="current-password" required></label><button class="btn" value="login">Log in</button><button class="btn" value="signup">Create account</button></form>
-<p>You must be 18 or older. See the <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a> (both still drafts).</p>
-</div>
-<div id="in" hidden><p>Signed in as <strong id="who"></strong></p><button class="btn" id="signout" type="button">Sign out</button></div>
-</section>
-<section id="terms">
-<h1>Terms of Service</h1>
-<p class="note">Draft placeholder. A lawyer must write and approve this before launch.</p>
-</section>
-<section id="privacy">
-<h1>Privacy Policy</h1>
-<p class="note">Draft placeholder. It will explain what is collected, why, who receives it and your choices.</p>
-</section>
-<section id="risk">
-<h1>Risk disclosure</h1>
-<p>Crypto is highly volatile. You can lose everything you put in. Transfers may be delayed, rules may change, and crypto is not FDIC insured.</p>
-<p class="note">Draft for legal review.</p>
-</section>
-<section id="admin"><h1>Admin</h1><p id="msg" role="status"></p>
-<form id="login"><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" required></label><button class="btn">Sign in</button></form>
-<div id="panel" hidden>
-<h2>Investment plan</h2><form id="plan"><label>Edit existing<select id="pick"><option value="">New plan</option></select></label><label>Name<input name="name" type="text" required></label><label>Description<input name="description" type="text" required></label><label>Coins held<input name="coins" type="text" required></label><label>Minimum (USD)<input name="min_usd" type="number" min="0" step="0.01" required></label><label>Maximum (USD)<input name="max_usd" type="number" min="0" step="0.01" required></label><label>Term<input name="term" type="text" required></label><label>Fees<input name="fees" type="text" required></label><label>Withdrawal terms<input name="withdrawal_terms" type="text" required></label><label>Risk<select name="risk_level"><option>Low</option><option>Medium</option><option selected>High</option></select></label><label>Status<select name="status"><option>draft</option><option>open</option><option>paused</option><option>closed</option></select></label><button class="btn">Save new version</button></form>
-<h2>Fee</h2><form id="fee"><label>Fee name (reuse a name to update it)<input name="label" type="text" required></label><label>Amount, e.g. 1.5% per trade<input name="amount" type="text" required></label><button class="btn">Save fee</button></form></div></section>
+
+<header>
+  <div class="w">
+    <a class="logo" href="#home">BitBud</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#markets">Markets</a>
+      <a href="#plans">Plans</a>
+      <a href="#fees">Fees</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#security">Security</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="hdr-actions">
+      <a class="link-login" href="#signup" id="hdr-login">Log in</a>
+      <a class="btn" href="#signup" id="hdr-cta">Get started</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HOME (FxPro-style scrolling landing page) -->
+  <section id="home" class="page">
+    <div class="hero-wrap">
+      <div class="w hero">
+        <div>
+          <span class="hero-badge">Structured Crypto Investing</span>
+          <h1>Trade &amp; Invest in Crypto Like a Pro</h1>
+          <p class="lead">Transparent investment plans, clear fee schedules, and real-time BTC, ETH, and USDC market pricing—built for clarity.</p>
+          <div class="hero-ctas">
+            <a class="btn" href="#signup">Get started</a>
+            <a class="btn btn-outline" href="#plans">View Plans</a>
+          </div>
+        </div>
+        <ol class="track" aria-label="How a deposit reaches your dashboard">
+          <li>Create &amp; verify your account<small>Quick email or Google sign-in</small></li>
+          <li>Choose a plan &amp; review terms<small>Limits, coins, and duration upfront</small></li>
+          <li>Track live crypto markets<small>BTC, ETH &amp; USDC price updates</small></li>
+          <li>Manage everything in one place<small>Clear balances and withdrawal terms</small></li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Live BTC / ETH / USDC Price Ticker -->
+    <div class="ticker-band">
+      <div class="w">
+        <div class="ticker-tabs">
+          <span class="ticker-tab active">Popular</span>
+          <span class="ticker-tab">Crypto</span>
+          <span class="ticker-tab">Stablecoins</span>
+          <span class="ticker-status" id="ticker-status">Loading live prices…</span>
+        </div>
+        <div class="ticker-row" id="ticker-row">
+          <div class="ticker-card">
+            <div class="ticker-left">
+              <span class="ticker-arrow" id="arr-btc">↑</span>
+              <div>
+                <div class="ticker-sym">BTC / USD</div>
+                <div class="ticker-price" id="price-btc">—</div>
+              </div>
+            </div>
+            <a class="ticker-btn" href="#plans">Plans</a>
+          </div>
+          <div class="ticker-card">
+            <div class="ticker-left">
+              <span class="ticker-arrow" id="arr-eth">↑</span>
+              <div>
+                <div class="ticker-sym">ETH / USD</div>
+                <div class="ticker-price" id="price-eth">—</div>
+              </div>
+            </div>
+            <a class="ticker-btn" href="#plans">Plans</a>
+          </div>
+          <div class="ticker-card">
+            <div class="ticker-left">
+              <span class="ticker-arrow" id="arr-usdc">→</span>
+              <div>
+                <div class="ticker-sym">USDC / USD</div>
+                <div class="ticker-price" id="price-usdc">—</div>
+              </div>
+            </div>
+            <a class="ticker-btn" href="#markets">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature Highlights Grid -->
+    <div class="band">
+      <div class="w">
+        <div class="features-grid">
+          <div class="feat-card">
+            <div class="feat-label">Investment Plans</div>
+            <div class="feat-val">5 Tiers</div>
+            <p class="feat-desc">Starter through Infinity plans with upfront terms and coin breakdowns.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-label">Core Markets</div>
+            <div class="feat-val">BTC · ETH · USDC</div>
+            <p class="feat-desc">Focused on high-liquidity digital assets with transparent pricing.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-label">Fee Clarity</div>
+            <div class="feat-val">Upfront</div>
+            <p class="feat-desc">Every deposit, withdrawal, and plan fee is shown before confirmation.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-label">Security</div>
+            <div class="feat-val">Ledger-Based</div>
+            <p class="feat-desc">Account records backed by structured authentication and audit trails.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Plans Showcase on Home -->
+    <div class="band alt">
+      <div class="w">
+        <div class="band-head">
+          <div>
+            <h2>Investment Plans</h2>
+            <p>Compare available plans loaded live from BitBud's database.</p>
+          </div>
+          <a class="btn" href="#plans">All Plan Details</a>
+        </div>
+        <div class="plan-grid" id="home-planlist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKETS -->
+  <section id="markets" class="page w">
+    <h1>Markets</h1>
+    <p>Core cryptocurrencies supported on BitBud with live USD reference prices from CoinGecko.</p>
+    <dl>
+      <div><dt>Bitcoin (BTC)</dt><dd>The first and largest cryptocurrency by market value. High volatility.</dd></div>
+      <div><dt>Ethereum (ETH)</dt><dd>The native asset of the Ethereum smart-contract network. Volatile.</dd></div>
+      <div><dt>USD Coin (USDC)</dt><dd>A dollar-pegged stablecoin. Subject to issuer and market risks.</dd></div>
+    </dl>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="page w">
+    <h1>How it works</h1>
+    <dl>
+      <div><dt>1. Create your account</dt><dd>Sign up with email or Google and secure your login.</dd></div>
+      <div><dt>2. Verify your identity</dt><dd>Complete identity verification where required.</dd></div>
+      <div><dt>3. Fund your account</dt><dd>Balances update once transfers are confirmed.</dd></div>
+      <div><dt>4. Choose a plan</dt><dd>Review coins, limits, fees, and withdrawal terms before accepting.</dd></div>
+      <div><dt>5. Withdraw</dt><dd>Request payouts subject to your active plan's terms.</dd></div>
+    </dl>
+  </section>
+
+  <!-- PLANS -->
+  <section id="plans" class="page w">
+    <h1>Investment plans</h1>
+    <div class="plan-grid" id="planlist"></div>
+    <p>Before you accept a plan, you’ll see:</p>
+    <dl>
+      <div><dt>Coins held</dt><dd>What your money goes into.</dd></div>
+      <div><dt>Limits and term</dt><dd>The smallest and largest amount, and how long it runs.</dd></div>
+      <div><dt>Fees</dt><dd>What the plan costs.</dd></div>
+      <div><dt>Withdrawal rules</dt><dd>When and how you can take money out.</dd></div>
+      <div><dt>Risk level</dt><dd>How much the value may move.</dd></div>
+    </dl>
+    <p>If terms change, money you already invested stays on the version you accepted.</p>
+  </section>
+
+  <!-- FEES -->
+  <section id="fees" class="page w">
+    <h1>Fees</h1>
+    <dl id="feelist"></dl>
+  </section>
+
+  <!-- SECURITY -->
+  <section id="security" class="page w">
+    <h1>Security</h1>
+    <dl>
+      <div><dt>Two-factor login</dt><dd>A second verification step for sign-in and withdrawals.</dd></div>
+      <div><dt>Licensed custody</dt><dd>Designed for partner-held asset protection.</dd></div>
+      <div><dt>Ledger accounting</dt><dd>Balances come from immutable records.</dd></div>
+      <div><dt>Independent testing</dt><dd>Ongoing security reviews before live funds move.</dd></div>
+    </dl>
+    <p class="note">Crypto is not protected by FDIC insurance.</p>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn" class="page w">
+    <h1>Learn the basics</h1>
+    <details open><summary>What is cryptocurrency?</summary><p>Digital money recorded on a shared network called a blockchain.</p></details>
+    <details><summary>What does volatile mean?</summary><p>The price can rise or fall quickly. Only invest what you can afford to lose.</p></details>
+    <details><summary>How do I avoid scams?</summary><p>Be cautious of pressure to act fast or anyone asking for your password or login code.</p></details>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="page w">
+    <h1>About BitBud</h1>
+    <p>BitBud is built to make crypto investing clear and accessible for first-time investors.</p>
+    <p class="note">Company name, address and licensing details: <strong>[to be added after registration]</strong>.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="page w">
+    <h1>Frequently Asked Questions</h1>
+    <details><summary>Are profits guaranteed?</summary><p>No. Crypto values fluctuate and carry market risk.</p></details>
+    <details><summary>Can I withdraw at any time?</summary><p>Withdrawal availability depends on the specific plan's terms shown upfront.</p></details>
+    <details><summary>Which coins are supported?</summary><p>Bitcoin (BTC), Ethereum (ETH), and USD Coin (USDC).</p></details>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="page w">
+    <h1>Contact</h1>
+    <p><strong>Support:</strong> support@bitbud.com</p>
+    <p><strong>Mailing Address:</strong> To be announced prior to public launch</p>
+  </section>
+
+  <!-- SIGNUP / LOGIN -->
+  <section id="signup" class="page w">
+    <h1 id="authtitle">Create your account or log in</h1>
+    <p id="authmsg" role="status"></p>
+    <div id="out">
+      <p><button class="btn" id="google" type="button">Continue with Google</button></p>
+      <p>or use your email</p>
+      <form id="auth">
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password (8 characters or more)<input name="password" type="password" minlength="8" autocomplete="current-password" required></label>
+        <div class="form-row">
+          <button class="btn" value="login">Log in</button>
+          <button class="btn" value="signup" style="background:var(--navy);color:#fff;">Create account</button>
+        </div>
+      </form>
+      <p style="font-size:0.88rem;color:var(--mute);">You must be 18 or older. See <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a>.</p>
+    </div>
+    <div id="in" hidden>
+      <p>Signed in as <strong id="who"></strong></p>
+      <button class="btn" id="signout" type="button">Sign out</button>
+    </div>
+  </section>
+
+  <!-- LEGAL -->
+  <section id="terms" class="page w"><h1>Terms of Service</h1><p class="note">Draft placeholder for legal review prior to launch.</p></section>
+  <section id="privacy" class="page w"><h1>Privacy Policy</h1><p class="note">Draft placeholder explaining data collection and privacy choices.</p></section>
+  <section id="risk" class="page w"><h1>Risk Disclosure</h1><p>Cryptocurrency is highly volatile. You can lose some or all of your capital. Crypto is not FDIC insured.</p></section>
+
+  <!-- ADMIN -->
+  <section id="admin" class="page w">
+    <h1>Admin</h1>
+    <p id="msg" role="status"></p>
+    <form id="login">
+      <label>Email<input name="email" type="email" required></label>
+      <label>Password<input name="password" type="password" required></label>
+      <button class="btn">Sign in</button>
+    </form>
+    <div id="panel" hidden>
+      <h2>Investment plan</h2>
+      <form id="plan">
+        <label>Edit existing<select id="pick"><option value="">New plan</option></select></label>
+        <label>Name<input name="name" type="text" required></label>
+        <label>Description<input name="description" type="text" required></label>
+        <label>Coins held<input name="coins" type="text" required></label>
+        <label>Minimum (USD)<input name="min_usd" type="number" min="0" step="0.01" required></label>
+        <label>Maximum (USD)<input name="max_usd" type="number" min="0" step="0.01" required></label>
+        <label>Term<input name="term" type="text" required></label>
+        <label>Fees<input name="fees" type="text" required></label>
+        <label>Withdrawal terms<input name="withdrawal_terms" type="text" required></label>
+        <label>Risk<select name="risk_level"><option>Low</option><option>Medium</option><option selected>High</option></select></label>
+        <label>Status<select name="status"><option>draft</option><option>open</option><option>paused</option><option>closed</option></select></label>
+        <button class="btn">Save new version</button>
+      </form>
+      <h2>Fee</h2>
+      <form id="fee">
+        <label>Fee name (reuse a name to update it)<input name="label" type="text" required></label>
+        <label>Amount, e.g. 1.5% per trade<input name="amount" type="text" required></label>
+        <button class="btn">Save fee</button>
+      </form>
+    </div>
+  </section>
 </main>
-<footer><div class="w"><nav aria-label="Legal"><a href="#terms">Terms of Service</a><a href="#privacy">Privacy Policy</a><a href="#risk">Risk Disclosure</a></nav><p><strong>Risk Disclosure:</strong> Cryptocurrency investing involves significant risk, including the possible loss of principal. BitBud is currently in pre-launch development and is not yet accepting investments, live trades, or deposits.</p></div></footer>
+
+<footer>
+  <div class="w">
+    <div class="footer-cols">
+      <div>
+        <h3>BitBud</h3>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h3>Markets &amp; Plans</h3>
+        <a href="#markets">Markets</a>
+        <a href="#plans">Investment Plans</a>
+        <a href="#fees">Fees</a>
+      </div>
+      <div>
+        <h3>Resources</h3>
+        <a href="#how-it-works">How it works</a>
+        <a href="#security">Security</a>
+        <a href="#learn">Learn</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <a href="#terms">Terms of Service</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#risk">Risk Disclosure</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p><strong>Risk Disclosure:</strong> Cryptocurrency investing involves significant risk, including the possible loss of principal. Review each plan's terms carefully before investing.</p>
+    </div>
+  </div>
+</footer>
+
 <script>
-function show(){var id=location.hash.slice(1),s=document.getElementById(id);if(!s||s.tagName!=="SECTION")id="home";
-document.querySelectorAll("section").forEach(function(e){e.classList.toggle("on",e.id===id)});
-document.querySelectorAll("nav a").forEach(function(a){a.hash==="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
-window.scrollTo(0,0)}
-addEventListener("hashchange",show);show();
+  function show() {
+    var id = location.hash.slice(1), s = document.getElementById(id);
+    if (!s || s.tagName !== "SECTION") id = "home";
+    document.querySelectorAll("section.page").forEach(function (e) { e.classList.toggle("on", e.id === id); });
+    document.querySelectorAll("nav.main-nav a").forEach(function (a) {
+      a.hash === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+  }
+  addEventListener("hashchange", show);
+  show();
+
+  // Live BTC / ETH / USDC Price Ticker (CoinGecko public API)
+  async function loadTicker() {
+    var status = document.getElementById("ticker-status");
+    try {
+      var res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,usd-coin&vs_currencies=usd&include_24hr_change=true");
+      if (!res.ok) throw new Error("Ticker unavailable");
+      var data = await res.json();
+      var map = [
+        ["btc", data.bitcoin],
+        ["eth", data.ethereum],
+        ["usdc", data["usd-coin"]]
+      ];
+      map.forEach(function (item) {
+        var k = item[0], info = item[1];
+        if (!info) return;
+        var priceEl = document.getElementById("price-" + k);
+        var arrEl = document.getElementById("arr-" + k);
+        var chg = info.usd_24h_change || 0;
+        priceEl.textContent = "$" + Number(info.usd).toLocaleString("en-US", { minimumFractionDigits: k === "usdc" ? 2 : 0, maximumFractionDigits: 2 }) + " (" + (chg >= 0 ? "+" : "") + chg.toFixed(2) + "%)";
+        arrEl.textContent = chg >= 0 ? "↑" : "↓";
+        arrEl.classList.toggle("down", chg < 0);
+      });
+      status.textContent = "Live · CoinGecko";
+    } catch (e) {
+      status.textContent = "Prices temporarily unavailable";
+    }
+  }
+  loadTicker();
+  setInterval(loadTicker, 60000);
 </script>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-// Paste from Supabase > Project Settings > API. Use the anon/publishable key, NEVER the service_role key.
-var URL_="https://ebukxzeyqbfovwaygitx.supabase.co",KEY="sb_publishable_CKM7prP8hspEbgyTWFDVJQ_QjMULiTD";
-if(URL_){
-var db=supabase.createClient(URL_,KEY,{auth:{flowType:"pkce"}}),$=function(i){return document.getElementById(i)},plans=[];
-function el(t,x){var e=document.createElement(t);e.textContent=x;return e}
-function row(a,b){var d=document.createElement("div");d.append(el("dt",a),el("dd",b));return d}
-function say(t){$("msg").textContent=t}
-async function load(){
-var p=await db.rpc("public_plans"),q=await db.rpc("public_fees");
-if(!p.error){$("planlist").replaceChildren(...p.data.map(function(x){var d=document.createElement("details");d.append(el("summary",x.name+" ("+x.status+")"),el("p",x.description));
-[["Coins",x.coins],["Limits","$"+x.min_usd+" to $"+x.max_usd],["Term",x.term],["Fees",x.fees],["Withdrawals",x.withdrawal_terms],["Risk",x.risk_level]].forEach(function(r){d.append(el("p",r[0]+": "+r[1]))});return d}))}
-if(!q.error&&q.data.length)$("feelist").replaceChildren(...q.data.map(function(x){return row(x.label,x.amount)}))}
-async function panel(){
-var r=await db.from("investment_plans").select("*").order("id",{ascending:false});
-var a=await db.from("admins").select("user_id");
-if(!a.data||!a.data.length){say("This account is not an admin.");return}
-var seen={};plans=(r.data||[]).filter(function(x){return seen[x.plan_key]?0:(seen[x.plan_key]=1)});
-$("pick").replaceChildren(new Option("New plan",""),...plans.map(function(x){return new Option(x.name,x.plan_key)}));
-$("login").hidden=true;$("panel").hidden=false}
-$("login").onsubmit=async function(e){e.preventDefault();var r=await db.auth.signInWithPassword(Object.fromEntries(new FormData(e.target)));if(r.error)say(r.error.message);else{say("");panel()}};
-$("pick").onchange=function(){var f=$("plan"),x=plans.find(function(p){return p.plan_key===$("pick").value});
-if(!x){f.reset();return}for(var el_ of f.elements)if(el_.name)el_.value=x[el_.name]};
-async function save(e,table,data){e.preventDefault();var r=await db.from(table).insert(data);say(r.error?r.error.message:"Saved.");if(!r.error){e.target.reset();load();panel()}}
-$("plan").onsubmit=function(e){var d=Object.fromEntries(new FormData(e.target));d.plan_key=$("pick").value||crypto.randomUUID();save(e,"investment_plans",d)};
-$("fee").onsubmit=function(e){var d=Object.fromEntries(new FormData(e.target));d.fee_key=d.label.trim().toLowerCase();save(e,"fee_schedules",d)};
-function note(t){$("authmsg").textContent=t}
-var here=location.origin+location.pathname;
-$("google").onclick=async function(){var r=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:here}});if(r.error)note(r.error.message)};
-$("auth").onsubmit=async function(e){e.preventDefault();var make=e.submitter&&e.submitter.value==="signup",c=Object.fromEntries(new FormData(e.target));
-if(make)c.options={emailRedirectTo:here};
-var r=make?await db.auth.signUp(c):await db.auth.signInWithPassword(c);
-if(r.error)note(r.error.message);else{e.target.reset();note(make&&!r.data.session?"Check your email to confirm your account.":"")}};
-$("signout").onclick=async function(){await db.auth.signOut();location.reload()};
-db.auth.onAuthStateChange(function(ev,s){var u=s&&s.user;$("out").hidden=!!u;$("in").hidden=!u;$("who").textContent=u?u.email:"";$("authtitle").textContent=u?"Your account":"Create your account or log in";
-document.querySelector("header .btn").textContent=u?"My account":"Get started";
-if(u&&location.search.includes("code=")){history.replaceState(null,"",here+"#signup");show()}});
-load();db.auth.getSession().then(function(r){if(r.data.session)panel()});
-}else{document.getElementById("msg").textContent="Supabase is not connected yet."}
+  var URL_ = "https://ebukxzeyqbfovwaygitx.supabase.co";
+  var KEY = "sb_publishable_CKM7prP8hspEbgyTWFDVJQ_QjMULiTD";
+
+  if (URL_) {
+    var db = supabase.createClient(URL_, KEY, { auth: { flowType: "pkce" } });
+    var $ = function (i) { return document.getElementById(i); };
+    var plans = [];
+
+    function el(t, x, cls) {
+      var e = document.createElement(t);
+      if (x !== undefined) e.textContent = x;
+      if (cls) e.className = cls;
+      return e;
+    }
+    function row(a, b) {
+      var d = document.createElement("div");
+      d.append(el("dt", a), el("dd", b));
+      return d;
+    }
+    function say(t) { $("msg").textContent = t; }
+
+    function buildPlanCard(x) {
+      var card = el("article", undefined, "plan-card");
+      var top = el("div", undefined, "plan-top");
+      top.append(el("h3", x.name, "plan-name"), el("span", x.status || "open", "plan-badge"));
+      var ul = el("ul", undefined, "plan-specs");
+      [
+        ["Coins", x.coins],
+        ["Limits", "$" + Number(x.min_usd).toLocaleString() + " – $" + (Number(x.max_usd) > 0 ? Number(x.max_usd).toLocaleString() : "Unlimited")],
+        ["Term", x.term],
+        ["Fees", x.fees],
+        ["Withdrawals", x.withdrawal_terms],
+        ["Risk", x.risk_level]
+      ].forEach(function (pair) {
+        var li = document.createElement("li");
+        li.append(el("span", pair[0]), el("strong", pair[1] || "—"));
+        ul.append(li);
+      });
+      var cta = el("a", "Get started", "btn");
+      cta.href = "#signup";
+      card.append(top, el("p", x.description, "plan-desc"), ul, cta);
+      return card;
+    }
+
+    async function load() {
+      var p = await db.rpc("public_plans");
+      var q = await db.rpc("public_fees");
+      if (!p.error && p.data) {
+        $("planlist").replaceChildren(...p.data.map(buildPlanCard));
+        $("home-planlist").replaceChildren(...p.data.map(buildPlanCard));
+      }
+      if (!q.error && q.data && q.data.length) {
+        $("feelist").replaceChildren(...q.data.map(function (x) { return row(x.label, x.amount); }));
+      }
+    }
+
+    async function panel() {
+      var r = await db.from("investment_plans").select("*").order("id", { ascending: false });
+      var a = await db.from("admins").select("user_id");
+      if (!a.data || !a.data.length) { say("This account is not an admin."); return; }
+      var seen = {};
+      plans = (r.data || []).filter(function (x) { return seen[x.plan_key] ? 0 : (seen[x.plan_key] = 1); });
+      $("pick").replaceChildren(new Option("New plan", ""), ...plans.map(function (x) { return new Option(x.name, x.plan_key); }));
+      $("login").hidden = true;
+      $("panel").hidden = false;
+    }
+
+    $("login").onsubmit = async function (e) {
+      e.preventDefault();
+      var r = await db.auth.signInWithPassword(Object.fromEntries(new FormData(e.target)));
+      if (r.error) say(r.error.message); else { say(""); panel(); }
+    };
+    $("pick").onchange = function () {
+      var f = $("plan"), x = plans.find(function (p) { return p.plan_key === $("pick").value; });
+      if (!x) { f.reset(); return; }
+      for (var el_ of f.elements) if (el_.name) el_.value = x[el_.name];
+    };
+    async function save(e, table, data) {
+      e.preventDefault();
+      var r = await db.from(table).insert(data);
+      say(r.error ? r.error.message : "Saved.");
+      if (!r.error) { e.target.reset(); load(); panel(); }
+    }
+    $("plan").onsubmit = function (e) {
+      var d = Object.fromEntries(new FormData(e.target));
+      d.plan_key = $("pick").value || crypto.randomUUID();
+      save(e, "investment_plans", d);
+    };
+    $("fee").onsubmit = function (e) {
+      var d = Object.fromEntries(new FormData(e.target));
+      d.fee_key = d.label.trim().toLowerCase();
+      save(e, "fee_schedules", d);
+    };
+
+    function note(t) { $("authmsg").textContent = t; }
+    var here = location.origin + location.pathname;
+    $("google").onclick = async function () {
+      var r = await db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: here } });
+      if (r.error) note(r.error.message);
+    };
+    $("auth").onsubmit = async function (e) {
+      e.preventDefault();
+      var make = e.submitter && e.submitter.value === "signup";
+      var c = Object.fromEntries(new FormData(e.target));
+      if (make) c.options = { emailRedirectTo: here };
+      var r = make ? await db.auth.signUp(c) : await db.auth.signInWithPassword(c);
+      if (r.error) note(r.error.message);
+      else { e.target.reset(); note(make && !r.data.session ? "Check your email to confirm your account." : ""); }
+    };
+    $("signout").onclick = async function () { await db.auth.signOut(); location.reload(); };
+
+    db.auth.onAuthStateChange(function (ev, s) {
+      var u = s && s.user;
+      $("out").hidden = !!u;
+      $("in").hidden = !u;
+      $("who").textContent = u ? u.email : "";
+      $("authtitle").textContent = u ? "Your account" : "Create your account or log in";
+      $("hdr-cta").textContent = u ? "My account" : "Get started";
+      $("hdr-login").hidden = !!u;
+      if (u && location.search.includes("code=")) { history.replaceState(null, "", here + "#signup"); show(); }
+    });
+
+    load();
+    db.auth.getSession().then(function (r) { if (r.data.session) panel(); });
+  }
 </script>
 </body>
 </html>
