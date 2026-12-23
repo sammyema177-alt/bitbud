@@ -533,17 +533,57 @@ section#signup.page {
   .auth-side { display: none; }
  .auth-main { padding: 1.75rem 1.35rem; }
 }
-   /* 2027 New Beginning Promo Banner — matched to BitBud navy + emerald */
-.promo-2026 {
+ /* 2027 Promo Banner with Smooth Animated Moving Background */
+.promo-2027 {
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at 85% 50%, rgba(16, 185, 129, 0.18), transparent 45%),
-              linear-gradient(135deg, #071426 0%, #0d223d 100%);
+  background: linear-gradient(-45deg, #071426, #0d2b4e, #063d2d, #071426);
+  background-size: 300% 300%;
+  animation: bitbudGradient 12s ease infinite;
   color: #fff;
-  padding: 3.5rem 0;
+  padding: 4rem 0;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
+
+/* Moving glowing orbs */
+.promo-2027::before,
+.promo-2027::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: floatOrb 10s ease-in-out infinite alternate;
+}
+.promo-2027::before {
+  width: 320px;
+  height: 320px;
+  background: #10b981;
+  top: -80px;
+  left: -60px;
+}
+.promo-2027::after {
+  width: 380px;
+  height: 380px;
+  background: #0ea5e9;
+  bottom: -100px;
+  right: -80px;
+  animation-duration: 14s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes bitbudGradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes floatOrb {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(60px, 40px) scale(1.18); }
+}
+
 .promo-2027-bg {
   position: absolute;
   right: 5%;
@@ -553,9 +593,10 @@ section#signup.page {
   font-weight: 900;
   letter-spacing: -0.05em;
   line-height: 0.9;
-  color: rgba(16, 185, 129, 0.08);
+  color: rgba(16, 185, 129, 0.1);
   pointer-events: none;
   user-select: none;
+  z-index: 1;
 }
 .promo-2027-inner {
   position: relative;
@@ -567,8 +608,8 @@ section#signup.page {
 }
 .promo-pill {
   display: inline-block;
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.4);
   color: #6ee7b7;
   padding: 0.25rem 0.85rem;
   border-radius: 999px;
@@ -585,6 +626,7 @@ section#signup.page {
   letter-spacing: -0.03em;
   margin: 0 auto 0.75rem;
   max-width: 38rem;
+  color: #fff;
 }
 .promo-2027 h2 span {
   background: none;
