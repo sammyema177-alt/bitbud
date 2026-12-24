@@ -113,16 +113,30 @@
       color: var(--ink);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 0.52rem 0.95rem;
+      padding: 0.55rem 1rem;
       font-weight: 600;
       font-size: 0.88rem;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.4rem;
     }
     .btn-soft:hover { border-color: var(--g); }
+    .btn-fund-tile {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--g-hover);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: 10px;
+      padding: 0.55rem 1.15rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-fund-tile:hover { background: rgba(16, 185, 129, 0.22); }
 
     /* Notifications Bell & Popover */
     .notif-btn {
@@ -244,16 +258,7 @@
     .discover-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
     .discover-head h1, .discover-head h2 { margin: 0; }
     .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
-    .pill-btn {
-      padding: 0.42rem 0.95rem;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
+    .pill-btn { padding: 0.42rem 0.95rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-weight: 600; font-size: 0.86rem; cursor: pointer; }
     .pill-btn.on { background: var(--navy); color: #fff; border-color: var(--navy); }
     .signals-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
     .signal-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); padding: 1.15rem; display: grid; gap: 0.65rem; box-shadow: var(--shadow); }
@@ -337,7 +342,7 @@
     .tx-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; font-size: 0.9rem; }
     .tx-list li { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.65rem 0.8rem; border-radius: 10px; background: var(--bg-alt); }
 
-    /* Deposit panel */
+    /* Deposit / Withdrawal / Transfer panels */
     .deposit-shell { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 1.25rem; align-items: start; }
     .method-list { display: grid; gap: 0.6rem; }
     .method-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-alt); color: var(--ink); font-weight: 700; font-size: 0.92rem; cursor: pointer; }
@@ -347,6 +352,7 @@
     .deposit-pill { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; font-weight: 700; color: var(--g-hover); background: rgba(16, 185, 129, 0.14); padding: 0.25rem 0.65rem; border-radius: 999px; }
     .deposit-summary { display: flex; justify-content: space-between; align-items: baseline; padding-top: 0.75rem; border-top: 1px solid var(--line); }
     .deposit-status { font-size: 0.88rem; color: var(--g-hover); font-weight: 600; min-height: 1.25rem; }
+    .deposit-status.err { color: var(--accent-red); }
     @media (max-width: 900px) { .dash-shell, .auth-modal, .grid-2, .deposit-shell, .signals-grid { grid-template-columns: 1fr; } .dash-rail { position: static; } }
 
     /* Footer */
@@ -470,7 +476,7 @@
     </div>
   </section>
 
-  <!-- MARKETS / DISCOVER (FxPro-inspired layout) -->
+  <!-- MARKETS / DISCOVER -->
   <section id="markets" class="page w">
     <div class="discover-head">
       <div>
@@ -616,6 +622,8 @@
         <aside class="dash-rail" aria-label="Dashboard navigation">
           <button class="dash-nav-btn on" type="button" data-tab="wallet">Wallet &amp; Accounts</button>
           <button class="dash-nav-btn" type="button" data-tab="deposit">Deposit</button>
+          <button class="dash-nav-btn" type="button" data-tab="withdraw">Withdrawal</button>
+          <button class="dash-nav-btn" type="button" data-tab="transfer">Transfer</button>
           <button class="dash-nav-btn" type="button" data-tab="discover">Discover</button>
           <button class="dash-nav-btn" type="button" data-tab="profile">Personal Details</button>
           <a class="dash-nav-btn" href="#plans">Investment Plans</a>
@@ -640,7 +648,7 @@
                 <h2 style="margin:0;">Your wallet</h2>
                 <span class="dash-wallet-id" id="wallet-code">W10962593USD</span>
               </div>
-              <button class="btn-soft" type="button" id="toggle-tx-btn">Transaction history</button>
+              <button class="btn-soft" type="button" id="toggle-tx-btn">Transaction history &gt;</button>
             </div>
 
             <div class="wallet-box">
@@ -652,9 +660,9 @@
                 </div>
               </div>
               <div class="wallet-actions">
-                <button class="btn-soft" type="button" id="btn-withdraw">Withdrawal</button>
-                <button class="btn-soft" type="button" id="btn-transfer">Transfer</button>
-                <button class="btn" type="button" id="btn-fund">Deposit</button>
+                <button class="btn-soft" type="button" id="btn-withdraw">⇄ Withdrawal</button>
+                <button class="btn-soft" type="button" id="btn-transfer">⇅ Transfer</button>
+                <button class="btn-fund-tile" type="button" id="btn-fund">⇄ Fund</button>
               </div>
             </div>
 
@@ -662,7 +670,7 @@
 
             <div class="dash-card-head" style="margin-top:0.25rem;">
               <h3 style="margin:0;">Your plan allocations</h3>
-              <a class="btn-soft" href="#plans">+ Browse Plans</a>
+              <a class="btn-soft" href="#plans">+ Create Allocation</a>
             </div>
             <div class="acct-tabs">
               <button class="acct-tab on" type="button" id="tab-active-accts">Active allocations</button>
@@ -722,6 +730,85 @@
                 <button class="btn" type="submit">Continue deposit</button>
               </form>
             </div>
+          </div>
+
+          <!-- Withdrawal Tab (FxPro-style) -->
+          <div id="dash-tab-withdraw" class="dash-card" hidden>
+            <div class="dash-card-head">
+              <div>
+                <h2 style="margin:0;">Withdrawal</h2>
+                <span class="dash-wallet-id">Withdraw funds from your BitBud wallet</span>
+              </div>
+              <span class="deposit-pill">0% BitBud fee preview</span>
+            </div>
+
+            <div class="deposit-shell">
+              <div class="method-list" role="tablist" aria-label="Withdrawal methods">
+                <button class="method-btn on" type="button" data-wmethod="USDT"><span>USDT</span><span class="method-sub">TRC20 / ERC20</span></button>
+                <button class="method-btn" type="button" data-wmethod="Bitcoin"><span>Bitcoin</span><span class="method-sub">BTC</span></button>
+                <button class="method-btn" type="button" data-wmethod="Ethereum"><span>Ethereum</span><span class="method-sub">ETH</span></button>
+                <button class="method-btn" type="button" data-wmethod="Bank Transfer"><span>Bank Transfer</span><span class="method-sub">USD</span></button>
+              </div>
+
+              <form id="withdraw-form" class="deposit-box">
+                <div class="dash-card-head">
+                  <strong id="withdraw-method-title">USDT</strong>
+                  <span class="dash-wallet-id">Available: <strong id="withdraw-avail">$0.00</strong></span>
+                </div>
+
+                <div class="auth-field">
+                  <label for="w-dest">Destination address or account</label>
+                  <input id="w-dest" type="text" placeholder="Enter wallet address or account details" required>
+                </div>
+
+                <div class="auth-field">
+                  <label for="w-amount">Withdrawal Amount (USD)</label>
+                  <input id="w-amount" name="amount" type="number" min="10" step="0.01" value="50" required>
+                </div>
+
+                <div id="withdraw-status" class="deposit-status" role="status"></div>
+                <button class="btn" type="submit">Request withdrawal</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Transfer Tab (FxPro-style) -->
+          <div id="dash-tab-transfer" class="dash-card" hidden>
+            <div class="dash-card-head">
+              <div>
+                <h2 style="margin:0;">Transfer</h2>
+                <span class="dash-wallet-id">Move funds between your wallet and plan allocations</span>
+              </div>
+              <span class="deposit-pill">Instant ledger</span>
+            </div>
+
+            <form id="transfer-form" class="deposit-box">
+              <div class="grid-2">
+                <div class="auth-field">
+                  <label for="t-from">From</label>
+                  <select id="t-from">
+                    <option value="Wallet" selected>BitBud Wallet (USD)</option>
+                    <option value="Starter Allocation">Starter Allocation</option>
+                  </select>
+                </div>
+                <div class="auth-field">
+                  <label for="t-to">To</label>
+                  <select id="t-to">
+                    <option value="Starter Allocation" selected>Starter Allocation</option>
+                    <option value="Growth Allocation">Growth Allocation</option>
+                    <option value="Wallet">BitBud Wallet (USD)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="auth-field">
+                <label for="t-amount">Transfer Amount (USD)</label>
+                <input id="t-amount" type="number" min="10" step="0.01" value="50" required>
+              </div>
+
+              <div id="transfer-status" class="deposit-status" role="status"></div>
+              <button class="btn" type="submit">Submit transfer</button>
+            </form>
           </div>
 
           <!-- Discover Tab inside Dashboard -->
@@ -874,7 +961,7 @@
   if (URL_) {
     var db = supabase.createClient(URL_, KEY, { auth: { flowType: "pkce" } });
     var $ = function (i) { return document.getElementById(i); };
-    var plans = [], currentUserId = "", showPreviewTiers = false, selectedMethod = "Credit/Debit Card", discoverCat = "Popular";
+    var plans = [], currentUserId = "", showPreviewTiers = false, selectedMethod = "Credit/Debit Card", selectedWMethod = "USDT", discoverCat = "Popular";
 
     var addresses = {
       "USDT": "TBitBudPreviewTRC209xK4mQ2vL8nP",
@@ -1084,25 +1171,30 @@
     function getWallet() { try { return JSON.parse(localStorage.getItem(walletKey()) || '{"balance":0,"tx":[]}'); } catch (_) { return { balance: 0, tx: [] }; } }
     function setWallet(w) {
       try { localStorage.setItem(walletKey(), JSON.stringify(w)); } catch (_) {}
-      $("wallet-balance").textContent = "$" + Number(w.balance || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      var fmt = "$" + Number(w.balance || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      $("wallet-balance").textContent = fmt;
+      $("withdraw-avail").textContent = fmt;
       $("tx-list").replaceChildren(...(w.tx || []).map(function (t) { var li = document.createElement("li"); li.append(el("span", t.label), el("strong", t.amount)); return li; }));
     }
 
     function addTx(label, delta) {
       var w = getWallet();
-      if (w.balance + delta < 0) return;
+      if (w.balance + delta < 0) return false;
       w.balance += delta;
       var amtStr = (delta >= 0 ? "+" : "-") + "$" + Math.abs(delta).toFixed(2);
       w.tx = [{ label: label + " · " + new Date().toLocaleTimeString(), amount: amtStr }].concat(w.tx || []).slice(0, 10);
       setWallet(w);
       $("tx-list").hidden = false;
       pushNotification(label + ": " + amtStr + " USD");
+      return true;
     }
 
     function openDashTab(tab) {
       document.querySelectorAll(".dash-nav-btn[data-tab]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === tab); });
       $("dash-tab-wallet").hidden = tab !== "wallet";
       $("dash-tab-deposit").hidden = tab !== "deposit";
+      $("dash-tab-withdraw").hidden = tab !== "withdraw";
+      $("dash-tab-transfer").hidden = tab !== "transfer";
       $("dash-tab-discover").hidden = tab !== "discover";
       $("dash-tab-profile").hidden = tab !== "profile";
     }
@@ -1110,14 +1202,14 @@
 
     $("btn-fund").onclick = function () { openDashTab("deposit"); };
     $("banner-fund-btn").onclick = function () { openDashTab("deposit"); };
-    $("btn-withdraw").onclick = function () { addTx("Withdrawal request", -50); };
-    $("btn-transfer").onclick = function () { addTx("Plan transfer", -25); };
+    $("btn-withdraw").onclick = function () { openDashTab("withdraw"); };
+    $("btn-transfer").onclick = function () { openDashTab("transfer"); };
     $("toggle-tx-btn").onclick = function () { $("tx-list").hidden = !$("tx-list").hidden; };
 
-    document.querySelectorAll(".method-btn").forEach(function (btn) {
+    document.querySelectorAll(".method-btn[data-method]").forEach(function (btn) {
       btn.onclick = function () {
         selectedMethod = btn.getAttribute("data-method");
-        document.querySelectorAll(".method-btn").forEach(function (b) { b.classList.toggle("on", b === btn); });
+        document.querySelectorAll(".method-btn[data-method]").forEach(function (b) { b.classList.toggle("on", b === btn); });
         $("deposit-method-title").textContent = selectedMethod;
         var isCard = selectedMethod === "Credit/Debit Card";
         $("card-fields").hidden = !isCard;
@@ -1136,7 +1228,49 @@
       var amt = Number($("d-amount").value || 0);
       if (!(amt > 0)) return;
       addTx("Deposit (" + selectedMethod + ")", amt);
+      $("deposit-status").className = "deposit-status";
       $("deposit-status").textContent = "Recorded $" + amt.toFixed(2) + " USD via " + selectedMethod + " in your wallet.";
+    };
+
+    document.querySelectorAll(".method-btn[data-wmethod]").forEach(function (btn) {
+      btn.onclick = function () {
+        selectedWMethod = btn.getAttribute("data-wmethod");
+        document.querySelectorAll(".method-btn[data-wmethod]").forEach(function (b) { b.classList.toggle("on", b === btn); });
+        $("withdraw-method-title").textContent = selectedWMethod;
+        $("withdraw-status").textContent = "";
+      };
+    });
+    $("withdraw-form").onsubmit = function (e) {
+      e.preventDefault();
+      var amt = Number($("w-amount").value || 0);
+      if (!(amt > 0)) return;
+      var ok = addTx("Withdrawal (" + selectedWMethod + ")", -amt);
+      if (!ok) {
+        $("withdraw-status").className = "deposit-status err";
+        $("withdraw-status").textContent = "Insufficient wallet balance for this withdrawal.";
+        return;
+      }
+      $("withdraw-status").className = "deposit-status";
+      $("withdraw-status").textContent = "Recorded $" + amt.toFixed(2) + " USD withdrawal via " + selectedWMethod + ".";
+    };
+
+    $("transfer-form").onsubmit = function (e) {
+      e.preventDefault();
+      var amt = Number($("t-amount").value || 0);
+      var from = $("t-from").value, to = $("t-to").value;
+      if (!(amt > 0) || from === to) return;
+      if (from === "Wallet") {
+        var ok = addTx("Transfer to " + to, -amt);
+        if (!ok) {
+          $("transfer-status").className = "deposit-status err";
+          $("transfer-status").textContent = "Insufficient wallet balance to transfer.";
+          return;
+        }
+      } else {
+        pushNotification("Transfer recorded: $" + amt.toFixed(2) + " USD from " + from + " to " + to + ".");
+      }
+      $("transfer-status").className = "deposit-status";
+      $("transfer-status").textContent = "Transferred $" + amt.toFixed(2) + " USD from " + from + " to " + to + ".";
     };
 
     $("tab-active-accts").onclick = function () { showPreviewTiers = false; $("tab-active-accts").classList.add("on"); $("tab-demo-accts").classList.remove("on"); renderAllocations(); };
