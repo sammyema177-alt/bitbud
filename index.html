@@ -130,211 +130,193 @@
     section.page.on { display: block; }
     section#home.page { padding-block: 0; }
 
-/* Crisp editorial hero (replaces muddy gradient/orb animation) */
-.hero-wrap {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(900px 420px at 12% -10%, rgba(16, 185, 129, 0.22), transparent 60%),
-    radial-gradient(700px 380px at 92% 15%, rgba(56, 189, 248, 0.14), transparent 58%),
-    linear-gradient(180deg, #06101f 0%, var(--navy) 65%, #091a30 100%);
-  color: #fff;
-  padding: clamp(3.5rem, 7vw, 5.75rem) 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  isolation: isolate;
-}
+    /* Crisp editorial hero (replaces muddy gradient/orb animation) */
+    .hero-wrap {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(900px 420px at 12% -10%, rgba(16, 185, 129, 0.22), transparent 60%),
+        radial-gradient(700px 380px at 92% 15%, rgba(56, 189, 248, 0.14), transparent 58%),
+        linear-gradient(180deg, #06101f 0%, var(--navy) 65%, #091a30 100%);
+      color: #fff;
+      padding: clamp(3.5rem, 7vw, 5.75rem) 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      isolation: isolate;
+    }
+    .hero-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.28;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 25%, transparent 85%);
+              mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 25%, transparent 85%);
+    }
+    .hero-wm {
+      position: absolute;
+      right: clamp(1rem, 4vw, 3.5rem);
+      bottom: -2.25rem;
+      z-index: -1;
+      font-size: clamp(8rem, 20vw, 15rem);
+      font-weight: 800;
+      line-height: 0.8;
+      letter-spacing: -0.06em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(148, 163, 184, 0.14);
+      user-select: none;
+      pointer-events: none;
+    }
+    .hero-wrap .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: center;
+    }
+    .hero-wrap h1 {
+      font-size: clamp(2.25rem, 4.8vw, 3.75rem);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      margin: 0.85rem 0 1rem;
+      max-width: 16ch;
+    }
+    .hero-wrap .lead {
+      color: #cbd5e1;
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      line-height: 1.6;
+      max-width: 46ch;
+      margin: 0 0 1.75rem;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .hero-wrap .track {
+      margin: 0;
+      padding: 1.5rem;
+      list-style: none;
+      border-radius: var(--radius);
+      background: rgba(10, 24, 45, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      backdrop-filter: blur(10px);
+      display: grid;
+      gap: 1rem;
+    }
+    .hero-wrap .track li {
+      display: grid;
+      gap: 0.15rem;
+      padding-left: 1rem;
+      border-left: 2px solid rgba(16, 185, 129, 0.55);
+      font-weight: 600;
+      color: #f8fafc;
+    }
+    .hero-wrap .track li small { color: #94a3b8; font-weight: 400; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-wrap::after {
+        content: "";
+        position: absolute;
+        width: 520px;
+        height: 520px;
+        top: -220px;
+        left: 22%;
+        z-index: -1;
+        pointer-events: none;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, transparent 70%);
+        animation: heroSpotlight 16s ease-in-out infinite alternate;
+      }
+      @keyframes heroSpotlight {
+        from { transform: translate3d(-4%, 0, 0); }
+        to   { transform: translate3d(8%, 24px, 0); }
+      }
+    }
+    @media (max-width: 860px) {
+      .hero-wrap .hero { grid-template-columns: 1fr; }
+      .hero-wm { display: none; }
+    }
 
-.hero-wrap::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  opacity: 0.28;
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
-  background-size: 44px 44px;
-  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 25%, transparent 85%);
-          mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 25%, transparent 85%);
-}
-
-.hero-wm {
-  position: absolute;
-  right: clamp(1rem, 4vw, 3.5rem);
-  bottom: -2.25rem;
-  z-index: -1;
-  font-size: clamp(8rem, 20vw, 15rem);
-  font-weight: 800;
-  line-height: 0.8;
-  letter-spacing: -0.06em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(148, 163, 184, 0.14);
-  user-select: none;
-  pointer-events: none;
-}
-
-.hero-wrap .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
-  gap: clamp(2rem, 4vw, 3.5rem);
-  align-items: center;
-}
-
-.hero-wrap h1 {
-  font-size: clamp(2.25rem, 4.8vw, 3.75rem);
-  line-height: 1.04;
-  letter-spacing: -0.035em;
-  font-weight: 800;
-  margin: 0.85rem 0 1rem;
-  max-width: 16ch;
-}
-
-.hero-wrap .lead {
-  color: #cbd5e1;
-  font-size: clamp(1rem, 1.4vw, 1.15rem);
-  line-height: 1.6;
-  max-width: 46ch;
-  margin: 0 0 1.75rem;
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.8rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #6ee7b7;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.28);
-}
-
-.hero-ctas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.hero-wrap .track {
-  margin: 0;
-  padding: 1.5rem;
-  list-style: none;
-  border-radius: var(--radius);
-  background: rgba(10, 24, 45, 0.72);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  backdrop-filter: blur(10px);
-  display: grid;
-  gap: 1rem;
-}
-
-.hero-wrap .track li {
-  display: grid;
-  gap: 0.15rem;
-  padding-left: 1rem;
-  border-left: 2px solid rgba(16, 185, 129, 0.55);
-  font-weight: 600;
-  color: #f8fafc;
-}
-
-.hero-wrap .track li small {
-  color: #94a3b8;
-  font-weight: 400;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-wrap::after {
-    content: "";
-    position: absolute;
-    width: 520px;
-    height: 520px;
-    top: -220px;
-    left: 22%;
-    z-index: -1;
-    pointer-events: none;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, transparent 70%);
-    animation: heroSpotlight 16s ease-in-out infinite alternate;
-  }
-  @keyframes heroSpotlight {
-    from { transform: translate3d(-4%, 0, 0); }
-    to   { transform: translate3d(8%, 24px, 0); }
-  }
-}
-
-@media (max-width: 860px) {
-  .hero-wrap .hero { grid-template-columns: 1fr; }
-  .hero-wm { display: none; }
-}
     /* Ticker & Feature Bands */
-.ticker-band { background: var(--bg-alt); border-bottom: 1px solid var(--line); padding: 1.25rem 0; }
-.ticker-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.9rem; font-size: 0.85rem; }
-.ticker-tab { font-weight: 700; color: var(--ink); }
-.ticker-status { margin-left: auto; color: var(--mute); font-size: 0.8rem; }
-.ticker-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; }
-.ticker-card { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.9rem 1rem; border-radius: var(--radius); background: var(--bg); border: 1px solid var(--line); }
-.ticker-left { display: flex; align-items: center; gap: 0.7rem; }
-.ticker-arrow { font-weight: 800; color: var(--g); }
-.ticker-arrow.down { color: var(--red); }
-.ticker-sym { font-size: 0.8rem; color: var(--mute); font-weight: 600; }
-.ticker-price { font-weight: 700; }
-.ticker-btn { text-decoration: none; font-size: 0.82rem; font-weight: 700; padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); }
+    .ticker-band { background: var(--bg-alt); border-bottom: 1px solid var(--line); padding: 1.25rem 0; }
+    .ticker-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.9rem; font-size: 0.85rem; }
+    .ticker-tab { font-weight: 700; color: var(--ink); }
+    .ticker-status { margin-left: auto; color: var(--mute); font-size: 0.8rem; }
+    .ticker-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; }
+    .ticker-card { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.9rem 1rem; border-radius: var(--radius); background: var(--bg); border: 1px solid var(--line); }
+    .ticker-left { display: flex; align-items: center; gap: 0.7rem; }
+    .ticker-arrow { font-weight: 800; color: var(--g); }
+    .ticker-arrow.down { color: var(--red); }
+    .ticker-sym { font-size: 0.8rem; color: var(--mute); font-weight: 600; }
+    .ticker-price { font-weight: 700; }
+    .ticker-btn { text-decoration: none; font-size: 0.82rem; font-weight: 700; padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); }
 
-.band { padding: 3.5rem 0; }
-.band.alt { background: var(--bg-alt); }
-.band-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem; }
-.band-head h2 { margin: 0 0 0.25rem; }
-.band-head p { margin: 0; color: var(--mute); }
+    .band { padding: 3.5rem 0; }
+    .band.alt { background: var(--bg-alt); }
+    .band-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem; }
+    .band-head h2 { margin: 0 0 0.25rem; }
+    .band-head p { margin: 0; color: var(--mute); }
 
-.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
-.feat-card { padding: 1.35rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg); box-shadow: var(--shadow); }
-.feat-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mute); font-weight: 700; }
-.feat-val { font-size: 1.5rem; font-weight: 800; margin: 0.25rem 0 0.4rem; }
-.feat-desc { margin: 0; color: var(--mute); font-size: 0.92rem; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .feat-card { padding: 1.35rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg); box-shadow: var(--shadow); }
+    .feat-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mute); font-weight: 700; }
+    .feat-val { font-size: 1.5rem; font-weight: 800; margin: 0.25rem 0 0.4rem; }
+    .feat-desc { margin: 0; color: var(--mute); font-size: 0.92rem; }
 
-/* Plans */
-.plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.15rem; }
-.plan-card { display: flex; flex-direction: column; gap: 0.9rem; padding: 1.35rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg); box-shadow: var(--shadow); }
-.plan-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-.plan-name { margin: 0; font-size: 1.15rem; }
-.plan-badge { font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(16, 185, 129, 0.14); color: var(--g-hover); text-transform: uppercase; }
-.plan-desc { margin: 0; color: var(--mute); font-size: 0.92rem; }
-.plan-specs { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; font-size: 0.9rem; }
-.plan-specs li { display: flex; justify-content: space-between; gap: 0.75rem; border-bottom: 1px solid var(--line); padding-bottom: 0.35rem; }
-.plan-specs span { color: var(--mute); }
-.plan-card .btn { margin-top: auto; }
+    /* Plans */
+    .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.15rem; }
+    .plan-card { display: flex; flex-direction: column; gap: 0.9rem; padding: 1.35rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg); box-shadow: var(--shadow); }
+    .plan-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .plan-name { margin: 0; font-size: 1.15rem; }
+    .plan-badge { font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(16, 185, 129, 0.14); color: var(--g-hover); text-transform: uppercase; }
+    .plan-desc { margin: 0; color: var(--mute); font-size: 0.92rem; }
+    .plan-specs { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; font-size: 0.9rem; }
+    .plan-specs li { display: flex; justify-content: space-between; gap: 0.75rem; border-bottom: 1px solid var(--line); padding-bottom: 0.35rem; }
+    .plan-specs span { color: var(--mute); }
+    .plan-card .btn { margin-top: auto; }
 
-/* Auth (#signup) */
-.auth-modal { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
-.auth-side { background: var(--navy); color: #fff; padding: 2rem; display: grid; gap: 1.15rem; align-content: start; }
-.auth-stat-val { font-size: 1.2rem; font-weight: 800; color: #6ee7b7; }
-.auth-stat-lbl { font-size: 0.88rem; color: #cbd5e1; }
-.auth-main { background: var(--bg); padding: 2rem; display: grid; gap: 0.9rem; }
-.auth-head { display: flex; align-items: center; justify-content: space-between; }
-.auth-brand { font-weight: 800; text-decoration: none; }
-.auth-close { text-decoration: none; font-size: 1.4rem; line-height: 1; }
-.auth-field { display: grid; gap: 0.35rem; margin-bottom: 0.85rem; }
-.auth-field input, .auth-field select { width: 100%; padding: 0.65rem 0.8rem; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
-.pw-wrap { position: relative; display: flex; align-items: center; }
-.pw-toggle { position: absolute; right: 0.6rem; background: none; border: 0; cursor: pointer; }
-.pw-hint { margin: 0.25rem 0 0; font-size: 0.8rem; color: var(--mute); }
-.auth-submit, .auth-google { width: 100%; }
-.auth-google { background: transparent; color: var(--ink); border: 1px solid var(--line); }
-.auth-divider { text-align: center; color: var(--mute); font-size: 0.85rem; margin: 0.5rem 0; }
-.auth-switch, .auth-terms { font-size: 0.85rem; color: var(--mute); margin: 0; }
-.auth-switch button { background: none; border: 0; color: var(--g-hover); font-weight: 700; cursor: pointer; padding: 0; }
-@media (max-width: 820px) { .auth-modal { grid-template-columns: 1fr; } }
+    /* Auth (#signup) */
+    .auth-modal { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .auth-side { background: var(--navy); color: #fff; padding: 2rem; display: grid; gap: 1.15rem; align-content: start; }
+    .auth-stat-val { font-size: 1.2rem; font-weight: 800; color: #6ee7b7; }
+    .auth-stat-lbl { font-size: 0.88rem; color: #cbd5e1; }
+    .auth-main { background: var(--bg); padding: 2rem; display: grid; gap: 0.9rem; }
+    .auth-head { display: flex; align-items: center; justify-content: space-between; }
+    .auth-brand { font-weight: 800; text-decoration: none; }
+    .auth-close { text-decoration: none; font-size: 1.4rem; line-height: 1; }
+    .auth-field { display: grid; gap: 0.35rem; margin-bottom: 0.85rem; }
+    .auth-field input, .auth-field select { width: 100%; padding: 0.65rem 0.8rem; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+    .pw-wrap { position: relative; display: flex; align-items: center; }
+    .pw-toggle { position: absolute; right: 0.6rem; background: none; border: 0; cursor: pointer; }
+    .pw-hint { margin: 0.25rem 0 0; font-size: 0.8rem; color: var(--mute); }
+    .auth-submit, .auth-google { width: 100%; }
+    .auth-google { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .auth-divider { text-align: center; color: var(--mute); font-size: 0.85rem; margin: 0.5rem 0; }
+    .auth-switch, .auth-terms { font-size: 0.85rem; color: var(--mute); margin: 0; }
+    .auth-switch button { background: none; border: 0; color: var(--g-hover); font-weight: 700; cursor: pointer; padding: 0; }
+    @media (max-width: 820px) { .auth-modal { grid-template-columns: 1fr; } }
 
-/* Footer */
-footer { background: var(--navy); color: #cbd5e1; padding: 3rem 0 2rem; margin-top: 3rem; }
-.footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem; }
-.footer-cols h3 { margin: 0 0 0.6rem; color: #fff; font-size: 0.95rem; }
-.footer-cols a { display: block; text-decoration: none; color: #94a3b8; font-size: 0.9rem; padding: 0.2rem 0; }
-.footer-cols a:hover { color: #fff; }
-.footer-legal { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.85rem; color: #94a3b8; }
-</style>
+    /* Footer */
+    footer { background: var(--navy); color: #cbd5e1; padding: 3rem 0 2rem; margin-top: 3rem; }
+    .footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem; }
+    .footer-cols h3 { margin: 0 0 0.6rem; color: #fff; font-size: 0.95rem; }
+    .footer-cols a { display: block; text-decoration: none; color: #94a3b8; font-size: 0.9rem; padding: 0.2rem 0; }
+    .footer-cols a:hover { color: #fff; }
+    .footer-legal { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.85rem; color: #94a3b8; }
+  </style>
 </head>
 <body>
 
@@ -359,26 +341,27 @@ footer { background: var(--navy); color: #cbd5e1; padding: 3rem 0 2rem; margin-t
 <main>
   <!-- HOME (FxPro-style scrolling landing page) -->
   <section id="home" class="page">
-   <div class="hero-wrap">
-  <div class="hero-wm" aria-hidden="true">27</div>
-  <div class="w hero">
-    <div>
-      <span class="hero-badge">2027 · New Year Special</span>
-      <h1>Another Year of Investing Like a Pro!</h1>
-      <p class="lead">Explore BitBud's 2027 milestones, compare all 5 investment plans, and get started in minutes.</p>
-      <div class="hero-ctas">
-        <a class="btn" href="#signup">Get Started</a>
-        <a class="btn btn-outline" href="#plans">View Plans</a>
+    <div class="hero-wrap">
+      <div class="hero-wm" aria-hidden="true">27</div>
+      <div class="w hero">
+        <div>
+          <span class="hero-badge">2027 · New Year Special</span>
+          <h1>Another Year of Investing Like a Pro!</h1>
+          <p class="lead">Explore BitBud's 2027 milestones, compare all 5 investment plans, and get started in minutes.</p>
+          <div class="hero-ctas">
+            <a class="btn" href="#signup">Get Started</a>
+            <a class="btn btn-outline" href="#signup" id="hero-view-plans">View Plans</a>
+          </div>
+        </div>
+        <ol class="track" aria-label="How a deposit reaches your dashboard">
+          <li>Create &amp; verify your account<small>Quick email or Google sign-in</small></li>
+          <li>Choose a plan &amp; review terms<small>Limits, coins, and duration upfront</small></li>
+          <li>Track live crypto markets<small>BTC, ETH &amp; USDC price updates</small></li>
+          <li>Manage everything in one place<small>Clear balances and withdrawal terms</small></li>
+        </ol>
       </div>
     </div>
-    <ol class="track" aria-label="How a deposit reaches your dashboard">
-      <li>Create &amp; verify your account<small>Quick email or Google sign-in</small></li>
-      <li>Choose a plan &amp; review terms<small>Limits, coins, and duration upfront</small></li>
-      <li>Track live crypto markets<small>BTC, ETH &amp; USDC price updates</small></li>
-      <li>Manage everything in one place<small>Clear balances and withdrawal terms</small></li>
-    </ol>
-  </div>
-</div>
+
     <!-- Live BTC / ETH / USDC Price Ticker -->
     <div class="ticker-band">
       <div class="w">
@@ -421,7 +404,8 @@ footer { background: var(--navy); color: #cbd5e1; padding: 3rem 0 2rem; margin-t
           </div>
         </div>
       </div>
-</div>
+    </div>
+
     <!-- Feature Highlights Grid -->
     <div class="band">
       <div class="w">
@@ -552,75 +536,74 @@ footer { background: var(--navy); color: #cbd5e1; padding: 3rem 0 2rem; margin-t
   </section>
 
   <!-- SIGNUP / LOGIN -->
- <!-- SIGNUP / LOGIN -->
-<section id="signup" class="page">
-  <div class="auth-modal">
-    <aside class="auth-side" aria-label="BitBud Highlights">
-      <div><div class="auth-stat-val">5 Tiers</div><div class="auth-stat-lbl">Structured Investment Plans</div></div>
-      <div><div class="auth-stat-val">0% Hidden</div><div class="auth-stat-lbl">Upfront Fee Clarity</div></div>
-      <div><div class="auth-stat-val">24/7</div><div class="auth-stat-lbl">Live BTC, ETH &amp; USDC Prices</div></div>
-      <div><div class="auth-stat-val">Ledger</div><div class="auth-stat-lbl">Account &amp; Audit Security</div></div>
-      <div><div class="auth-stat-val">PKCE</div><div class="auth-stat-lbl">Google &amp; Email Sign-In</div></div>
-    </aside>
+  <section id="signup" class="page">
+    <div class="auth-modal">
+      <aside class="auth-side" aria-label="BitBud Highlights">
+        <div><div class="auth-stat-val">5 Tiers</div><div class="auth-stat-lbl">Structured Investment Plans</div></div>
+        <div><div class="auth-stat-val">0% Hidden</div><div class="auth-stat-lbl">Upfront Fee Clarity</div></div>
+        <div><div class="auth-stat-val">24/7</div><div class="auth-stat-lbl">Live BTC, ETH &amp; USDC Prices</div></div>
+        <div><div class="auth-stat-val">Ledger</div><div class="auth-stat-lbl">Account &amp; Audit Security</div></div>
+        <div><div class="auth-stat-val">PKCE</div><div class="auth-stat-lbl">Google &amp; Email Sign-In</div></div>
+      </aside>
 
-    <div class="auth-main">
-      <div class="auth-head">
-        <a class="auth-brand" href="#home">BitBud</a>
-        <a class="auth-close" href="#home" aria-label="Close">×</a>
-      </div>
+      <div class="auth-main">
+        <div class="auth-head">
+          <a class="auth-brand" href="#home">BitBud</a>
+          <a class="auth-close" href="#home" aria-label="Close">×</a>
+        </div>
 
-      <h1 id="authtitle">Register a New Profile</h1>
-      <p id="authmsg" role="status"></p>
+        <h1 id="authtitle">Register a New Profile</h1>
+        <p id="authmsg" role="status"></p>
 
-      <div id="out">
-        <form id="auth">
-          <div class="auth-field" id="country-wrap">
-            <label for="auth-country">Your country of residence</label>
-            <select id="auth-country" name="country">
-              <option value="Nigeria" selected>Nigeria</option>
-              <option value="United States">United States</option>
-              <option value="United Kingdom">United Kingdom</option>
-              <option value="Canada">Canada</option>
-              <option value="Ghana">Ghana</option>
-              <option value="South Africa">South Africa</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-
-          <div class="auth-field">
-            <label for="auth-email">Email</label>
-            <input id="auth-email" name="email" type="email" placeholder="Enter your e-mail" autocomplete="email" required>
-          </div>
-
-          <div class="auth-field">
-            <label for="auth-pw">Password</label>
-            <div class="pw-wrap">
-              <input id="auth-pw" name="password" type="password" placeholder="Create your password" minlength="8" autocomplete="current-password" required>
-              <button class="pw-toggle" type="button" id="pw-toggle" aria-label="Show password">👁</button>
+        <div id="out">
+          <form id="auth">
+            <div class="auth-field" id="country-wrap">
+              <label for="auth-country">Your country of residence</label>
+              <select id="auth-country" name="country">
+                <option value="Nigeria" selected>Nigeria</option>
+                <option value="United States">United States</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Canada">Canada</option>
+                <option value="Ghana">Ghana</option>
+                <option value="South Africa">South Africa</option>
+                <option value="Other">Other</option>
+              </select>
             </div>
-            <p class="pw-hint" id="pw-hint">Minimum 8 characters, including digits and symbols</p>
-          </div>
 
-          <button class="btn auth-submit" id="auth-submit-btn" value="signup">Register with BitBud</button>
-        </form>
+            <div class="auth-field">
+              <label for="auth-email">Email</label>
+              <input id="auth-email" name="email" type="email" placeholder="Enter your e-mail" autocomplete="email" required>
+            </div>
 
-        <div class="auth-divider">or</div>
-        <button class="btn auth-google" id="google" type="button">Continue with Google</button>
+            <div class="auth-field">
+              <label for="auth-pw">Password</label>
+              <div class="pw-wrap">
+                <input id="auth-pw" name="password" type="password" placeholder="Create your password" minlength="8" autocomplete="current-password" required>
+                <button class="pw-toggle" type="button" id="pw-toggle" aria-label="Show password">👁</button>
+              </div>
+              <p class="pw-hint" id="pw-hint">Minimum 8 characters, including digits and symbols</p>
+            </div>
 
-        <p class="auth-switch">
-          <span id="auth-switch-text">Already have a profile?</span>
-          <button type="button" id="auth-mode-toggle">Log In</button>
-        </p>
-        <p class="auth-terms">By registering you agree to our <a href="#terms">Terms and conditions</a> and <a href="#privacy">Privacy Policy</a>.</p>
-      </div>
+            <button class="btn auth-submit" id="auth-submit-btn" value="signup">Register with BitBud</button>
+          </form>
 
-      <div id="in" hidden>
-        <p>Signed in as <strong id="who"></strong></p>
-        <button class="btn" id="signout" type="button">Sign out</button>
+          <div class="auth-divider">or</div>
+          <button class="btn auth-google" id="google" type="button">Continue with Google</button>
+
+          <p class="auth-switch">
+            <span id="auth-switch-text">Already have a profile?</span>
+            <button type="button" id="auth-mode-toggle">Log In</button>
+          </p>
+          <p class="auth-terms">By registering you agree to our <a href="#terms">Terms and conditions</a> and <a href="#privacy">Privacy Policy</a>.</p>
+        </div>
+
+        <div id="in" hidden>
+          <p>Signed in as <strong id="who"></strong></p>
+          <button class="btn" id="signout" type="button">Sign out</button>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
   <!-- LEGAL -->
   <section id="terms" class="page w"><h1>Terms of Service</h1><p class="note">Draft placeholder for legal review prior to launch.</p></section>
@@ -839,24 +822,40 @@ footer { background: var(--navy); color: #cbd5e1; padding: 3rem 0 2rem; margin-t
 
     function note(t) { $("authmsg").textContent = t; }
 
-// Toggle Register / Log In mode & password visibility
-var isSignupMode = true;
-$("auth-mode-toggle").onclick = function () {
-  isSignupMode = !isSignupMode;
-  $("authtitle").textContent = isSignupMode ? "Register a New Profile" : "Log In to BitBud";
-  $("auth-submit-btn").textContent = isSignupMode ? "Register with BitBud" : "Log In";
-  $("auth-submit-btn").value = isSignupMode ? "signup" : "login";
-  $("auth-switch-text").textContent = isSignupMode ? "Already have a profile?" : "Don't have a profile?";
-  $("auth-mode-toggle").textContent = isSignupMode ? "Log In" : "Register";
-  $("country-wrap").hidden = !isSignupMode;
-  $("pw-hint").hidden = !isSignupMode;
-  note("");
-};
-$("pw-toggle").onclick = function () {
-  var inp = $("auth-pw");
-  inp.type = inp.type === "password" ? "text" : "password";
-};
+    // Toggle Register / Log In mode & password visibility
+    var isSignupMode = true;
+    $("auth-mode-toggle").onclick = function () {
+      isSignupMode = !isSignupMode;
+      $("authtitle").textContent = isSignupMode ? "Register a New Profile" : "Log In to BitBud";
+      $("auth-submit-btn").textContent = isSignupMode ? "Register with BitBud" : "Log In";
+      $("auth-submit-btn").value = isSignupMode ? "signup" : "login";
+      $("auth-switch-text").textContent = isSignupMode ? "Already have a profile?" : "Don't have a profile?";
+      $("auth-mode-toggle").textContent = isSignupMode ? "Log In" : "Register";
+      $("country-wrap").hidden = !isSignupMode;
+      $("pw-hint").hidden = !isSignupMode;
+      note("");
+    };
+    $("pw-toggle").onclick = function () {
+      var inp = $("auth-pw");
+      inp.type = inp.type === "password" ? "text" : "password";
+    };
+
     var here = location.origin + location.pathname;
+    var viewPlansBtn = $("hero-view-plans");
+    if (viewPlansBtn) {
+      viewPlansBtn.addEventListener("click", async function (e) {
+        e.preventDefault();
+        var res = await db.auth.getSession();
+        var session = res && res.data && res.data.session;
+        if (session) {
+          location.hash = "#plans";
+          return;
+        }
+        try { sessionStorage.setItem("bitbud_after_auth", "#plans"); } catch (_) {}
+        location.hash = "#signup";
+      });
+    }
+
     $("google").onclick = async function () {
       var r = await db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: here } });
       if (r.error) note(r.error.message);
@@ -880,7 +879,19 @@ $("pw-toggle").onclick = function () {
       $("authtitle").textContent = u ? "Your account" : "Create your account or log in";
       $("hdr-cta").textContent = u ? "My account" : "Get started";
       $("hdr-login").hidden = !!u;
-      if (u && location.search.includes("code=")) { history.replaceState(null, "", here + "#signup"); show(); }
+
+      var nextHash = "";
+      try {
+        nextHash = sessionStorage.getItem("bitbud_after_auth") || "";
+        if (u && nextHash) sessionStorage.removeItem("bitbud_after_auth");
+      } catch (_) {}
+
+      if (u && location.search.includes("code=")) {
+        history.replaceState(null, "", here + (nextHash || "#signup"));
+        show();
+      } else if (u && nextHash === "#plans") {
+        location.hash = "#plans";
+      }
     });
 
     load();
