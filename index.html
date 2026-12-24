@@ -15,11 +15,11 @@
       --mute: #52627a;
       --line: #e2e8f0;
       --navy: #071426;
-      --navy-card: #0e223d;
       --g: #10b981;
       --g-hover: #059669;
       --on-g: #042419;
       --red: #ef4444;
+      --accent-red: #d92d20;
       --radius: 14px;
       --shadow: 0 10px 30px rgba(7, 20, 38, 0.06);
     }
@@ -42,7 +42,7 @@
       color: var(--ink);
       font: 16px/1.6 'Inter', system-ui, -apple-system, sans-serif;
     }
-    .w { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
+    .w { max-width: 76rem; margin: 0 auto; padding: 0 1.25rem; }
     a { color: inherit; }
     [hidden] { display: none !important; }
 
@@ -51,7 +51,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(7, 20, 38, 0.94);
+      background: rgba(7, 20, 38, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       color: #fff;
@@ -60,7 +60,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.75rem 1.5rem;
+      gap: 0.75rem 1.35rem;
       padding-block: 0.85rem;
     }
     .logo {
@@ -80,17 +80,16 @@
       background: var(--g);
       margin-left: 0.18em;
     }
-    nav.main-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.2rem; }
+    nav.main-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.15rem; }
     nav.main-nav a {
       text-decoration: none;
       color: #cbd5e1;
       font-size: 0.92rem;
       font-weight: 500;
-      transition: color 0.15s;
     }
     nav.main-nav a:hover,
     nav.main-nav a[aria-current] { color: #fff; }
-    .hdr-actions { display: flex; align-items: center; gap: 0.75rem; }
+    .hdr-actions { display: flex; align-items: center; gap: 0.75rem; position: relative; }
     .link-login { text-decoration: none; font-weight: 600; font-size: 0.92rem; color: #e2e8f0; }
     .link-login:hover { color: var(--g); }
     .btn {
@@ -99,28 +98,80 @@
       justify-content: center;
       background: var(--g);
       color: var(--on-g);
-      padding: 0.6rem 1.25rem;
+      padding: 0.58rem 1.2rem;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       text-decoration: none;
       border: 0;
       cursor: pointer;
-      transition: background 0.15s, transform 0.15s;
     }
-    .btn:hover { background: var(--g-hover); transform: translateY(-1px); }
+    .btn:hover { background: var(--g-hover); }
     .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
     .btn-soft {
       background: var(--bg-alt);
       color: var(--ink);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 0.55rem 1rem;
+      padding: 0.52rem 0.95rem;
       font-weight: 600;
+      font-size: 0.88rem;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
     }
     .btn-soft:hover { border-color: var(--g); }
+
+    /* Notifications Bell & Popover */
+    .notif-btn {
+      position: relative;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-radius: 999px;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .notif-dot {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--g);
+      color: var(--on-g);
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+    }
+    .notif-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 0.55rem);
+      width: min(360px, 92vw);
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 40px rgba(7, 20, 38, 0.22);
+      padding: 0.9rem;
+      z-index: 80;
+      display: grid;
+      gap: 0.65rem;
+    }
+    .notif-head { display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 0.92rem; }
+    .notif-clear { background: none; border: 0; color: var(--g-hover); font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+    .notif-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; max-height: 270px; overflow: auto; }
+    .notif-item { padding: 0.65rem 0.75rem; border-radius: 10px; background: var(--bg-alt); border-left: 3px solid var(--g); font-size: 0.84rem; display: grid; gap: 0.15rem; }
+    .notif-item.read { opacity: 0.72; border-left-color: var(--line); }
+    .notif-time { font-size: 0.74rem; color: var(--mute); }
 
     /* Views */
     section.page { display: none; padding-block: 2.25rem; min-height: 60vh; }
@@ -157,14 +208,14 @@
     .hero-wrap .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
     .hero-wrap h1 { font-size: clamp(2.25rem, 4.8vw, 3.75rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 800; margin: 0.85rem 0 1rem; max-width: 16ch; }
     .hero-wrap .lead { color: #cbd5e1; font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.6; max-width: 46ch; margin: 0 0 1.75rem; }
-    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; color: #6ee7b7; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.28); }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: #6ee7b7; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.28); }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .hero-wrap .track { margin: 0; padding: 1.5rem; list-style: none; border-radius: var(--radius); background: rgba(10, 24, 45, 0.72); border: 1px solid rgba(148, 163, 184, 0.18); backdrop-filter: blur(10px); display: grid; gap: 1rem; }
+    .hero-wrap .track { margin: 0; padding: 1.5rem; list-style: none; border-radius: var(--radius); background: rgba(10, 24, 45, 0.72); border: 1px solid rgba(148, 163, 184, 0.18); display: grid; gap: 1rem; }
     .hero-wrap .track li { display: grid; gap: 0.15rem; padding-left: 1rem; border-left: 2px solid rgba(16, 185, 129, 0.55); font-weight: 600; color: #f8fafc; }
     .hero-wrap .track li small { color: #94a3b8; font-weight: 400; }
     @media (max-width: 860px) { .hero-wrap .hero { grid-template-columns: 1fr; } .hero-wm { display: none; } }
 
-    /* Ticker & Feature Bands */
+    /* Ticker & Bands */
     .ticker-band { background: var(--bg-alt); border-bottom: 1px solid var(--line); padding: 1.25rem 0; }
     .ticker-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.9rem; font-size: 0.85rem; }
     .ticker-tab { font-weight: 700; color: var(--ink); }
@@ -188,6 +239,35 @@
     .feat-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mute); font-weight: 700; }
     .feat-val { font-size: 1.5rem; font-weight: 800; margin: 0.25rem 0 0.4rem; }
     .feat-desc { margin: 0; color: var(--mute); font-size: 0.92rem; }
+
+    /* FxPro Discover / Markets Hub */
+    .discover-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+    .discover-head h1, .discover-head h2 { margin: 0; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .pill-btn {
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .pill-btn.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .signals-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .signal-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); padding: 1.15rem; display: grid; gap: 0.65rem; box-shadow: var(--shadow); }
+    .signal-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .signal-pair { font-weight: 800; font-size: 1rem; }
+    .signal-bias { font-size: 0.78rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px; }
+    .signal-bias.down { background: rgba(217, 45, 32, 0.12); color: var(--accent-red); }
+    .signal-bias.up { background: rgba(16, 185, 129, 0.14); color: var(--g-hover); }
+    .spark-bar { height: 56px; border-radius: 10px; background: var(--bg-alt); border: 1px solid var(--line); display: flex; align-items: flex-end; gap: 4px; padding: 8px; }
+    .spark-bar span { flex: 1; border-radius: 3px 3px 0 0; background: var(--g); opacity: 0.75; }
+    .spark-bar.down span { background: var(--accent-red); }
+    .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .news-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); padding: 1.1rem; display: grid; gap: 0.45rem; }
+    .news-tag { font-size: 0.75rem; font-weight: 700; color: var(--g-hover); text-transform: uppercase; }
 
     /* Plans */
     .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.15rem; }
@@ -229,7 +309,7 @@
     .auth-switch, .auth-terms { font-size: 0.85rem; color: var(--mute); margin: 0; }
     .auth-switch button { background: none; border: 0; color: var(--g-hover); font-weight: 700; cursor: pointer; padding: 0; }
 
-    /* Dashboard */
+    /* FxPro-style Dashboard */
     .dash-shell { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 1.5rem; align-items: start; }
     .dash-rail { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.75rem; display: grid; gap: 0.3rem; box-shadow: var(--shadow); position: sticky; top: 4.75rem; }
     .dash-nav-btn { width: 100%; text-align: left; background: transparent; border: 0; color: var(--ink); padding: 0.7rem 0.85rem; border-radius: 10px; font-weight: 600; font-size: 0.92rem; cursor: pointer; text-decoration: none; display: block; }
@@ -260,27 +340,14 @@
     /* Deposit panel */
     .deposit-shell { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 1.25rem; align-items: start; }
     .method-list { display: grid; gap: 0.6rem; }
-    .method-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.85rem 1rem;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--bg-alt);
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
+    .method-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-alt); color: var(--ink); font-weight: 700; font-size: 0.92rem; cursor: pointer; }
     .method-btn.on { border-color: var(--g); background: rgba(16, 185, 129, 0.1); }
     .method-sub { font-size: 0.78rem; color: var(--mute); font-weight: 500; }
     .deposit-box { border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; background: var(--bg-alt); display: grid; gap: 0.95rem; }
     .deposit-pill { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; font-weight: 700; color: var(--g-hover); background: rgba(16, 185, 129, 0.14); padding: 0.25rem 0.65rem; border-radius: 999px; }
     .deposit-summary { display: flex; justify-content: space-between; align-items: baseline; padding-top: 0.75rem; border-top: 1px solid var(--line); }
     .deposit-status { font-size: 0.88rem; color: var(--g-hover); font-weight: 600; min-height: 1.25rem; }
-    @media (max-width: 900px) { .dash-shell, .auth-modal, .grid-2, .deposit-shell { grid-template-columns: 1fr; } .dash-rail { position: static; } }
+    @media (max-width: 900px) { .dash-shell, .auth-modal, .grid-2, .deposit-shell, .signals-grid { grid-template-columns: 1fr; } .dash-rail { position: static; } }
 
     /* Footer */
     footer { background: var(--navy); color: #cbd5e1; padding: 3rem 0 2rem; margin-top: 3rem; }
@@ -305,8 +372,20 @@
       <a href="#faq">FAQ</a>
     </nav>
     <div class="hdr-actions">
+      <button class="notif-btn" type="button" id="notif-toggle" aria-expanded="false" aria-controls="notif-panel">
+        <span>Notifications</span>
+        <span class="notif-dot" id="notif-count">2</span>
+      </button>
       <a class="link-login" href="#signup" id="hdr-login">Log in</a>
       <a class="btn" href="#signup" id="hdr-cta">Get started</a>
+
+      <div class="notif-panel" id="notif-panel" hidden>
+        <div class="notif-head">
+          <span>Notifications</span>
+          <button class="notif-clear" type="button" id="notif-mark-read">Mark all read</button>
+        </div>
+        <ul class="notif-list" id="notif-list"></ul>
+      </div>
     </div>
   </div>
 </header>
@@ -347,30 +426,21 @@
           <div class="ticker-card">
             <div class="ticker-left">
               <span class="ticker-arrow" id="arr-btc">↑</span>
-              <div>
-                <div class="ticker-sym">BTC / USD</div>
-                <div class="ticker-price" id="price-btc">—</div>
-              </div>
+              <div><div class="ticker-sym">BTC / USD</div><div class="ticker-price" id="price-btc">—</div></div>
             </div>
             <a class="ticker-btn" href="#plans">Plans</a>
           </div>
           <div class="ticker-card">
             <div class="ticker-left">
               <span class="ticker-arrow" id="arr-eth">↑</span>
-              <div>
-                <div class="ticker-sym">ETH / USD</div>
-                <div class="ticker-price" id="price-eth">—</div>
-              </div>
+              <div><div class="ticker-sym">ETH / USD</div><div class="ticker-price" id="price-eth">—</div></div>
             </div>
             <a class="ticker-btn" href="#plans">Plans</a>
           </div>
           <div class="ticker-card">
             <div class="ticker-left">
               <span class="ticker-arrow" id="arr-usdc">→</span>
-              <div>
-                <div class="ticker-sym">USDC / USD</div>
-                <div class="ticker-price" id="price-usdc">—</div>
-              </div>
+              <div><div class="ticker-sym">USDC / USD</div><div class="ticker-price" id="price-usdc">—</div></div>
             </div>
             <a class="ticker-btn" href="#markets">View</a>
           </div>
@@ -400,15 +470,16 @@
     </div>
   </section>
 
-  <!-- MARKETS -->
+  <!-- MARKETS / DISCOVER (FxPro-inspired layout) -->
   <section id="markets" class="page w">
-    <h1>Markets</h1>
-    <p>Core cryptocurrencies supported on BitBud with live USD reference prices from CoinGecko.</p>
-    <dl>
-      <div><dt>Bitcoin (BTC)</dt><dd>The first and largest cryptocurrency by market value. High volatility.</dd></div>
-      <div><dt>Ethereum (ETH)</dt><dd>The native asset of the Ethereum smart-contract network. Volatile.</dd></div>
-      <div><dt>USD Coin (USDC)</dt><dd>A dollar-pegged stablecoin. Subject to issuer and market risks.</dd></div>
-    </dl>
+    <div class="discover-head">
+      <div>
+        <h1>Discover</h1>
+        <p class="dash-wallet-id">Trading signals and market notes for BitBud assets</p>
+      </div>
+      <a class="btn" href="#signup">Open Wallet</a>
+    </div>
+    <div id="discover-mount"></div>
   </section>
 
   <!-- HOW IT WORKS -->
@@ -539,12 +610,13 @@
       </div>
     </div>
 
-    <!-- Signed-in Dashboard (no mobile app card, no Nigeria references) -->
+    <!-- Signed-in FxPro-style Dashboard -->
     <div id="in" class="w" hidden>
       <div class="dash-shell">
         <aside class="dash-rail" aria-label="Dashboard navigation">
           <button class="dash-nav-btn on" type="button" data-tab="wallet">Wallet &amp; Accounts</button>
           <button class="dash-nav-btn" type="button" data-tab="deposit">Deposit</button>
+          <button class="dash-nav-btn" type="button" data-tab="discover">Discover</button>
           <button class="dash-nav-btn" type="button" data-tab="profile">Personal Details</button>
           <a class="dash-nav-btn" href="#plans">Investment Plans</a>
           <a class="dash-nav-btn" href="#fees">Fees</a>
@@ -590,7 +662,7 @@
 
             <div class="dash-card-head" style="margin-top:0.25rem;">
               <h3 style="margin:0;">Your plan allocations</h3>
-              <a class="btn-soft" href="#plans" style="text-decoration:none;">+ Browse Plans</a>
+              <a class="btn-soft" href="#plans">+ Browse Plans</a>
             </div>
             <div class="acct-tabs">
               <button class="acct-tab on" type="button" id="tab-active-accts">Active allocations</button>
@@ -599,7 +671,7 @@
             <div class="acct-grid" id="acct-grid"></div>
           </div>
 
-          <!-- Deposit Tab (Credit/Debit Card, USDT, Bitcoin, Ethereum) -->
+          <!-- Deposit Tab -->
           <div id="dash-tab-deposit" class="dash-card" hidden>
             <div class="dash-card-head">
               <div>
@@ -611,22 +683,10 @@
 
             <div class="deposit-shell">
               <div class="method-list" role="tablist" aria-label="Deposit methods">
-                <button class="method-btn on" type="button" data-method="Credit/Debit Card">
-                  <span>Credit/Debit Card</span>
-                  <span class="method-sub">Visa · MC</span>
-                </button>
-                <button class="method-btn" type="button" data-method="USDT">
-                  <span>USDT</span>
-                  <span class="method-sub">TRC20 / ERC20</span>
-                </button>
-                <button class="method-btn" type="button" data-method="Bitcoin">
-                  <span>Bitcoin</span>
-                  <span class="method-sub">BTC</span>
-                </button>
-                <button class="method-btn" type="button" data-method="Ethereum">
-                  <span>Ethereum</span>
-                  <span class="method-sub">ETH</span>
-                </button>
+                <button class="method-btn on" type="button" data-method="Credit/Debit Card"><span>Credit/Debit Card</span><span class="method-sub">Visa · MC</span></button>
+                <button class="method-btn" type="button" data-method="USDT"><span>USDT</span><span class="method-sub">TRC20 / ERC20</span></button>
+                <button class="method-btn" type="button" data-method="Bitcoin"><span>Bitcoin</span><span class="method-sub">BTC</span></button>
+                <button class="method-btn" type="button" data-method="Ethereum"><span>Ethereum</span><span class="method-sub">ETH</span></button>
               </div>
 
               <form id="deposit-form" class="deposit-box">
@@ -636,27 +696,15 @@
                 </div>
 
                 <div id="card-fields">
-                  <div class="auth-field">
-                    <label for="d-card">Card number</label>
-                    <input id="d-card" type="text" inputmode="numeric" placeholder="•••• •••• •••• ••••">
-                  </div>
+                  <div class="auth-field"><label for="d-card">Card number</label><input id="d-card" type="text" inputmode="numeric" placeholder="•••• •••• •••• ••••"></div>
                   <div class="grid-2">
-                    <div class="auth-field">
-                      <label for="d-exp">Expiry date</label>
-                      <input id="d-exp" type="text" placeholder="MM / YY">
-                    </div>
-                    <div class="auth-field">
-                      <label for="d-cvv">CVV</label>
-                      <input id="d-cvv" type="text" inputmode="numeric" placeholder="•••">
-                    </div>
+                    <div class="auth-field"><label for="d-exp">Expiry date</label><input id="d-exp" type="text" placeholder="MM / YY"></div>
+                    <div class="auth-field"><label for="d-cvv">CVV</label><input id="d-cvv" type="text" inputmode="numeric" placeholder="•••"></div>
                   </div>
                 </div>
 
                 <div id="crypto-fields" hidden>
-                  <div class="auth-field">
-                    <label for="d-addr">Deposit address (preview)</label>
-                    <input id="d-addr" type="text" readonly>
-                  </div>
+                  <div class="auth-field"><label for="d-addr">Deposit address (preview)</label><input id="d-addr" type="text" readonly></div>
                 </div>
 
                 <div class="auth-field">
@@ -674,6 +722,17 @@
                 <button class="btn" type="submit">Continue deposit</button>
               </form>
             </div>
+          </div>
+
+          <!-- Discover Tab inside Dashboard -->
+          <div id="dash-tab-discover" class="dash-card" hidden>
+            <div class="dash-card-head">
+              <div>
+                <h2 style="margin:0;">Discover</h2>
+                <span class="dash-wallet-id">Trading signals &amp; market news</span>
+              </div>
+            </div>
+            <div id="dash-discover-mount"></div>
           </div>
 
           <!-- Personal Details Tab -->
@@ -728,11 +787,7 @@
   <section id="admin" class="page w">
     <h1>Admin</h1>
     <p id="msg" role="status"></p>
-    <form id="login">
-      <label>Email<input name="email" type="email" required></label>
-      <label>Password<input name="password" type="password" required></label>
-      <button class="btn">Sign in</button>
-    </form>
+    <form id="login"><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" required></label><button class="btn">Sign in</button></form>
     <div id="panel" hidden>
       <h2>Investment plan</h2>
       <form id="plan">
@@ -819,13 +874,118 @@
   if (URL_) {
     var db = supabase.createClient(URL_, KEY, { auth: { flowType: "pkce" } });
     var $ = function (i) { return document.getElementById(i); };
-    var plans = [], currentUserId = "", showPreviewTiers = false, selectedMethod = "Credit/Debit Card";
+    var plans = [], currentUserId = "", showPreviewTiers = false, selectedMethod = "Credit/Debit Card", discoverCat = "Popular";
 
     var addresses = {
       "USDT": "TBitBudPreviewTRC209xK4mQ2vL8nP",
       "Bitcoin": "bc1qbitbudpreview7x9m2k4p8r",
       "Ethereum": "0xBitBudPreviewERC2091c4e7a2b"
     };
+
+    var signals = [
+      { pair: "BTC / USD", cat: "Popular", bias: "Intraday", dir: "up", note: "Holding above key demand zone with steady spot volume.", bars: [38, 44, 42, 55, 62, 59, 76, 84] },
+      { pair: "ETH / USD", cat: "Popular", bias: "Intraday", dir: "down", note: "Short-term pullback testing layered moving averages.", bars: [82, 74, 70, 66, 69, 58, 52, 45] },
+      { pair: "SOL / USD", cat: "Crypto", bias: "Intraday", dir: "up", note: "Momentum constructive while buyers defend recent lows.", bars: [30, 36, 48, 46, 58, 70, 72, 88] },
+      { pair: "USDC / USD", cat: "Stablecoins", bias: "Pegged", dir: "up", note: "Trading tightly around $1.00 reference liquidity.", bars: [55, 56, 55, 56, 55, 56, 55, 56] }
+    ];
+
+    var newsItems = [
+      { tag: "Crypto", title: "BTC & ETH allocation guide for multi-tier plans", time: "Today · BitBud Research" },
+      { tag: "Stablecoins", title: "Understanding USDC liquidity and settlement risk", time: "Today · BitBud Research" },
+      { tag: "Fees", title: "Version-locked plan terms explained before deposit", time: "Yesterday · BitBud Desk" }
+    ];
+
+    var notifications = [
+      { id: 1, text: "Welcome to BitBud — review plan terms before funding.", time: "Just now", read: false },
+      { id: 2, text: "Live BTC, ETH & USDC reference feeds are active.", time: "5m ago", read: false }
+    ];
+
+    function renderNotifications() {
+      var unread = notifications.filter(function (n) { return !n.read; }).length;
+      $("notif-count").textContent = String(unread);
+      $("notif-count").hidden = unread === 0;
+      $("notif-list").replaceChildren(...notifications.map(function (n) {
+        var li = document.createElement("li");
+        li.className = "notif-item" + (n.read ? " read" : "");
+        var txt = document.createElement("div"); txt.textContent = n.text;
+        var tm = document.createElement("div"); tm.className = "notif-time"; tm.textContent = n.time;
+        li.append(txt, tm);
+        return li;
+      }));
+    }
+
+    function pushNotification(text) {
+      notifications.unshift({ id: Date.now(), text: text, time: "Just now", read: false });
+      notifications = notifications.slice(0, 12);
+      renderNotifications();
+    }
+
+    $("notif-toggle").onclick = function (e) {
+      e.stopPropagation();
+      var open = $("notif-panel").hidden;
+      $("notif-panel").hidden = !open;
+      $("notif-toggle").setAttribute("aria-expanded", String(open));
+    };
+    $("notif-mark-read").onclick = function () {
+      notifications.forEach(function (n) { n.read = true; });
+      renderNotifications();
+    };
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".hdr-actions")) {
+        $("notif-panel").hidden = true;
+        $("notif-toggle").setAttribute("aria-expanded", "false");
+      }
+    });
+    renderNotifications();
+
+    function renderDiscoverInto(target) {
+      var cats = ["Popular", "Crypto", "Stablecoins"];
+      var pills = document.createElement("div"); pills.className = "pill-row";
+      cats.forEach(function (c) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill-btn" + (discoverCat === c ? " on" : "");
+        b.textContent = c;
+        b.onclick = function () { discoverCat = c; renderAllDiscover(); };
+        pills.append(b);
+      });
+
+      var filtered = discoverCat === "Popular" ? signals : signals.filter(function (s) { return s.cat === discoverCat; });
+      var sGrid = document.createElement("div"); sGrid.className = "signals-grid";
+      filtered.forEach(function (s) {
+        var card = document.createElement("article"); card.className = "signal-card";
+        var top = document.createElement("div"); top.className = "signal-top";
+        var pair = document.createElement("span"); pair.className = "signal-pair"; pair.textContent = s.pair;
+        var bias = document.createElement("span"); bias.className = "signal-bias " + s.dir; bias.textContent = (s.dir === "up" ? "▲ " : "▼ ") + s.bias;
+        top.append(pair, bias);
+
+        var bar = document.createElement("div"); bar.className = "spark-bar" + (s.dir === "down" ? " down" : "");
+        s.bars.forEach(function (h) { var sp = document.createElement("span"); sp.style.height = h + "%"; bar.append(sp); });
+
+        var noteEl = document.createElement("p"); noteEl.style.margin = "0"; noteEl.style.fontSize = "0.88rem"; noteEl.style.color = "var(--mute)"; noteEl.textContent = s.note;
+        card.append(top, bar, noteEl);
+        sGrid.append(card);
+      });
+
+      var nHead = document.createElement("h3"); nHead.textContent = "Market news"; nHead.style.margin = "0 0 0.75rem";
+      var nGrid = document.createElement("div"); nGrid.className = "news-grid";
+      newsItems.forEach(function (item) {
+        var nc = document.createElement("article"); nc.className = "news-card";
+        var tag = document.createElement("span"); tag.className = "news-tag"; tag.textContent = item.tag;
+        var ttl = document.createElement("strong"); ttl.textContent = item.title;
+        var tm = document.createElement("span"); tm.className = "notif-time"; tm.textContent = item.time;
+        nc.append(tag, ttl, tm);
+        nGrid.append(nc);
+      });
+
+      target.replaceChildren(pills, sGrid, nHead, nGrid);
+    }
+
+    function renderAllDiscover() {
+      renderDiscoverInto($("discover-mount"));
+      renderDiscoverInto($("dash-discover-mount"));
+    }
+    renderAllDiscover();
 
     function el(t, x, cls) {
       var e = document.createElement(t);
@@ -853,8 +1013,7 @@
         li.append(el("span", pair[0]), el("strong", pair[1] || "—"));
         ul.append(li);
       });
-      var cta = el("a", "Get started", "btn");
-      cta.href = "#signup";
+      var cta = el("a", "Get started", "btn"); cta.href = "#signup";
       card.append(top, el("p", x.description, "plan-desc"), ul, cta);
       return card;
     }
@@ -917,53 +1076,37 @@
       say(r.error ? r.error.message : "Saved.");
       if (!r.error) { e.target.reset(); load(); panel(); }
     }
-    $("plan").onsubmit = function (e) {
-      var d = Object.fromEntries(new FormData(e.target));
-      d.plan_key = $("pick").value || crypto.randomUUID();
-      save(e, "investment_plans", d);
-    };
-    $("fee").onsubmit = function (e) {
-      var d = Object.fromEntries(new FormData(e.target));
-      d.fee_key = d.label.trim().toLowerCase();
-      save(e, "fee_schedules", d);
-    };
+    $("plan").onsubmit = function (e) { var d = Object.fromEntries(new FormData(e.target)); d.plan_key = $("pick").value || crypto.randomUUID(); save(e, "investment_plans", d); };
+    $("fee").onsubmit = function (e) { var d = Object.fromEntries(new FormData(e.target)); d.fee_key = d.label.trim().toLowerCase(); save(e, "fee_schedules", d); };
 
     function note(t) { $("authmsg").textContent = t; }
     function walletKey() { return "bitbud_wallet_" + currentUserId; }
-    function getWallet() {
-      try { return JSON.parse(localStorage.getItem(walletKey()) || '{"balance":0,"tx":[]}'); } catch (_) { return { balance: 0, tx: [] }; }
-    }
+    function getWallet() { try { return JSON.parse(localStorage.getItem(walletKey()) || '{"balance":0,"tx":[]}'); } catch (_) { return { balance: 0, tx: [] }; } }
     function setWallet(w) {
       try { localStorage.setItem(walletKey(), JSON.stringify(w)); } catch (_) {}
       $("wallet-balance").textContent = "$" + Number(w.balance || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      $("tx-list").replaceChildren(...(w.tx || []).map(function (t) {
-        var li = document.createElement("li");
-        li.append(el("span", t.label), el("strong", t.amount));
-        return li;
-      }));
+      $("tx-list").replaceChildren(...(w.tx || []).map(function (t) { var li = document.createElement("li"); li.append(el("span", t.label), el("strong", t.amount)); return li; }));
     }
 
     function addTx(label, delta) {
       var w = getWallet();
       if (w.balance + delta < 0) return;
       w.balance += delta;
-      w.tx = [{ label: label + " · " + new Date().toLocaleTimeString(), amount: (delta >= 0 ? "+" : "-") + "$" + Math.abs(delta).toFixed(2) }].concat(w.tx || []).slice(0, 10);
+      var amtStr = (delta >= 0 ? "+" : "-") + "$" + Math.abs(delta).toFixed(2);
+      w.tx = [{ label: label + " · " + new Date().toLocaleTimeString(), amount: amtStr }].concat(w.tx || []).slice(0, 10);
       setWallet(w);
       $("tx-list").hidden = false;
+      pushNotification(label + ": " + amtStr + " USD");
     }
 
     function openDashTab(tab) {
-      document.querySelectorAll(".dash-nav-btn[data-tab]").forEach(function (b) {
-        b.classList.toggle("on", b.getAttribute("data-tab") === tab);
-      });
+      document.querySelectorAll(".dash-nav-btn[data-tab]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === tab); });
       $("dash-tab-wallet").hidden = tab !== "wallet";
       $("dash-tab-deposit").hidden = tab !== "deposit";
+      $("dash-tab-discover").hidden = tab !== "discover";
       $("dash-tab-profile").hidden = tab !== "profile";
     }
-
-    document.querySelectorAll(".dash-nav-btn[data-tab]").forEach(function (btn) {
-      btn.onclick = function () { openDashTab(btn.getAttribute("data-tab")); };
-    });
+    document.querySelectorAll(".dash-nav-btn[data-tab]").forEach(function (btn) { btn.onclick = function () { openDashTab(btn.getAttribute("data-tab")); }; });
 
     $("btn-fund").onclick = function () { openDashTab("deposit"); };
     $("banner-fund-btn").onclick = function () { openDashTab("deposit"); };
@@ -984,12 +1127,10 @@
         $("deposit-status").textContent = "";
       };
     });
-
     $("d-amount").oninput = function () {
       var amt = Number($("d-amount").value || 0);
       $("deposit-preview").textContent = "~$" + amt.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " USD";
     };
-
     $("deposit-form").onsubmit = function (e) {
       e.preventDefault();
       var amt = Number($("d-amount").value || 0);
@@ -998,18 +1139,8 @@
       $("deposit-status").textContent = "Recorded $" + amt.toFixed(2) + " USD via " + selectedMethod + " in your wallet.";
     };
 
-    $("tab-active-accts").onclick = function () {
-      showPreviewTiers = false;
-      $("tab-active-accts").classList.add("on");
-      $("tab-demo-accts").classList.remove("on");
-      renderAllocations();
-    };
-    $("tab-demo-accts").onclick = function () {
-      showPreviewTiers = true;
-      $("tab-demo-accts").classList.add("on");
-      $("tab-active-accts").classList.remove("on");
-      renderAllocations();
-    };
+    $("tab-active-accts").onclick = function () { showPreviewTiers = false; $("tab-active-accts").classList.add("on"); $("tab-demo-accts").classList.remove("on"); renderAllocations(); };
+    $("tab-demo-accts").onclick = function () { showPreviewTiers = true; $("tab-demo-accts").classList.add("on"); $("tab-active-accts").classList.remove("on"); renderAllocations(); };
 
     var isSignupMode = true;
     $("auth-mode-toggle").onclick = function () {
@@ -1037,10 +1168,7 @@
       });
     }
 
-    $("google").onclick = async function () {
-      var r = await db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: here } });
-      if (r.error) note(r.error.message);
-    };
+    $("google").onclick = async function () { var r = await db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: here } }); if (r.error) note(r.error.message); };
     $("auth").onsubmit = async function (e) {
       e.preventDefault();
       var make = e.submitter && e.submitter.value === "signup";
@@ -1074,6 +1202,7 @@
       var up = await db.auth.updateUser({ data: data });
       if (up.error) { note(up.error.message); return; }
       $("onboard-status").textContent = "Personal details saved";
+      pushNotification("Personal details updated.");
       openDashTab("wallet");
     };
 
@@ -1088,24 +1217,12 @@
       $("wallet-code").textContent = "W" + (u ? u.id.replace(/\D/g, "").slice(0, 8).padEnd(8, "9") : "10962593") + "USD";
       $("hdr-cta").textContent = u ? "My account" : "Get started";
       $("hdr-login").hidden = !!u;
-      if (u) {
-        hydratePersonalDetails(u);
-        setWallet(getWallet());
-        renderAllocations();
-      }
+      if (u) { hydratePersonalDetails(u); setWallet(getWallet()); renderAllocations(); }
 
       var nextHash = "";
-      try {
-        nextHash = sessionStorage.getItem("bitbud_after_auth") || "";
-        if (u && nextHash) sessionStorage.removeItem("bitbud_after_auth");
-      } catch (_) {}
-
-      if (u && location.search.includes("code=")) {
-        history.replaceState(null, "", here + (nextHash || "#signup"));
-        show();
-      } else if (u && nextHash === "#plans") {
-        location.hash = "#plans";
-      }
+      try { nextHash = sessionStorage.getItem("bitbud_after_auth") || ""; if (u && nextHash) sessionStorage.removeItem("bitbud_after_auth"); } catch (_) {}
+      if (u && location.search.includes("code=")) { history.replaceState(null, "", here + (nextHash || "#signup")); show(); }
+      else if (u && nextHash === "#plans") { location.hash = "#plans"; }
     });
 
     load();
