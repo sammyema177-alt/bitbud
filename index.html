@@ -1550,15 +1550,29 @@
 
     function note(t) { $("authmsg").textContent = t; }
     function walletKey() { return "bitbud_wallet_" + currentUserId; }
-    function getWallet() { try { return JSON.parse(localStorage.getItem(walletKey()) || '{"balance":0,"tx":[]}'); } catch (_) { return { balance: 0, tx: [] }; } }
-    function setWallet(w) {
-      try { localStorage.setItem(walletKey(), JSON.stringify(w)); } catch (_) {}
-      var fmt = "$" + Number(w.balance || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      $("wallet-balance").textContent = fmt;
-      $("withdraw-avail").textContent = fmt;
-      $("tx-list").replaceChildren(...(w.tx || []).map(function (t) { var li = document.createElement("li"); li.append(el("span", t.label), el("strong", t.amount)); return li; }));
-    }
-
+ function getWallet() {
+   try { return JSON.parse(localStorage.getItem(walletKey()) || '{"balance":0,"tx":[]}'); }
+   catch (_) { return { balance: 0, tx: [] }; }
+ }
+ function setWallet(w) {
+   try { localStorage.setItem(walletKey(), JSON.stringify(w)); } catch (_) {}
+   var fmt = "$" + Number(w.balance || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+   $("wallet-balance").textContent = fmt;
+   $("withdraw-avail").textContent = fmt;
+   $("tx-list").replaceChildren(...(w.tx || []).map(function (t) {
+     var li = document.createElement("li");
+     li.append(el("span", t.label), el("strong", t.amount));
+     return li;
+   }));
+ }
+ async function syncWalletFromSupabase(userId) {
+   var local = getWallet();
+   setWallet(local);
+   var res = await db.from("wallets").select("balance_usd").eq("user_id", userId).maybeSingle();
+   if (res.error) { pushNotification("Wallet sync warning: " + res.error.message); return; }
+   var dbBalance = Number(res.data && res.data.balance_usd != null ? res.data.balance_usd : 0);
+   setWallet({ balance: dbBalance, tx: local.tx || [] });
+ }
     function addTx(label, delta) {
       var w = getWallet();
       if (w.balance + delta < 0) return false;
@@ -1736,7 +1750,7 @@
       $("hdr-cta").textContent = u ? "My account" : "Get started";
       if (u) {
         hydratePersonalDetails(u);
-        setWallet(getWallet());
+       syncWalletFromSupabase(u.id);
         renderAllocations();
         showFloatingFundBanner();
         renderAllDiscover();
