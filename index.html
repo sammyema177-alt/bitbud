@@ -313,9 +313,25 @@
     .dash-nav-btn { width: 100%; text-align: left; background: transparent; border: 0; color: var(--ink); padding: 0.7rem 0.85rem; border-radius: 10px; font-weight: 600; font-size: 0.92rem; cursor: pointer; text-decoration: none; display: block; }
     .dash-nav-btn.on { background: var(--navy); color: #fff; }
     .dash-main { display: grid; gap: 1.15rem; }
-    .dash-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 1.35rem; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), var(--bg)); box-shadow: var(--shadow); }
-    .dash-banner h2 { margin: 0; font-size: 1.05rem; }
-    .dash-banner p { margin: 0.15rem 0 0; color: var(--mute); font-size: 0.9rem; }
+
+    /* Floating 10s Banner Toast */
+    .dash-banner {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 90;
+      max-width: min(440px, calc(100vw - 2.5rem));
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: var(--bg);
+      box-shadow: 0 18px 42px rgba(7, 20, 38, 0.24);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .dash-banner.hiding { opacity: 0; transform: translateY(10px); }
+    .dash-banner h2 { margin: 0; font-size: 1rem; }
+    .dash-banner p { margin: 0.2rem 0 0; color: var(--mute); font-size: 0.88rem; }
+
     .dash-card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); display: grid; gap: 1rem; }
     .dash-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
     .dash-wallet-id { font-size: 0.85rem; color: var(--mute); font-weight: 600; }
@@ -620,12 +636,9 @@
         </aside>
 
         <div class="dash-main">
-          <div class="dash-banner">
-            <div>
-              <h2>Fund now to start investing</h2>
-              <p>Signed in as <strong id="who"></strong> · Add funds via card or supported crypto to activate a plan.</p>
-            </div>
-            <button class="btn" type="button" id="banner-fund-btn">Fund your wallet →</button>
+          <div class="dash-banner" id="floating-fund-banner" role="status" aria-live="polite" hidden>
+            <h2>Fund now to start investing</h2>
+            <p>Signed in as <strong id="who"></strong> · Add funds via card or supported crypto to activate a plan.</p>
           </div>
 
           <!-- Wallet & Accounts Tab -->
@@ -970,6 +983,19 @@
     var db = supabase.createClient(URL_, KEY, { auth: { flowType: "pkce" } });
     var $ = function (i) { return document.getElementById(i); };
     var plans = [], currentUserId = "", showPreviewTiers = false, selectedMethod = "Credit/Debit Card", selectedWMethod = "USDT", discoverCat = "Popular";
+    var floatingBannerTimer = null;
+
+    function showFloatingFundBanner() {
+      var banner = $("floating-fund-banner");
+      if (!banner) return;
+      clearTimeout(floatingBannerTimer);
+      banner.classList.remove("hiding");
+      banner.hidden = false;
+      floatingBannerTimer = setTimeout(function () {
+        banner.classList.add("hiding");
+        setTimeout(function () { banner.hidden = true; }, 260);
+      }, 10000);
+    }
 
     var addresses = {
       "USDT": "TBitBudPreviewTRC209xK4mQ2vL8nP",
@@ -1209,7 +1235,6 @@
     document.querySelectorAll(".dash-nav-btn[data-tab]").forEach(function (btn) { btn.onclick = function () { openDashTab(btn.getAttribute("data-tab")); }; });
 
     $("btn-fund").onclick = function () { openDashTab("deposit"); };
-    $("banner-fund-btn").onclick = function () { openDashTab("deposit"); };
     $("btn-withdraw").onclick = function () { openDashTab("withdraw"); };
     $("btn-transfer").onclick = function () { openDashTab("transfer"); };
     $("toggle-tx-btn").onclick = function () { $("tx-list").hidden = !$("tx-list").hidden; };
@@ -1359,7 +1384,15 @@
       $("who").textContent = u ? u.email : "";
       $("wallet-code").textContent = "W" + (u ? u.id.replace(/\D/g, "").slice(0, 8).padEnd(8, "9") : "10962593") + "USD";
       $("hdr-cta").textContent = u ? "My account" : "Get started";
-      if (u) { hydratePersonalDetails(u); setWallet(getWallet()); renderAllocations(); }
+      if (u) {
+        hydratePersonalDetails(u);
+        setWallet(getWallet());
+        renderAllocations();
+        showFloatingFundBanner();
+      } else {
+        clearTimeout(floatingBannerTimer);
+        $("floating-fund-banner").hidden = true;
+      }
 
       var nextHash = "";
       try { nextHash = sessionStorage.getItem("bitbud_after_auth") || ""; if (u && nextHash) sessionStorage.removeItem("bitbud_after_auth"); } catch (_) {}
