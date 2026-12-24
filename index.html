@@ -560,13 +560,10 @@
             <div class="auth-field" id="country-wrap">
               <label for="auth-country">Your country of residence</label>
               <select id="auth-country" name="country">
-                <option value="Nigeria" selected>Nigeria</option>
-                <option value="United States">United States</option>
+                <option value="United States" selected>United States</option>
                 <option value="United Kingdom">United Kingdom</option>
                 <option value="Canada">Canada</option>
-                <option value="Ghana">Ghana</option>
-                <option value="South Africa">South Africa</option>
-                <option value="Other">Other</option>
+                <option value="Australia">Australia</option>
               </select>
             </div>
 
@@ -863,9 +860,20 @@
     $("auth").onsubmit = async function (e) {
       e.preventDefault();
       var make = e.submitter && e.submitter.value === "signup";
-      var c = Object.fromEntries(new FormData(e.target));
-      if (make) c.options = { emailRedirectTo: here };
-      var r = make ? await db.auth.signUp(c) : await db.auth.signInWithPassword(c);
+      var raw = Object.fromEntries(new FormData(e.target));
+      var r;
+      if (make) {
+        r = await db.auth.signUp({
+          email: raw.email,
+          password: raw.password,
+          options: {
+            emailRedirectTo: here,
+            data: { country: raw.country }
+          }
+        });
+      } else {
+        r = await db.auth.signInWithPassword({ email: raw.email, password: raw.password });
+      }
       if (r.error) note(r.error.message);
       else { e.target.reset(); note(make && !r.data.session ? "Check your email to confirm your account." : ""); }
     };
