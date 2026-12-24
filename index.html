@@ -20,6 +20,7 @@
       --on-g: #042419;
       --red: #ef4444;
       --accent-red: #d92d20;
+      --blue: #2563eb;
       --radius: 14px;
       --shadow: 0 10px 30px rgba(7, 20, 38, 0.06);
     }
@@ -260,12 +261,96 @@
     .signal-bias { font-size: 0.78rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px; }
     .signal-bias.down { background: rgba(217, 45, 32, 0.12); color: var(--accent-red); }
     .signal-bias.up { background: rgba(16, 185, 129, 0.14); color: var(--g-hover); }
-    .spark-bar { height: 56px; border-radius: 10px; background: var(--bg-alt); border: 1px solid var(--line); display: flex; align-items: flex-end; gap: 4px; padding: 8px; }
-    .spark-bar span { flex: 1; border-radius: 3px 3px 0 0; background: var(--g); opacity: 0.75; }
-    .spark-bar.down span { background: var(--accent-red); }
     .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-    .news-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); padding: 1.1rem; display: grid; gap: 0.45rem; }
     .news-tag { font-size: 0.75rem; font-weight: 700; color: var(--g-hover); text-transform: uppercase; }
+    .news-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--bg);
+      padding: 1.1rem;
+      display: grid;
+      gap: 0.45rem;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      font: inherit;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .news-card:hover { border-color: var(--g); transform: translateY(-2px); }
+
+    /* Dual-axis spread chart frame (inspired by EURUSD vs FR10Y-DE10Y) */
+    .spread-frame {
+      background: #141c28;
+      border: 1px solid #253347;
+      border-radius: var(--radius);
+      overflow: hidden;
+      color: #f8fafc;
+      box-shadow: var(--shadow);
+    }
+    .spread-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.1rem;
+      background: #1f2734;
+      border-bottom: 1px solid #2c384a;
+    }
+    .spread-badge {
+      background: var(--accent-red);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+    .spread-meta { font-size: 0.74rem; color: #9fb0c9; }
+    .spread-title { margin: 0.1rem 0 0; font-size: 1.05rem; font-weight: 800; }
+    .spread-tf-row { display: flex; gap: 0.35rem; }
+    .spread-tf {
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .spread-tf.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .spread-canvas-wrap { position: relative; width: 100%; height: 290px; background: #070d16; }
+    .spread-canvas-wrap.compact { height: 140px; }
+    .spread-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
+
+    /* Price Modal */
+    .price-modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 20, 38, 0.65);
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      z-index: 120;
+    }
+    .price-modal {
+      width: min(440px, 100%);
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      padding: 1.25rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+    .price-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .price-modal-close { background: none; border: 0; color: var(--ink); font-size: 1.4rem; cursor: pointer; line-height: 1; }
+    .price-row { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0.9rem; border-radius: 10px; background: var(--bg-alt); border: 1px solid var(--line); }
+    .price-chg { font-size: 0.84rem; font-weight: 700; color: var(--g-hover); }
+    .price-chg.down { color: var(--accent-red); }
 
     /* Plans */
     .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.15rem; }
@@ -484,7 +569,7 @@
     <div class="discover-head">
       <div>
         <h1>Discover</h1>
-        <p class="dash-wallet-id">Trading signals and market notes for BitBud assets</p>
+        <p class="dash-wallet-id">Dual-axis trade displays, signals, and clickable market news</p>
       </div>
       <a class="btn" href="#signup">Open Wallet</a>
     </div>
@@ -624,6 +709,7 @@
       <div class="dash-shell">
         <aside class="dash-rail" aria-label="Dashboard navigation">
           <button class="dash-nav-btn on" type="button" data-tab="wallet">Wallet &amp; Accounts</button>
+          <button class="dash-nav-btn" type="button" data-tab="spread">Trade Chart</button>
           <button class="dash-nav-btn" type="button" data-tab="deposit">Deposit</button>
           <button class="dash-nav-btn" type="button" data-tab="withdraw">Withdrawal</button>
           <button class="dash-nav-btn" type="button" data-tab="transfer">Transfer</button>
@@ -677,6 +763,29 @@
               <button class="acct-tab" type="button" id="tab-demo-accts">Preview tiers</button>
             </div>
             <div class="acct-grid" id="acct-grid"></div>
+          </div>
+
+          <!-- Dual-Axis Trade Chart Tab -->
+          <div id="dash-tab-spread" class="dash-card" hidden>
+            <div class="spread-frame">
+              <div class="spread-head">
+                <div style="display:flex;align-items:center;gap:0.75rem;">
+                  <span class="spread-badge">BitBud</span>
+                  <div>
+                    <div class="spread-meta">Dual-Axis Spread Display · Reference Feed</div>
+                    <h2 class="spread-title" id="dash-spread-title">EURUSD VS France-Germany bond yield spread</h2>
+                  </div>
+                </div>
+                <div class="spread-tf-row" id="spread-tf-buttons">
+                  <button type="button" class="spread-tf" data-tf="1Y">1Y</button>
+                  <button type="button" class="spread-tf" data-tf="5Y">5Y</button>
+                  <button type="button" class="spread-tf on" data-tf="MAX">MAX</button>
+                </div>
+              </div>
+              <div class="spread-canvas-wrap">
+                <canvas id="dash-spread-canvas"></canvas>
+              </div>
+            </div>
           </div>
 
           <!-- Deposit Tab -->
@@ -816,7 +925,7 @@
             <div class="dash-card-head">
               <div>
                 <h2 style="margin:0;">Discover</h2>
-                <span class="dash-wallet-id">Trading signals &amp; market news</span>
+                <span class="dash-wallet-id">Dual-axis trade displays, signals &amp; market news</span>
               </div>
             </div>
             <div id="dash-discover-mount"></div>
@@ -899,6 +1008,21 @@
       </form>
     </div>
   </section>
+
+  <!-- Live Market Price Modal -->
+  <div id="price-modal-bg" class="price-modal-bg" hidden>
+    <div class="price-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+      <div class="price-modal-head">
+        <div>
+          <span id="pm-tag" class="news-tag">Market</span>
+          <h3 id="pm-title" style="margin:0.15rem 0 0;">Live Prices</h3>
+        </div>
+        <button type="button" id="pm-close" class="price-modal-close" aria-label="Close">×</button>
+      </div>
+      <div id="pm-body" style="display:grid;gap:0.55rem;"></div>
+      <p id="pm-status" class="notif-time" style="margin:0;">Fetching live prices…</p>
+    </div>
+  </div>
 </main>
 
 <footer>
@@ -982,7 +1106,7 @@
   if (URL_) {
     var db = supabase.createClient(URL_, KEY, { auth: { flowType: "pkce" } });
     var $ = function (i) { return document.getElementById(i); };
-    var plans = [], currentUserId = "", showPreviewTiers = false, selectedMethod = "Credit/Debit Card", selectedWMethod = "USDT", discoverCat = "Popular";
+    var plans = [], currentUserId = "", showPreviewTiers = false, selectedMethod = "Credit/Debit Card", selectedWMethod = "USDT", discoverCat = "Popular", spreadTf = "MAX";
     var floatingBannerTimer = null;
 
     function showFloatingFundBanner() {
@@ -1004,17 +1128,229 @@
     };
 
     var signals = [
-      { pair: "BTC / USD", cat: "Popular", bias: "Intraday", dir: "up", note: "Holding above key demand zone with steady spot volume.", bars: [38, 44, 42, 55, 62, 59, 76, 84] },
-      { pair: "ETH / USD", cat: "Popular", bias: "Intraday", dir: "down", note: "Short-term pullback testing layered moving averages.", bars: [82, 74, 70, 66, 69, 58, 52, 45] },
-      { pair: "SOL / USD", cat: "Crypto", bias: "Intraday", dir: "up", note: "Momentum constructive while buyers defend recent lows.", bars: [30, 36, 48, 46, 58, 70, 72, 88] },
-      { pair: "USDC / USD", cat: "Stablecoins", bias: "Pegged", dir: "up", note: "Trading tightly around $1.00 reference liquidity.", bars: [55, 56, 55, 56, 55, 56, 55, 56] }
+      {
+        pair: "EURUSD VS FR10Y-DE10Y",
+        cat: "Popular",
+        bias: "1.07 / 1.42%",
+        dir: "down",
+        leftLabel: "FR10Y-DE10Y",
+        leftVal: "1.42%",
+        rightLabel: "EURUSD",
+        rightVal: "1.07",
+        leftSeries: [0.3, 0.9, 1.35, 1.65, 1.15, 1.38, 0.65, 0.85, 0.55, 0.78, 0.42, 0.66, 0.46],
+        rightSeries: [0.95, 0.91, 0.93, 1.12, 1.42, 1.05, 1.15, 1.01, 1.06, 1.18, 1.15, 1.56, 1.48]
+      },
+      {
+        pair: "BTC / USD VS ETH / USD",
+        cat: "Popular",
+        bias: "Intraday",
+        dir: "up",
+        leftLabel: "ETH / USD",
+        leftVal: "3.42%",
+        rightLabel: "BTC / USD",
+        rightVal: "96.4k",
+        leftSeries: [0.4, 0.6, 0.55, 0.8, 1.1, 0.95, 1.2, 1.05, 1.3, 1.25, 1.4, 1.35, 1.48],
+        rightSeries: [0.85, 0.88, 0.92, 0.98, 1.04, 1.09, 1.16, 1.21, 1.25, 1.32, 1.38, 1.45, 1.51]
+      },
+      {
+        pair: "SOL / USD VS BTC / USD",
+        cat: "Crypto",
+        bias: "Intraday",
+        dir: "up",
+        leftLabel: "SOL / USD",
+        leftVal: "1.18%",
+        rightLabel: "BTC / USD",
+        rightVal: "96.4k",
+        leftSeries: [0.2, 0.35, 0.5, 0.48, 0.72, 0.9, 0.84, 1.02, 1.12, 1.08, 1.24, 1.32, 1.38],
+        rightSeries: [0.9, 0.92, 0.94, 0.96, 1.0, 1.03, 1.07, 1.11, 1.14, 1.18, 1.2, 1.23, 1.26]
+      },
+      {
+        pair: "USDC / USD VS SPREAD",
+        cat: "Stablecoins",
+        bias: "Pegged",
+        dir: "up",
+        leftLabel: "SPREAD",
+        leftVal: "0.02%",
+        rightLabel: "USDC",
+        rightVal: "1.00",
+        leftSeries: [0.1, 0.12, 0.11, 0.1, 0.13, 0.11, 0.12, 0.1, 0.11, 0.12, 0.11, 0.1, 0.11],
+        rightSeries: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      }
     ];
 
     var newsItems = [
-      { tag: "Crypto", title: "BTC & ETH allocation guide for multi-tier plans", time: "Today · BitBud Research" },
-      { tag: "Stablecoins", title: "Understanding USDC liquidity and settlement risk", time: "Today · BitBud Research" },
-      { tag: "Fees", title: "Version-locked plan terms explained before deposit", time: "Yesterday · BitBud Desk" }
+      {
+        tag: "Crypto",
+        title: "BTC & ETH allocation guide for multi-tier plans",
+        time: "Today · BitBud Research",
+        assets: [
+          { id: "bitcoin", symbol: "BTC / USD" },
+          { id: "ethereum", symbol: "ETH / USD" }
+        ]
+      },
+      {
+        tag: "Stablecoins",
+        title: "Understanding USDC liquidity and settlement risk",
+        time: "Today · BitBud Research",
+        assets: [{ id: "usd-coin", symbol: "USDC / USD" }]
+      },
+      {
+        tag: "Fees",
+        title: "Version-locked plan terms explained before deposit",
+        time: "Yesterday · BitBud Desk",
+        assets: [
+          { id: "bitcoin", symbol: "BTC / USD" },
+          { id: "ethereum", symbol: "ETH / USD" },
+          { id: "solana", symbol: "SOL / USD" }
+        ]
+      }
     ];
+
+    function drawDualAxisChart(canvas, s, tf) {
+      if (!canvas) return;
+      var dpr = window.devicePixelRatio || 1;
+      var rect = canvas.getBoundingClientRect();
+      var w = Math.max(260, rect.width || canvas.parentElement.clientWidth || 600);
+      var h = Math.max(120, rect.height || 260);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      var ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      var sliceCount = tf === "1Y" ? 4 : tf === "5Y" ? 8 : s.leftSeries.length;
+      var leftData = s.leftSeries.slice(-sliceCount);
+      var rightData = s.rightSeries.slice(-sliceCount);
+
+      var padL = 56, padR = 56, padT = 18, padB = 28;
+      var plotW = Math.max(60, w - padL - padR);
+      var plotH = Math.max(40, h - padT - padB);
+
+      ctx.fillStyle = "#070d16";
+      ctx.fillRect(0, 0, w, h);
+
+      // Horizontal gridlines
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      ctx.lineWidth = 1;
+      for (var g = 0; g <= 4; g++) {
+        var gy = padT + (plotH * g) / 4;
+        ctx.beginPath();
+        ctx.moveTo(padL, gy);
+        ctx.lineTo(w - padR, gy);
+        ctx.stroke();
+      }
+
+      var lMin = Math.min.apply(null, leftData), lMax = Math.max.apply(null, leftData);
+      var rMin = Math.min.apply(null, rightData), rMax = Math.max.apply(null, rightData);
+      var lSpan = (lMax - lMin) || 1;
+      var rSpan = (rMax - rMin) || 1;
+
+      function toPtL(i) {
+        var x = padL + (plotW * i) / Math.max(1, leftData.length - 1);
+        var y = padT + plotH - ((leftData[i] - lMin) / lSpan) * plotH;
+        return [x, y];
+      }
+      function toPtR(i) {
+        var x = padL + (plotW * i) / Math.max(1, rightData.length - 1);
+        var y = padT + plotH - ((rightData[i] - rMin) / rSpan) * plotH;
+        return [x, y];
+      }
+
+      // Dashed reference line on last right point
+      var lastR = toPtR(rightData.length - 1);
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = "rgba(217, 45, 32, 0.65)";
+      ctx.beginPath();
+      ctx.moveTo(padL, lastR[1]);
+      ctx.lineTo(w - padR, lastR[1]);
+      ctx.stroke();
+      ctx.restore();
+
+      // Left series (Blue)
+      ctx.strokeStyle = "#3b82f6";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      leftData.forEach(function (v, i) { var pt = toPtL(i); i === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]); });
+      ctx.stroke();
+
+      // Right series (Red)
+      ctx.strokeStyle = "#ef4444";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      rightData.forEach(function (v, i) { var pt = toPtR(i); i === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]); });
+      ctx.stroke();
+
+      // End dot on right series
+      ctx.fillStyle = "#ef4444";
+      ctx.beginPath();
+      ctx.arc(lastR[0], lastR[1], 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Axis labels
+      ctx.font = "600 10px Inter, sans-serif";
+      ctx.fillStyle = "#94a3b8";
+      ctx.textAlign = "right";
+      ctx.fillText(lMax.toFixed(2) + "%", padL - 6, padT + 8);
+      ctx.fillText(lMin.toFixed(2) + "%", padL - 6, padT + plotH);
+
+      ctx.textAlign = "left";
+      ctx.fillText(rMax.toFixed(2), w - padR + 6, padT + 8);
+      ctx.fillText(rMin.toFixed(2), w - padR + 6, padT + plotH);
+
+      // Pill badges
+      ctx.fillStyle = "#2563eb";
+      ctx.fillRect(padL + 6, padT + 6, 118, 20);
+      ctx.fillStyle = "#fff";
+      ctx.fillText(s.leftLabel + " " + s.leftVal, padL + 12, padT + 19);
+
+      var pillY = Math.min(h - padB - 22, Math.max(padT + 34, lastR[1] - 10));
+      ctx.fillStyle = "#d92d20";
+      ctx.fillRect(w - padR - 104, pillY, 98, 20);
+      ctx.fillStyle = "#fff";
+      ctx.fillText(s.rightLabel + " " + s.rightVal, w - padR - 98, pillY + 13);
+    }
+
+    async function openMarketPriceModal(item) {
+      $("pm-tag").textContent = item.tag;
+      $("pm-title").textContent = item.title;
+      $("pm-body").replaceChildren();
+      $("pm-status").textContent = "Fetching live prices…";
+      $("price-modal-bg").hidden = false;
+
+      try {
+        var ids = item.assets.map(function (a) { return a.id; }).join(",");
+        var res = await fetch(
+          "https://api.coingecko.com/api/v3/simple/price?ids=" + encodeURIComponent(ids) +
+          "&vs_currencies=usd&include_24hr_change=true"
+        );
+        if (!res.ok) throw new Error("Price feed unavailable");
+        var data = await res.json();
+
+        $("pm-body").replaceChildren(...item.assets.map(function (a) {
+          var info = data[a.id];
+          var row = document.createElement("div");
+          row.className = "price-row";
+          var left = document.createElement("strong"); left.textContent = a.symbol;
+          var right = document.createElement("div"); right.style.textAlign = "right";
+          var price = document.createElement("div");
+          price.style.fontWeight = "800";
+          price.textContent = info ? "$" + Number(info.usd).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—";
+          var chgVal = info && info.usd_24h_change ? info.usd_24h_change : 0;
+          var chg = document.createElement("div");
+          chg.className = "price-chg" + (chgVal < 0 ? " down" : "");
+          chg.textContent = (chgVal >= 0 ? "▲ +" : "▼ ") + chgVal.toFixed(2) + "% (24h)";
+          right.append(price, chg);
+          row.append(left, right);
+          return row;
+        }));
+        $("pm-status").textContent = "Live · CoinGecko · Updated " + new Date().toLocaleTimeString();
+      } catch (err) {
+        $("pm-status").textContent = "Unable to load live prices right now.";
+      }
+    }
+
+    $("pm-close").onclick = function () { $("price-modal-bg").hidden = true; };
+    $("price-modal-bg").onclick = function (e) { if (e.target === $("price-modal-bg")) $("price-modal-bg").hidden = true; };
 
     var notifications = [
       { id: 1, text: "Welcome to BitBud — review plan terms before funding.", time: "Just now", read: false },
@@ -1080,22 +1416,25 @@
         var bias = document.createElement("span"); bias.className = "signal-bias " + s.dir; bias.textContent = (s.dir === "up" ? "▲ " : "▼ ") + s.bias;
         top.append(pair, bias);
 
-        var bar = document.createElement("div"); bar.className = "spark-bar" + (s.dir === "down" ? " down" : "");
-        s.bars.forEach(function (h) { var sp = document.createElement("span"); sp.style.height = h + "%"; bar.append(sp); });
-
-        var noteEl = document.createElement("p"); noteEl.style.margin = "0"; noteEl.style.fontSize = "0.88rem"; noteEl.style.color = "var(--mute)"; noteEl.textContent = s.note;
-        card.append(top, bar, noteEl);
+        var wrap = document.createElement("div"); wrap.className = "spread-canvas-wrap compact";
+        var cvs = document.createElement("canvas");
+        wrap.append(cvs);
+        card.append(top, wrap);
         sGrid.append(card);
+        requestAnimationFrame(function () { drawDualAxisChart(cvs, s, spreadTf); });
       });
 
       var nHead = document.createElement("h3"); nHead.textContent = "Market news"; nHead.style.margin = "0 0 0.75rem";
       var nGrid = document.createElement("div"); nGrid.className = "news-grid";
       newsItems.forEach(function (item) {
-        var nc = document.createElement("article"); nc.className = "news-card";
+        var nc = document.createElement("button");
+        nc.type = "button";
+        nc.className = "news-card";
         var tag = document.createElement("span"); tag.className = "news-tag"; tag.textContent = item.tag;
         var ttl = document.createElement("strong"); ttl.textContent = item.title;
-        var tm = document.createElement("span"); tm.className = "notif-time"; tm.textContent = item.time;
+        var tm = document.createElement("span"); tm.className = "notif-time"; tm.textContent = item.time + " · View live prices →";
         nc.append(tag, ttl, tm);
+        nc.onclick = function () { openMarketPriceModal(item); };
         nGrid.append(nc);
       });
 
@@ -1105,8 +1444,17 @@
     function renderAllDiscover() {
       renderDiscoverInto($("discover-mount"));
       renderDiscoverInto($("dash-discover-mount"));
+      drawDualAxisChart($("dash-spread-canvas"), signals[0], spreadTf);
     }
     renderAllDiscover();
+
+    document.querySelectorAll("#spread-tf-buttons .spread-tf").forEach(function (btn) {
+      btn.onclick = function () {
+        spreadTf = btn.getAttribute("data-tf");
+        document.querySelectorAll("#spread-tf-buttons .spread-tf").forEach(function (b) { b.classList.toggle("on", b === btn); });
+        renderAllDiscover();
+      };
+    });
 
     function el(t, x, cls) {
       var e = document.createElement(t);
@@ -1226,11 +1574,13 @@
     function openDashTab(tab) {
       document.querySelectorAll(".dash-nav-btn[data-tab]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === tab); });
       $("dash-tab-wallet").hidden = tab !== "wallet";
+      $("dash-tab-spread").hidden = tab !== "spread";
       $("dash-tab-deposit").hidden = tab !== "deposit";
       $("dash-tab-withdraw").hidden = tab !== "withdraw";
       $("dash-tab-transfer").hidden = tab !== "transfer";
       $("dash-tab-discover").hidden = tab !== "discover";
       $("dash-tab-profile").hidden = tab !== "profile";
+      if (tab === "spread") requestAnimationFrame(function () { drawDualAxisChart($("dash-spread-canvas"), signals[0], spreadTf); });
     }
     document.querySelectorAll(".dash-nav-btn[data-tab]").forEach(function (btn) { btn.onclick = function () { openDashTab(btn.getAttribute("data-tab")); }; });
 
@@ -1389,6 +1739,7 @@
         setWallet(getWallet());
         renderAllocations();
         showFloatingFundBanner();
+        renderAllDiscover();
       } else {
         clearTimeout(floatingBannerTimer);
         $("floating-fund-banner").hidden = true;
