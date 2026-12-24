@@ -80,6 +80,7 @@
       background: var(--g);
       margin-left: 0.18em;
     }
+    .logo.locked { cursor: default; pointer-events: none; }
     nav.main-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.15rem; }
     nav.main-nav a {
       text-decoration: none;
@@ -138,22 +139,25 @@
     }
     .btn-fund-tile:hover { background: rgba(16, 185, 129, 0.22); }
 
-    /* Notifications Bell & Popover */
+    /* Icon-only Notifications Bell & Popover */
     .notif-btn {
       position: relative;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #fff;
       border-radius: 999px;
-      padding: 0.45rem 0.8rem;
-      font-size: 0.86rem;
-      font-weight: 600;
+      width: 38px;
+      height: 38px;
+      padding: 0;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
+      display: inline-grid;
+      place-items: center;
     }
+    .notif-btn:hover { background: rgba(255, 255, 255, 0.16); }
     .notif-dot {
+      position: absolute;
+      top: -4px;
+      right: -4px;
       min-width: 18px;
       height: 18px;
       padding: 0 5px;
@@ -254,7 +258,7 @@
     .feat-val { font-size: 1.5rem; font-weight: 800; margin: 0.25rem 0 0.4rem; }
     .feat-desc { margin: 0; color: var(--mute); font-size: 0.92rem; }
 
-    /* FxPro Discover / Markets Hub */
+    /* Discover / Markets Hub */
     .discover-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
     .discover-head h1, .discover-head h2 { margin: 0; }
     .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
@@ -314,7 +318,7 @@
     .auth-switch, .auth-terms { font-size: 0.85rem; color: var(--mute); margin: 0; }
     .auth-switch button { background: none; border: 0; color: var(--g-hover); font-weight: 700; cursor: pointer; padding: 0; }
 
-    /* FxPro-style Dashboard */
+    /* Dashboard */
     .dash-shell { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 1.5rem; align-items: start; }
     .dash-rail { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.75rem; display: grid; gap: 0.3rem; box-shadow: var(--shadow); position: sticky; top: 4.75rem; }
     .dash-nav-btn { width: 100%; text-align: left; background: transparent; border: 0; color: var(--ink); padding: 0.7rem 0.85rem; border-radius: 10px; font-weight: 600; font-size: 0.92rem; cursor: pointer; text-decoration: none; display: block; }
@@ -368,7 +372,7 @@
 
 <header>
   <div class="w">
-    <a class="logo" href="#home">BitBud</a>
+    <a class="logo" id="brand-logo" href="#home">BitBud</a>
     <nav class="main-nav" aria-label="Main">
       <a href="#markets">Markets</a>
       <a href="#plans">Plans</a>
@@ -378,8 +382,11 @@
       <a href="#faq">FAQ</a>
     </nav>
     <div class="hdr-actions">
-      <button class="notif-btn" type="button" id="notif-toggle" aria-expanded="false" aria-controls="notif-panel">
-        <span>Notifications</span>
+      <button class="notif-btn" type="button" id="notif-toggle" aria-label="Notifications" aria-expanded="false" aria-controls="notif-panel">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
         <span class="notif-dot" id="notif-count">2</span>
       </button>
       <a class="link-login" href="#signup" id="hdr-login">Log in</a>
@@ -732,7 +739,7 @@
             </div>
           </div>
 
-          <!-- Withdrawal Tab (FxPro-style) -->
+          <!-- Withdrawal Tab -->
           <div id="dash-tab-withdraw" class="dash-card" hidden>
             <div class="dash-card-head">
               <div>
@@ -772,7 +779,7 @@
             </div>
           </div>
 
-          <!-- Transfer Tab (FxPro-style) -->
+          <!-- Transfer Tab -->
           <div id="dash-tab-transfer" class="dash-card" hidden>
             <div class="dash-card-head">
               <div>
@@ -916,6 +923,30 @@
 </footer>
 
 <script>
+  var isLoggedIn = false;
+
+  function setBrandLocked(locked) {
+    isLoggedIn = !!locked;
+    var logo = document.getElementById("brand-logo");
+    if (!logo) return;
+    logo.classList.toggle("locked", isLoggedIn);
+    logo.setAttribute("aria-disabled", isLoggedIn ? "true" : "false");
+    if (isLoggedIn) {
+      logo.removeAttribute("href");
+      logo.setAttribute("tabindex", "-1");
+    } else {
+      logo.setAttribute("href", "#home");
+      logo.removeAttribute("tabindex");
+    }
+  }
+
+  document.getElementById("brand-logo").addEventListener("click", function (e) {
+    if (isLoggedIn) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  });
+
   function show() {
     var id = location.hash.slice(1), s = document.getElementById(id);
     if (!s || s.tagName !== "SECTION") id = "home";
@@ -1340,11 +1371,12 @@
       openDashTab("wallet");
     };
 
-    $("signout").onclick = async function () { await db.auth.signOut(); location.reload(); };
+    $("signout").onclick = async function () { await db.auth.signOut(); setBrandLocked(false); location.reload(); };
 
     db.auth.onAuthStateChange(function (ev, s) {
       var u = s && s.user;
       currentUserId = u ? u.id : "";
+      setBrandLocked(!!u);
       $("out").hidden = !!u;
       $("in").hidden = !u;
       $("who").textContent = u ? u.email : "";
@@ -1360,7 +1392,11 @@
     });
 
     load();
-    db.auth.getSession().then(function (r) { if (r.data.session) panel(); });
+    db.auth.getSession().then(function (r) {
+      var s = r && r.data && r.data.session;
+      setBrandLocked(!!s);
+      if (s) panel();
+    });
   }
 </script>
 </body>
