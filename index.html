@@ -130,7 +130,7 @@
     section.page.on { display: block; }
     section#home.page { padding-block: 0; }
 
-    /* Crisp editorial hero (replaces muddy gradient/orb animation) */
+    /* Crisp editorial hero */
     .hero-wrap {
       position: relative;
       overflow: hidden;
@@ -288,17 +288,19 @@
     .plan-specs span { color: var(--mute); }
     .plan-card .btn { margin-top: auto; }
 
-    /* Auth (#signup) */
-    .auth-modal { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    /* Auth & Step-2 Onboarding (#signup) */
+    .auth-modal { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
     .auth-side { background: var(--navy); color: #fff; padding: 2rem; display: grid; gap: 1.15rem; align-content: start; }
     .auth-stat-val { font-size: 1.2rem; font-weight: 800; color: #6ee7b7; }
     .auth-stat-lbl { font-size: 0.88rem; color: #cbd5e1; }
-    .auth-main { background: var(--bg); padding: 2rem; display: grid; gap: 0.9rem; }
+    .auth-main { background: var(--bg); padding: 2rem; display: grid; gap: 0.9rem; align-content: start; }
     .auth-head { display: flex; align-items: center; justify-content: space-between; }
     .auth-brand { font-weight: 800; text-decoration: none; }
     .auth-close { text-decoration: none; font-size: 1.4rem; line-height: 1; }
     .auth-field { display: grid; gap: 0.35rem; margin-bottom: 0.85rem; }
     .auth-field input, .auth-field select { width: 100%; padding: 0.65rem 0.8rem; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .phone-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0.5rem; }
     .pw-wrap { position: relative; display: flex; align-items: center; }
     .pw-toggle { position: absolute; right: 0.6rem; background: none; border: 0; cursor: pointer; }
     .pw-hint { margin: 0.25rem 0 0; font-size: 0.8rem; color: var(--mute); }
@@ -307,7 +309,10 @@
     .auth-divider { text-align: center; color: var(--mute); font-size: 0.85rem; margin: 0.5rem 0; }
     .auth-switch, .auth-terms { font-size: 0.85rem; color: var(--mute); margin: 0; }
     .auth-switch button { background: none; border: 0; color: var(--g-hover); font-weight: 700; cursor: pointer; padding: 0; }
-    @media (max-width: 820px) { .auth-modal { grid-template-columns: 1fr; } }
+    .onboard-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.65rem 0.85rem; border-radius: 10px; background: var(--bg-alt); border: 1px solid var(--line); font-size: 0.88rem; }
+    .onboard-note { font-size: 0.82rem; color: var(--mute); margin: 0; }
+    .onboard-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; }
+    @media (max-width: 820px) { .auth-modal, .grid-2 { grid-template-columns: 1fr; } }
 
     /* Footer */
     footer { background: var(--navy); color: #cbd5e1; padding: 3rem 0 2rem; margin-top: 3rem; }
@@ -339,7 +344,7 @@
 </header>
 
 <main>
-  <!-- HOME (FxPro-style scrolling landing page) -->
+  <!-- HOME -->
   <section id="home" class="page">
     <div class="hero-wrap">
       <div class="hero-wm" aria-hidden="true">27</div>
@@ -535,7 +540,7 @@
     <p><strong>Mailing Address:</strong> To be announced prior to public launch</p>
   </section>
 
-  <!-- SIGNUP / LOGIN -->
+  <!-- SIGNUP / LOGIN & PERSONAL DETAILS STEP -->
   <section id="signup" class="page">
     <div class="auth-modal">
       <aside class="auth-side" aria-label="BitBud Highlights">
@@ -594,9 +599,61 @@
           <p class="auth-terms">By registering you agree to our <a href="#terms">Terms and conditions</a> and <a href="#privacy">Privacy Policy</a>.</p>
         </div>
 
+        <!-- Step 2 after login: Personal Details -->
         <div id="in" hidden>
-          <p>Signed in as <strong id="who"></strong></p>
-          <button class="btn" id="signout" type="button">Sign out</button>
+          <div class="onboard-meta">
+            <span>Signed in as <strong id="who"></strong></span>
+            <span id="onboard-status">Personal details pending</span>
+          </div>
+
+          <form id="personal-form">
+            <div class="grid-2">
+              <div class="auth-field">
+                <label for="p-first">First name</label>
+                <input id="p-first" name="first_name" type="text" placeholder="Enter your name" required>
+              </div>
+              <div class="auth-field">
+                <label for="p-last">Last name</label>
+                <input id="p-last" name="last_name" type="text" placeholder="Enter your last name" required>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="auth-field">
+                <label for="p-dob">Date of Birth</label>
+                <input id="p-dob" name="dob" type="date" required>
+              </div>
+              <div class="auth-field">
+                <label for="p-country">Country of residence</label>
+                <select id="p-country" name="country">
+                  <option value="United States" selected>United States</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="Canada">Canada</option>
+                  <option value="Australia">Australia</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="auth-field">
+              <label for="p-phone">Your mobile phone number</label>
+              <div class="phone-row">
+                <select id="p-dial" name="dial_code" aria-label="Country calling code">
+                  <option value="+1" selected>US +1</option>
+                  <option value="+44">UK +44</option>
+                  <option value="+1-CA">CA +1</option>
+                  <option value="+61">AU +61</option>
+                </select>
+                <input id="p-phone" name="phone" type="tel" placeholder="000 000 0000" required>
+              </div>
+            </div>
+
+            <p class="onboard-note">This information is used for profile and identity verification records only.</p>
+            <div class="onboard-actions">
+              <button class="btn" type="submit">Save and continue</button>
+              <a class="btn btn-outline" href="#plans" style="color:var(--ink);border-color:var(--line);">Go to Plans</a>
+              <button class="btn auth-google" id="signout" type="button" style="width:auto;">Sign out</button>
+            </div>
+          </form>
         </div>
       </div>
     </div>
@@ -819,7 +876,6 @@
 
     function note(t) { $("authmsg").textContent = t; }
 
-    // Toggle Register / Log In mode & password visibility
     var isSignupMode = true;
     $("auth-mode-toggle").onclick = function () {
       isSignupMode = !isSignupMode;
@@ -877,6 +933,38 @@
       if (r.error) note(r.error.message);
       else { e.target.reset(); note(make && !r.data.session ? "Check your email to confirm your account." : ""); }
     };
+
+    function hydratePersonalDetails(user) {
+      var meta = (user && user.user_metadata) || {};
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem("bitbud_profile_" + (user && user.id || "")) || "{}"); } catch (_) {}
+      $("p-first").value = saved.first_name || meta.first_name || "";
+      $("p-last").value = saved.last_name || meta.last_name || "";
+      $("p-dob").value = saved.dob || meta.dob || "";
+      $("p-country").value = saved.country || meta.country || "United States";
+      $("p-dial").value = saved.dial_code || meta.dial_code || "+1";
+      $("p-phone").value = saved.phone || meta.phone || "";
+      if (saved.first_name || meta.first_name) {
+        $("onboard-status").textContent = "Personal details saved";
+      }
+    }
+
+    $("personal-form").onsubmit = async function (e) {
+      e.preventDefault();
+      var data = Object.fromEntries(new FormData(e.target));
+      var sess = await db.auth.getSession();
+      var uid = sess && sess.data && sess.data.session && sess.data.session.user && sess.data.session.user.id || "";
+      try { localStorage.setItem("bitbud_profile_" + uid, JSON.stringify(data)); } catch (_) {}
+      var up = await db.auth.updateUser({ data: data });
+      if (up.error) {
+        note(up.error.message);
+        return;
+      }
+      $("onboard-status").textContent = "Personal details saved";
+      note("Personal details saved.");
+      location.hash = "#plans";
+    };
+
     $("signout").onclick = async function () { await db.auth.signOut(); location.reload(); };
 
     db.auth.onAuthStateChange(function (ev, s) {
@@ -884,9 +972,10 @@
       $("out").hidden = !!u;
       $("in").hidden = !u;
       $("who").textContent = u ? u.email : "";
-      $("authtitle").textContent = u ? "Your account" : "Create your account or log in";
+      $("authtitle").textContent = u ? "Personal Details" : "Create your account or log in";
       $("hdr-cta").textContent = u ? "My account" : "Get started";
       $("hdr-login").hidden = !!u;
+      if (u) hydratePersonalDetails(u);
 
       var nextHash = "";
       try {
