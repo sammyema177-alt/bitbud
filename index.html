@@ -42,7 +42,7 @@
       color: var(--ink);
       font: 16px/1.6 'Inter', system-ui, -apple-system, sans-serif;
     }
-    .w { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+    .w { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
     a { color: inherit; }
     [hidden] { display: none !important; }
 
@@ -80,11 +80,7 @@
       background: var(--g);
       margin-left: 0.18em;
     }
-    nav.main-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem 1.2rem;
-    }
+    nav.main-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.2rem; }
     nav.main-nav a {
       text-decoration: none;
       color: #cbd5e1;
@@ -95,12 +91,7 @@
     nav.main-nav a:hover,
     nav.main-nav a[aria-current] { color: #fff; }
     .hdr-actions { display: flex; align-items: center; gap: 0.75rem; }
-    .link-login {
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: #e2e8f0;
-    }
+    .link-login { text-decoration: none; font-weight: 600; font-size: 0.92rem; color: #e2e8f0; }
     .link-login:hover { color: var(--g); }
     .btn {
       display: inline-flex;
@@ -118,19 +109,25 @@
       transition: background 0.15s, transform 0.15s;
     }
     .btn:hover { background: var(--g-hover); transform: translateY(-1px); }
-    .btn-outline {
-      background: transparent;
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-    }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
     .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
+    .btn-soft {
+      background: var(--bg-alt);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.55rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-soft:hover { border-color: var(--g); }
 
     /* Views */
-    section.page { display: none; padding-block: 3rem; min-height: 60vh; }
+    section.page { display: none; padding-block: 2.25rem; min-height: 60vh; }
     section.page.on { display: block; }
     section#home.page { padding-block: 0; }
 
-    /* Crisp editorial hero */
+    /* Hero */
     .hero-wrap {
       position: relative;
       overflow: hidden;
@@ -142,20 +139,6 @@
       padding: clamp(3.5rem, 7vw, 5.75rem) 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       isolation: isolate;
-    }
-    .hero-wrap::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      opacity: 0.28;
-      background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
-      background-size: 44px 44px;
-      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 25%, transparent 85%);
-              mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 25%, transparent 85%);
     }
     .hero-wm {
       position: absolute;
@@ -171,84 +154,15 @@
       user-select: none;
       pointer-events: none;
     }
-    .hero-wrap .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
-      gap: clamp(2rem, 4vw, 3.5rem);
-      align-items: center;
-    }
-    .hero-wrap h1 {
-      font-size: clamp(2.25rem, 4.8vw, 3.75rem);
-      line-height: 1.04;
-      letter-spacing: -0.035em;
-      font-weight: 800;
-      margin: 0.85rem 0 1rem;
-      max-width: 16ch;
-    }
-    .hero-wrap .lead {
-      color: #cbd5e1;
-      font-size: clamp(1rem, 1.4vw, 1.15rem);
-      line-height: 1.6;
-      max-width: 46ch;
-      margin: 0 0 1.75rem;
-    }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.8rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-    }
+    .hero-wrap .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
+    .hero-wrap h1 { font-size: clamp(2.25rem, 4.8vw, 3.75rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 800; margin: 0.85rem 0 1rem; max-width: 16ch; }
+    .hero-wrap .lead { color: #cbd5e1; font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.6; max-width: 46ch; margin: 0 0 1.75rem; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; color: #6ee7b7; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.28); }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .hero-wrap .track {
-      margin: 0;
-      padding: 1.5rem;
-      list-style: none;
-      border-radius: var(--radius);
-      background: rgba(10, 24, 45, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      backdrop-filter: blur(10px);
-      display: grid;
-      gap: 1rem;
-    }
-    .hero-wrap .track li {
-      display: grid;
-      gap: 0.15rem;
-      padding-left: 1rem;
-      border-left: 2px solid rgba(16, 185, 129, 0.55);
-      font-weight: 600;
-      color: #f8fafc;
-    }
+    .hero-wrap .track { margin: 0; padding: 1.5rem; list-style: none; border-radius: var(--radius); background: rgba(10, 24, 45, 0.72); border: 1px solid rgba(148, 163, 184, 0.18); backdrop-filter: blur(10px); display: grid; gap: 1rem; }
+    .hero-wrap .track li { display: grid; gap: 0.15rem; padding-left: 1rem; border-left: 2px solid rgba(16, 185, 129, 0.55); font-weight: 600; color: #f8fafc; }
     .hero-wrap .track li small { color: #94a3b8; font-weight: 400; }
-    @media (prefers-reduced-motion: no-preference) {
-      .hero-wrap::after {
-        content: "";
-        position: absolute;
-        width: 520px;
-        height: 520px;
-        top: -220px;
-        left: 22%;
-        z-index: -1;
-        pointer-events: none;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, transparent 70%);
-        animation: heroSpotlight 16s ease-in-out infinite alternate;
-      }
-      @keyframes heroSpotlight {
-        from { transform: translate3d(-4%, 0, 0); }
-        to   { transform: translate3d(8%, 24px, 0); }
-      }
-    }
-    @media (max-width: 860px) {
-      .hero-wrap .hero { grid-template-columns: 1fr; }
-      .hero-wm { display: none; }
-    }
+    @media (max-width: 860px) { .hero-wrap .hero { grid-template-columns: 1fr; } .hero-wm { display: none; } }
 
     /* Ticker & Feature Bands */
     .ticker-band { background: var(--bg-alt); border-bottom: 1px solid var(--line); padding: 1.25rem 0; }
@@ -269,7 +183,6 @@
     .band-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem; }
     .band-head h2 { margin: 0 0 0.25rem; }
     .band-head p { margin: 0; color: var(--mute); }
-
     .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
     .feat-card { padding: 1.35rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg); box-shadow: var(--shadow); }
     .feat-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mute); font-weight: 700; }
@@ -289,43 +202,14 @@
     .plan-card .btn { margin-top: auto; }
 
     /* Plan disclosure legend (#plans) */
-    #plans > p:first-of-type {
-      margin-top: 2.25rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    #plans dl {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.85rem;
-      margin: 0.75rem 0 1.5rem;
-    }
-    #plans dl > div {
-      padding: 1rem 1.15rem;
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      background: var(--bg-alt);
-    }
-    #plans dl dt {
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 0.2rem;
-    }
-    #plans dl dd {
-      margin: 0;
-      color: var(--mute);
-      font-size: 0.92rem;
-    }
-    #plans > p:last-of-type {
-      padding: 0.85rem 1rem;
-      border-left: 3px solid var(--g);
-      background: var(--bg-alt);
-      border-radius: 0 var(--radius) var(--radius) 0;
-      color: var(--mute);
-      font-size: 0.92rem;
-    }
+    #plans > p:first-of-type { margin-top: 2.25rem; font-weight: 700; color: var(--ink); }
+    #plans dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin: 0.75rem 0 1.5rem; }
+    #plans dl > div { padding: 1rem 1.15rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-alt); }
+    #plans dl dt { font-weight: 700; color: var(--ink); margin-bottom: 0.2rem; }
+    #plans dl dd { margin: 0; color: var(--mute); font-size: 0.92rem; }
+    #plans > p:last-of-type { padding: 0.85rem 1rem; border-left: 3px solid var(--g); background: var(--bg-alt); border-radius: 0 var(--radius) var(--radius) 0; color: var(--mute); font-size: 0.92rem; }
 
-    /* Auth & Step-2 Onboarding (#signup) */
+    /* Auth (#signup) */
     .auth-modal { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
     .auth-side { background: var(--navy); color: #fff; padding: 2rem; display: grid; gap: 1.15rem; align-content: start; }
     .auth-stat-val { font-size: 1.2rem; font-weight: 800; color: #6ee7b7; }
@@ -336,8 +220,6 @@
     .auth-close { text-decoration: none; font-size: 1.4rem; line-height: 1; }
     .auth-field { display: grid; gap: 0.35rem; margin-bottom: 0.85rem; }
     .auth-field input, .auth-field select { width: 100%; padding: 0.65rem 0.8rem; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-    .phone-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0.5rem; }
     .pw-wrap { position: relative; display: flex; align-items: center; }
     .pw-toggle { position: absolute; right: 0.6rem; background: none; border: 0; cursor: pointer; }
     .pw-hint { margin: 0.25rem 0 0; font-size: 0.8rem; color: var(--mute); }
@@ -346,10 +228,59 @@
     .auth-divider { text-align: center; color: var(--mute); font-size: 0.85rem; margin: 0.5rem 0; }
     .auth-switch, .auth-terms { font-size: 0.85rem; color: var(--mute); margin: 0; }
     .auth-switch button { background: none; border: 0; color: var(--g-hover); font-weight: 700; cursor: pointer; padding: 0; }
-    .onboard-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.65rem 0.85rem; border-radius: 10px; background: var(--bg-alt); border: 1px solid var(--line); font-size: 0.88rem; }
-    .onboard-note { font-size: 0.82rem; color: var(--mute); margin: 0; }
-    .onboard-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; }
-    @media (max-width: 820px) { .auth-modal, .grid-2 { grid-template-columns: 1fr; } }
+
+    /* Dashboard */
+    .dash-shell { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+    .dash-rail { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.75rem; display: grid; gap: 0.3rem; box-shadow: var(--shadow); position: sticky; top: 4.75rem; }
+    .dash-nav-btn { width: 100%; text-align: left; background: transparent; border: 0; color: var(--ink); padding: 0.7rem 0.85rem; border-radius: 10px; font-weight: 600; font-size: 0.92rem; cursor: pointer; text-decoration: none; display: block; }
+    .dash-nav-btn.on { background: var(--navy); color: #fff; }
+    .dash-main { display: grid; gap: 1.15rem; }
+    .dash-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 1.35rem; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), var(--bg)); box-shadow: var(--shadow); }
+    .dash-banner h2 { margin: 0; font-size: 1.05rem; }
+    .dash-banner p { margin: 0.15rem 0 0; color: var(--mute); font-size: 0.9rem; }
+    .dash-card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); display: grid; gap: 1rem; }
+    .dash-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .dash-wallet-id { font-size: 0.85rem; color: var(--mute); font-weight: 600; }
+    .wallet-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.15rem; border-radius: 12px; background: var(--bg-alt); border: 1px solid var(--line); }
+    .wallet-badge { width: 88px; height: 54px; border-radius: 10px; background: var(--navy); color: #6ee7b7; display: grid; place-items: center; font-weight: 800; letter-spacing: 0.04em; }
+    .wallet-bal { font-size: 1.75rem; font-weight: 800; line-height: 1.1; }
+    .wallet-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .acct-tabs { display: flex; gap: 1.25rem; border-bottom: 1px solid var(--line); }
+    .acct-tab { background: none; border: 0; padding: 0 0 0.65rem; font-weight: 700; color: var(--mute); cursor: pointer; border-bottom: 2px solid transparent; }
+    .acct-tab.on { color: var(--ink); border-bottom-color: var(--g); }
+    .acct-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .acct-card { border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem; display: grid; gap: 0.65rem; background: var(--bg-alt); }
+    .acct-num { font-size: 0.82rem; color: var(--mute); font-weight: 600; }
+    .acct-bal { font-size: 1.35rem; font-weight: 800; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .phone-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0.5rem; }
+    .tx-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; font-size: 0.9rem; }
+    .tx-list li { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.65rem 0.8rem; border-radius: 10px; background: var(--bg-alt); }
+
+    /* Deposit panel */
+    .deposit-shell { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    .method-list { display: grid; gap: 0.6rem; }
+    .method-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg-alt);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .method-btn.on { border-color: var(--g); background: rgba(16, 185, 129, 0.1); }
+    .method-sub { font-size: 0.78rem; color: var(--mute); font-weight: 500; }
+    .deposit-box { border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; background: var(--bg-alt); display: grid; gap: 0.95rem; }
+    .deposit-pill { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; font-weight: 700; color: var(--g-hover); background: rgba(16, 185, 129, 0.14); padding: 0.25rem 0.65rem; border-radius: 999px; }
+    .deposit-summary { display: flex; justify-content: space-between; align-items: baseline; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+    .deposit-status { font-size: 0.88rem; color: var(--g-hover); font-weight: 600; min-height: 1.25rem; }
+    @media (max-width: 900px) { .dash-shell, .auth-modal, .grid-2, .deposit-shell { grid-template-columns: 1fr; } .dash-rail { position: static; } }
 
     /* Footer */
     footer { background: var(--navy); color: #cbd5e1; padding: 3rem 0 2rem; margin-top: 3rem; }
@@ -404,7 +335,6 @@
       </div>
     </div>
 
-    <!-- Live BTC / ETH / USDC Price Ticker -->
     <div class="ticker-band">
       <div class="w">
         <div class="ticker-tabs">
@@ -448,42 +378,21 @@
       </div>
     </div>
 
-    <!-- Feature Highlights Grid -->
     <div class="band">
       <div class="w">
         <div class="features-grid">
-          <div class="feat-card">
-            <div class="feat-label">Investment Plans</div>
-            <div class="feat-val">5 Tiers</div>
-            <p class="feat-desc">Starter through Infinity plans with upfront terms and coin breakdowns.</p>
-          </div>
-          <div class="feat-card">
-            <div class="feat-label">Core Markets</div>
-            <div class="feat-val">BTC · ETH · USDC</div>
-            <p class="feat-desc">Focused on high-liquidity digital assets with transparent pricing.</p>
-          </div>
-          <div class="feat-card">
-            <div class="feat-label">Fee Clarity</div>
-            <div class="feat-val">Upfront</div>
-            <p class="feat-desc">Every deposit, withdrawal, and plan fee is shown before confirmation.</p>
-          </div>
-          <div class="feat-card">
-            <div class="feat-label">Security</div>
-            <div class="feat-val">Ledger-Based</div>
-            <p class="feat-desc">Account records backed by structured authentication and audit trails.</p>
-          </div>
+          <div class="feat-card"><div class="feat-label">Investment Plans</div><div class="feat-val">5 Tiers</div><p class="feat-desc">Starter through Infinity plans with upfront terms and coin breakdowns.</p></div>
+          <div class="feat-card"><div class="feat-label">Core Markets</div><div class="feat-val">BTC · ETH · USDC</div><p class="feat-desc">Focused on high-liquidity digital assets with transparent pricing.</p></div>
+          <div class="feat-card"><div class="feat-label">Fee Clarity</div><div class="feat-val">Upfront</div><p class="feat-desc">Every deposit, withdrawal, and plan fee is shown before confirmation.</p></div>
+          <div class="feat-card"><div class="feat-label">Security</div><div class="feat-val">Ledger-Based</div><p class="feat-desc">Account records backed by structured authentication and audit trails.</p></div>
         </div>
       </div>
     </div>
 
-    <!-- Plans Showcase on Home -->
     <div class="band alt">
       <div class="w">
         <div class="band-head">
-          <div>
-            <h2>Investment Plans</h2>
-            <p>Compare available plans loaded live from BitBud's database.</p>
-          </div>
+          <div><h2>Investment Plans</h2><p>Compare available plans loaded live from BitBud's database.</p></div>
           <a class="btn" href="#plans">All Plan Details</a>
         </div>
         <div class="plan-grid" id="home-planlist"></div>
@@ -530,10 +439,7 @@
   </section>
 
   <!-- FEES -->
-  <section id="fees" class="page w">
-    <h1>Fees</h1>
-    <dl id="feelist"></dl>
-  </section>
+  <section id="fees" class="page w"><h1>Fees</h1><dl id="feelist"></dl></section>
 
   <!-- SECURITY -->
   <section id="security" class="page w">
@@ -577,27 +483,26 @@
     <p><strong>Mailing Address:</strong> To be announced prior to public launch</p>
   </section>
 
-  <!-- SIGNUP / LOGIN & PERSONAL DETAILS STEP -->
+  <!-- SIGNUP / LOGIN & WALLET DASHBOARD -->
   <section id="signup" class="page">
-    <div class="auth-modal">
-      <aside class="auth-side" aria-label="BitBud Highlights">
-        <div><div class="auth-stat-val">5 Tiers</div><div class="auth-stat-lbl">Structured Investment Plans</div></div>
-        <div><div class="auth-stat-val">0% Hidden</div><div class="auth-stat-lbl">Upfront Fee Clarity</div></div>
-        <div><div class="auth-stat-val">24/7</div><div class="auth-stat-lbl">Live BTC, ETH &amp; USDC Prices</div></div>
-        <div><div class="auth-stat-val">Ledger</div><div class="auth-stat-lbl">Account &amp; Audit Security</div></div>
-        <div><div class="auth-stat-val">PKCE</div><div class="auth-stat-lbl">Google &amp; Email Sign-In</div></div>
-      </aside>
+    <div id="out">
+      <div class="auth-modal">
+        <aside class="auth-side" aria-label="BitBud Highlights">
+          <div><div class="auth-stat-val">5 Tiers</div><div class="auth-stat-lbl">Structured Investment Plans</div></div>
+          <div><div class="auth-stat-val">0% Hidden</div><div class="auth-stat-lbl">Upfront Fee Clarity</div></div>
+          <div><div class="auth-stat-val">24/7</div><div class="auth-stat-lbl">Live BTC, ETH &amp; USDC Prices</div></div>
+          <div><div class="auth-stat-val">Ledger</div><div class="auth-stat-lbl">Account &amp; Audit Security</div></div>
+          <div><div class="auth-stat-val">PKCE</div><div class="auth-stat-lbl">Google &amp; Email Sign-In</div></div>
+        </aside>
 
-      <div class="auth-main">
-        <div class="auth-head">
-          <a class="auth-brand" href="#home">BitBud</a>
-          <a class="auth-close" href="#home" aria-label="Close">×</a>
-        </div>
+        <div class="auth-main">
+          <div class="auth-head">
+            <a class="auth-brand" href="#home">BitBud</a>
+            <a class="auth-close" href="#home" aria-label="Close">×</a>
+          </div>
+          <h1 id="authtitle">Register a New Profile</h1>
+          <p id="authmsg" role="status"></p>
 
-        <h1 id="authtitle">Register a New Profile</h1>
-        <p id="authmsg" role="status"></p>
-
-        <div id="out">
           <form id="auth">
             <div class="auth-field" id="country-wrap">
               <label for="auth-country">Your country of residence</label>
@@ -608,12 +513,10 @@
                 <option value="Australia">Australia</option>
               </select>
             </div>
-
             <div class="auth-field">
               <label for="auth-email">Email</label>
               <input id="auth-email" name="email" type="email" placeholder="Enter your e-mail" autocomplete="email" required>
             </div>
-
             <div class="auth-field">
               <label for="auth-pw">Password</label>
               <div class="pw-wrap">
@@ -622,75 +525,195 @@
               </div>
               <p class="pw-hint" id="pw-hint">Minimum 8 characters, including digits and symbols</p>
             </div>
-
             <button class="btn auth-submit" id="auth-submit-btn" value="signup">Register with BitBud</button>
           </form>
 
           <div class="auth-divider">or</div>
           <button class="btn auth-google" id="google" type="button">Continue with Google</button>
-
           <p class="auth-switch">
             <span id="auth-switch-text">Already have a profile?</span>
             <button type="button" id="auth-mode-toggle">Log In</button>
           </p>
           <p class="auth-terms">By registering you agree to our <a href="#terms">Terms and conditions</a> and <a href="#privacy">Privacy Policy</a>.</p>
         </div>
+      </div>
+    </div>
 
-        <!-- Step 2 after login: Personal Details -->
-        <div id="in" hidden>
-          <div class="onboard-meta">
-            <span>Signed in as <strong id="who"></strong></span>
-            <span id="onboard-status">Personal details pending</span>
+    <!-- Signed-in Dashboard (no mobile app card, no Nigeria references) -->
+    <div id="in" class="w" hidden>
+      <div class="dash-shell">
+        <aside class="dash-rail" aria-label="Dashboard navigation">
+          <button class="dash-nav-btn on" type="button" data-tab="wallet">Wallet &amp; Accounts</button>
+          <button class="dash-nav-btn" type="button" data-tab="deposit">Deposit</button>
+          <button class="dash-nav-btn" type="button" data-tab="profile">Personal Details</button>
+          <a class="dash-nav-btn" href="#plans">Investment Plans</a>
+          <a class="dash-nav-btn" href="#fees">Fees</a>
+          <a class="dash-nav-btn" href="#security">Security</a>
+          <button class="dash-nav-btn" id="signout" type="button" style="color:var(--red);">Sign out</button>
+        </aside>
+
+        <div class="dash-main">
+          <div class="dash-banner">
+            <div>
+              <h2>Fund now to start investing</h2>
+              <p>Signed in as <strong id="who"></strong> · Add funds via card or supported crypto to activate a plan.</p>
+            </div>
+            <button class="btn" type="button" id="banner-fund-btn">Fund your wallet →</button>
           </div>
 
-          <form id="personal-form">
-            <div class="grid-2">
-              <div class="auth-field">
-                <label for="p-first">First name</label>
-                <input id="p-first" name="first_name" type="text" placeholder="Enter your name" required>
+          <!-- Wallet & Accounts Tab -->
+          <div id="dash-tab-wallet" class="dash-card">
+            <div class="dash-card-head">
+              <div>
+                <h2 style="margin:0;">Your wallet</h2>
+                <span class="dash-wallet-id" id="wallet-code">W10962593USD</span>
               </div>
-              <div class="auth-field">
-                <label for="p-last">Last name</label>
-                <input id="p-last" name="last_name" type="text" placeholder="Enter your last name" required>
+              <button class="btn-soft" type="button" id="toggle-tx-btn">Transaction history</button>
+            </div>
+
+            <div class="wallet-box">
+              <div style="display:flex;align-items:center;gap:1rem;">
+                <div class="wallet-badge">BITBUD</div>
+                <div>
+                  <div style="font-size:0.82rem;color:var(--mute);">Wallet balance</div>
+                  <div class="wallet-bal" id="wallet-balance">$0.00</div>
+                </div>
+              </div>
+              <div class="wallet-actions">
+                <button class="btn-soft" type="button" id="btn-withdraw">Withdrawal</button>
+                <button class="btn-soft" type="button" id="btn-transfer">Transfer</button>
+                <button class="btn" type="button" id="btn-fund">Deposit</button>
               </div>
             </div>
 
-            <div class="grid-2">
-              <div class="auth-field">
-                <label for="p-dob">Date of Birth</label>
-                <input id="p-dob" name="dob" type="date" required>
+            <ul class="tx-list" id="tx-list" hidden></ul>
+
+            <div class="dash-card-head" style="margin-top:0.25rem;">
+              <h3 style="margin:0;">Your plan allocations</h3>
+              <a class="btn-soft" href="#plans" style="text-decoration:none;">+ Browse Plans</a>
+            </div>
+            <div class="acct-tabs">
+              <button class="acct-tab on" type="button" id="tab-active-accts">Active allocations</button>
+              <button class="acct-tab" type="button" id="tab-demo-accts">Preview tiers</button>
+            </div>
+            <div class="acct-grid" id="acct-grid"></div>
+          </div>
+
+          <!-- Deposit Tab (Credit/Debit Card, USDT, Bitcoin, Ethereum) -->
+          <div id="dash-tab-deposit" class="dash-card" hidden>
+            <div class="dash-card-head">
+              <div>
+                <h2 style="margin:0;">Deposit</h2>
+                <span class="dash-wallet-id">Choose a funding method below</span>
               </div>
-              <div class="auth-field">
-                <label for="p-country">Country of residence</label>
-                <select id="p-country" name="country">
-                  <option value="United States" selected>United States</option>
-                  <option value="United Kingdom">United Kingdom</option>
-                  <option value="Canada">Canada</option>
-                  <option value="Australia">Australia</option>
-                </select>
-              </div>
+              <span class="deposit-pill">The connection is secured</span>
             </div>
 
-            <div class="auth-field">
-              <label for="p-phone">Your mobile phone number</label>
-              <div class="phone-row">
-                <select id="p-dial" name="dial_code" aria-label="Country calling code">
-                  <option value="+1" selected>US +1</option>
-                  <option value="+44">UK +44</option>
-                  <option value="+1-CA">CA +1</option>
-                  <option value="+61">AU +61</option>
-                </select>
-                <input id="p-phone" name="phone" type="tel" placeholder="000 000 0000" required>
+            <div class="deposit-shell">
+              <div class="method-list" role="tablist" aria-label="Deposit methods">
+                <button class="method-btn on" type="button" data-method="Credit/Debit Card">
+                  <span>Credit/Debit Card</span>
+                  <span class="method-sub">Visa · MC</span>
+                </button>
+                <button class="method-btn" type="button" data-method="USDT">
+                  <span>USDT</span>
+                  <span class="method-sub">TRC20 / ERC20</span>
+                </button>
+                <button class="method-btn" type="button" data-method="Bitcoin">
+                  <span>Bitcoin</span>
+                  <span class="method-sub">BTC</span>
+                </button>
+                <button class="method-btn" type="button" data-method="Ethereum">
+                  <span>Ethereum</span>
+                  <span class="method-sub">ETH</span>
+                </button>
               </div>
-            </div>
 
-            <p class="onboard-note">This information is used for profile and identity verification records only.</p>
-            <div class="onboard-actions">
-              <button class="btn" type="submit">Save and continue</button>
-              <a class="btn btn-outline" href="#plans" style="color:var(--ink);border-color:var(--line);">Go to Plans</a>
-              <button class="btn auth-google" id="signout" type="button" style="width:auto;">Sign out</button>
+              <form id="deposit-form" class="deposit-box">
+                <div class="dash-card-head">
+                  <strong id="deposit-method-title">Credit/Debit Card</strong>
+                  <span class="dash-wallet-id" id="deposit-method-hint">Instant ledger preview</span>
+                </div>
+
+                <div id="card-fields">
+                  <div class="auth-field">
+                    <label for="d-card">Card number</label>
+                    <input id="d-card" type="text" inputmode="numeric" placeholder="•••• •••• •••• ••••">
+                  </div>
+                  <div class="grid-2">
+                    <div class="auth-field">
+                      <label for="d-exp">Expiry date</label>
+                      <input id="d-exp" type="text" placeholder="MM / YY">
+                    </div>
+                    <div class="auth-field">
+                      <label for="d-cvv">CVV</label>
+                      <input id="d-cvv" type="text" inputmode="numeric" placeholder="•••">
+                    </div>
+                  </div>
+                </div>
+
+                <div id="crypto-fields" hidden>
+                  <div class="auth-field">
+                    <label for="d-addr">Deposit address (preview)</label>
+                    <input id="d-addr" type="text" readonly>
+                  </div>
+                </div>
+
+                <div class="auth-field">
+                  <label for="d-amount">Deposit Amount (USD)</label>
+                  <input id="d-amount" name="amount" type="number" min="50" step="0.01" value="250" required>
+                  <span class="pw-hint">$50.00 – $100,000.00 USD</span>
+                </div>
+
+                <div class="deposit-summary">
+                  <span class="dash-wallet-id">Will be deposited</span>
+                  <strong id="deposit-preview" style="font-size:1.25rem;">~$250.00 USD</strong>
+                </div>
+
+                <div id="deposit-status" class="deposit-status" role="status"></div>
+                <button class="btn" type="submit">Continue deposit</button>
+              </form>
             </div>
-          </form>
+          </div>
+
+          <!-- Personal Details Tab -->
+          <div id="dash-tab-profile" class="dash-card" hidden>
+            <div class="dash-card-head">
+              <h2 style="margin:0;">Personal Details</h2>
+              <span id="onboard-status" class="dash-wallet-id">Personal details pending</span>
+            </div>
+            <form id="personal-form">
+              <div class="grid-2">
+                <div class="auth-field"><label for="p-first">First name</label><input id="p-first" name="first_name" type="text" required></div>
+                <div class="auth-field"><label for="p-last">Last name</label><input id="p-last" name="last_name" type="text" required></div>
+              </div>
+              <div class="grid-2">
+                <div class="auth-field"><label for="p-dob">Date of Birth</label><input id="p-dob" name="dob" type="date" required></div>
+                <div class="auth-field">
+                  <label for="p-country">Country of residence</label>
+                  <select id="p-country" name="country">
+                    <option value="United States" selected>United States</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                  </select>
+                </div>
+              </div>
+              <div class="auth-field">
+                <label for="p-phone">Your mobile phone number</label>
+                <div class="phone-row">
+                  <select id="p-dial" name="dial_code" aria-label="Country calling code">
+                    <option value="+1" selected>US +1</option>
+                    <option value="+44">UK +44</option>
+                    <option value="+1-CA">CA +1</option>
+                    <option value="+61">AU +61</option>
+                  </select>
+                  <input id="p-phone" name="phone" type="tel" placeholder="000 000 0000" required>
+                </div>
+              </div>
+              <button class="btn" type="submit">Save personal details</button>
+            </form>
+          </div>
         </div>
       </div>
     </div>
@@ -739,31 +762,10 @@
 <footer>
   <div class="w">
     <div class="footer-cols">
-      <div>
-        <h3>BitBud</h3>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <div>
-        <h3>Markets &amp; Plans</h3>
-        <a href="#markets">Markets</a>
-        <a href="#plans">Investment Plans</a>
-        <a href="#fees">Fees</a>
-      </div>
-      <div>
-        <h3>Resources</h3>
-        <a href="#how-it-works">How it works</a>
-        <a href="#security">Security</a>
-        <a href="#learn">Learn</a>
-        <a href="#faq">FAQ</a>
-      </div>
-      <div>
-        <h3>Legal</h3>
-        <a href="#terms">Terms of Service</a>
-        <a href="#privacy">Privacy Policy</a>
-        <a href="#risk">Risk Disclosure</a>
-      </div>
+      <div><h3>BitBud</h3><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+      <div><h3>Markets &amp; Plans</h3><a href="#markets">Markets</a><a href="#plans">Investment Plans</a><a href="#fees">Fees</a></div>
+      <div><h3>Resources</h3><a href="#how-it-works">How it works</a><a href="#security">Security</a><a href="#learn">Learn</a><a href="#faq">FAQ</a></div>
+      <div><h3>Legal</h3><a href="#terms">Terms of Service</a><a href="#privacy">Privacy Policy</a><a href="#risk">Risk Disclosure</a></div>
     </div>
     <div class="footer-legal">
       <p><strong>Risk Disclosure:</strong> Cryptocurrency investing involves significant risk, including the possible loss of principal. Review each plan's terms carefully before investing.</p>
@@ -784,19 +786,13 @@
   addEventListener("hashchange", show);
   show();
 
-  // Live BTC / ETH / USDC Price Ticker (CoinGecko public API)
   async function loadTicker() {
     var status = document.getElementById("ticker-status");
     try {
       var res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,usd-coin&vs_currencies=usd&include_24hr_change=true");
       if (!res.ok) throw new Error("Ticker unavailable");
       var data = await res.json();
-      var map = [
-        ["btc", data.bitcoin],
-        ["eth", data.ethereum],
-        ["usdc", data["usd-coin"]]
-      ];
-      map.forEach(function (item) {
+      [["btc", data.bitcoin], ["eth", data.ethereum], ["usdc", data["usd-coin"]]].forEach(function (item) {
         var k = item[0], info = item[1];
         if (!info) return;
         var priceEl = document.getElementById("price-" + k);
@@ -823,7 +819,13 @@
   if (URL_) {
     var db = supabase.createClient(URL_, KEY, { auth: { flowType: "pkce" } });
     var $ = function (i) { return document.getElementById(i); };
-    var plans = [];
+    var plans = [], currentUserId = "", showPreviewTiers = false, selectedMethod = "Credit/Debit Card";
+
+    var addresses = {
+      "USDT": "TBitBudPreviewTRC209xK4mQ2vL8nP",
+      "Bitcoin": "bc1qbitbudpreview7x9m2k4p8r",
+      "Ethereum": "0xBitBudPreviewERC2091c4e7a2b"
+    };
 
     function el(t, x, cls) {
       var e = document.createElement(t);
@@ -831,11 +833,7 @@
       if (cls) e.className = cls;
       return e;
     }
-    function row(a, b) {
-      var d = document.createElement("div");
-      d.append(el("dt", a), el("dd", b));
-      return d;
-    }
+    function row(a, b) { var d = document.createElement("div"); d.append(el("dt", a), el("dd", b)); return d; }
     function say(t) { $("msg").textContent = t; }
 
     function buildPlanCard(x) {
@@ -861,12 +859,31 @@
       return card;
     }
 
+    function renderAllocations() {
+      var grid = $("acct-grid");
+      var list = showPreviewTiers
+        ? (plans.length ? plans : [{ name: "Starter Plan", coins: "BTC, ETH", min_usd: 250 }])
+        : [{ name: "Starter Allocation", coins: "BTC, ETH", min_usd: 250, status: "Not activated" }];
+      grid.replaceChildren(...list.slice(0, 3).map(function (p, i) {
+        var card = el("div", undefined, "acct-card");
+        card.append(
+          el("div", "#" + (310468370 + i) + " · " + (p.coins || "BTC, ETH"), "acct-num"),
+          el("strong", p.name),
+          el("div", p.description || "Add wallet funds to activate this tier.", "dash-wallet-id"),
+          el("div", "$0.00", "acct-bal")
+        );
+        return card;
+      }));
+    }
+
     async function load() {
       var p = await db.rpc("public_plans");
       var q = await db.rpc("public_fees");
       if (!p.error && p.data) {
+        plans = p.data;
         $("planlist").replaceChildren(...p.data.map(buildPlanCard));
         $("home-planlist").replaceChildren(...p.data.map(buildPlanCard));
+        renderAllocations();
       }
       if (!q.error && q.data && q.data.length) {
         $("feelist").replaceChildren(...q.data.map(function (x) { return row(x.label, x.amount); }));
@@ -912,6 +929,87 @@
     };
 
     function note(t) { $("authmsg").textContent = t; }
+    function walletKey() { return "bitbud_wallet_" + currentUserId; }
+    function getWallet() {
+      try { return JSON.parse(localStorage.getItem(walletKey()) || '{"balance":0,"tx":[]}'); } catch (_) { return { balance: 0, tx: [] }; }
+    }
+    function setWallet(w) {
+      try { localStorage.setItem(walletKey(), JSON.stringify(w)); } catch (_) {}
+      $("wallet-balance").textContent = "$" + Number(w.balance || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      $("tx-list").replaceChildren(...(w.tx || []).map(function (t) {
+        var li = document.createElement("li");
+        li.append(el("span", t.label), el("strong", t.amount));
+        return li;
+      }));
+    }
+
+    function addTx(label, delta) {
+      var w = getWallet();
+      if (w.balance + delta < 0) return;
+      w.balance += delta;
+      w.tx = [{ label: label + " · " + new Date().toLocaleTimeString(), amount: (delta >= 0 ? "+" : "-") + "$" + Math.abs(delta).toFixed(2) }].concat(w.tx || []).slice(0, 10);
+      setWallet(w);
+      $("tx-list").hidden = false;
+    }
+
+    function openDashTab(tab) {
+      document.querySelectorAll(".dash-nav-btn[data-tab]").forEach(function (b) {
+        b.classList.toggle("on", b.getAttribute("data-tab") === tab);
+      });
+      $("dash-tab-wallet").hidden = tab !== "wallet";
+      $("dash-tab-deposit").hidden = tab !== "deposit";
+      $("dash-tab-profile").hidden = tab !== "profile";
+    }
+
+    document.querySelectorAll(".dash-nav-btn[data-tab]").forEach(function (btn) {
+      btn.onclick = function () { openDashTab(btn.getAttribute("data-tab")); };
+    });
+
+    $("btn-fund").onclick = function () { openDashTab("deposit"); };
+    $("banner-fund-btn").onclick = function () { openDashTab("deposit"); };
+    $("btn-withdraw").onclick = function () { addTx("Withdrawal request", -50); };
+    $("btn-transfer").onclick = function () { addTx("Plan transfer", -25); };
+    $("toggle-tx-btn").onclick = function () { $("tx-list").hidden = !$("tx-list").hidden; };
+
+    document.querySelectorAll(".method-btn").forEach(function (btn) {
+      btn.onclick = function () {
+        selectedMethod = btn.getAttribute("data-method");
+        document.querySelectorAll(".method-btn").forEach(function (b) { b.classList.toggle("on", b === btn); });
+        $("deposit-method-title").textContent = selectedMethod;
+        var isCard = selectedMethod === "Credit/Debit Card";
+        $("card-fields").hidden = !isCard;
+        $("crypto-fields").hidden = isCard;
+        $("deposit-method-hint").textContent = isCard ? "Instant ledger preview" : "Network preview address";
+        if (!isCard) $("d-addr").value = addresses[selectedMethod] || "";
+        $("deposit-status").textContent = "";
+      };
+    });
+
+    $("d-amount").oninput = function () {
+      var amt = Number($("d-amount").value || 0);
+      $("deposit-preview").textContent = "~$" + amt.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " USD";
+    };
+
+    $("deposit-form").onsubmit = function (e) {
+      e.preventDefault();
+      var amt = Number($("d-amount").value || 0);
+      if (!(amt > 0)) return;
+      addTx("Deposit (" + selectedMethod + ")", amt);
+      $("deposit-status").textContent = "Recorded $" + amt.toFixed(2) + " USD via " + selectedMethod + " in your wallet.";
+    };
+
+    $("tab-active-accts").onclick = function () {
+      showPreviewTiers = false;
+      $("tab-active-accts").classList.add("on");
+      $("tab-demo-accts").classList.remove("on");
+      renderAllocations();
+    };
+    $("tab-demo-accts").onclick = function () {
+      showPreviewTiers = true;
+      $("tab-demo-accts").classList.add("on");
+      $("tab-active-accts").classList.remove("on");
+      renderAllocations();
+    };
 
     var isSignupMode = true;
     $("auth-mode-toggle").onclick = function () {
@@ -925,10 +1023,7 @@
       $("pw-hint").hidden = !isSignupMode;
       note("");
     };
-    $("pw-toggle").onclick = function () {
-      var inp = $("auth-pw");
-      inp.type = inp.type === "password" ? "text" : "password";
-    };
+    $("pw-toggle").onclick = function () { var inp = $("auth-pw"); inp.type = inp.type === "password" ? "text" : "password"; };
 
     var here = location.origin + location.pathname;
     var viewPlansBtn = $("hero-view-plans");
@@ -936,11 +1031,7 @@
       viewPlansBtn.addEventListener("click", async function (e) {
         e.preventDefault();
         var res = await db.auth.getSession();
-        var session = res && res.data && res.data.session;
-        if (session) {
-          location.hash = "#plans";
-          return;
-        }
+        if (res && res.data && res.data.session) { location.hash = "#plans"; return; }
         try { sessionStorage.setItem("bitbud_after_auth", "#plans"); } catch (_) {}
         location.hash = "#signup";
       });
@@ -954,19 +1045,9 @@
       e.preventDefault();
       var make = e.submitter && e.submitter.value === "signup";
       var raw = Object.fromEntries(new FormData(e.target));
-      var r;
-      if (make) {
-        r = await db.auth.signUp({
-          email: raw.email,
-          password: raw.password,
-          options: {
-            emailRedirectTo: here,
-            data: { country: raw.country }
-          }
-        });
-      } else {
-        r = await db.auth.signInWithPassword({ email: raw.email, password: raw.password });
-      }
+      var r = make
+        ? await db.auth.signUp({ email: raw.email, password: raw.password, options: { emailRedirectTo: here, data: { country: raw.country } } })
+        : await db.auth.signInWithPassword({ email: raw.email, password: raw.password });
       if (r.error) note(r.error.message);
       else { e.target.reset(); note(make && !r.data.session ? "Check your email to confirm your account." : ""); }
     };
@@ -981,9 +1062,7 @@
       $("p-country").value = saved.country || meta.country || "United States";
       $("p-dial").value = saved.dial_code || meta.dial_code || "+1";
       $("p-phone").value = saved.phone || meta.phone || "";
-      if (saved.first_name || meta.first_name) {
-        $("onboard-status").textContent = "Personal details saved";
-      }
+      if (saved.first_name || meta.first_name) $("onboard-status").textContent = "Personal details saved";
     }
 
     $("personal-form").onsubmit = async function (e) {
@@ -993,26 +1072,27 @@
       var uid = sess && sess.data && sess.data.session && sess.data.session.user && sess.data.session.user.id || "";
       try { localStorage.setItem("bitbud_profile_" + uid, JSON.stringify(data)); } catch (_) {}
       var up = await db.auth.updateUser({ data: data });
-      if (up.error) {
-        note(up.error.message);
-        return;
-      }
+      if (up.error) { note(up.error.message); return; }
       $("onboard-status").textContent = "Personal details saved";
-      note("Personal details saved.");
-      location.hash = "#plans";
+      openDashTab("wallet");
     };
 
     $("signout").onclick = async function () { await db.auth.signOut(); location.reload(); };
 
     db.auth.onAuthStateChange(function (ev, s) {
       var u = s && s.user;
+      currentUserId = u ? u.id : "";
       $("out").hidden = !!u;
       $("in").hidden = !u;
       $("who").textContent = u ? u.email : "";
-      $("authtitle").textContent = u ? "Personal Details" : "Create your account or log in";
+      $("wallet-code").textContent = "W" + (u ? u.id.replace(/\D/g, "").slice(0, 8).padEnd(8, "9") : "10962593") + "USD";
       $("hdr-cta").textContent = u ? "My account" : "Get started";
       $("hdr-login").hidden = !!u;
-      if (u) hydratePersonalDetails(u);
+      if (u) {
+        hydratePersonalDetails(u);
+        setWallet(getWallet());
+        renderAllocations();
+      }
 
       var nextHash = "";
       try {
