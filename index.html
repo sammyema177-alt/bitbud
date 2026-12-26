@@ -184,7 +184,87 @@
     /* Views */
     section.page { display: none; padding-block: 2.25rem; min-height: 60vh; }
     section.page.on { display: block; }
-    section#home.page { padding-block: 0; }
+    section#home.page, section#about.page { padding-block: 0; }
+
+    /* About Us (FxPro-inspired editorial layout, BitBud-only) */
+    .about-hero {
+      position: relative;
+      min-height: clamp(340px, 48vw, 500px);
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      background: var(--navy);
+      color: #fff;
+    }
+    .about-hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(0.88) contrast(1.06);
+    }
+    .about-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 20, 38, 0.35) 0%, rgba(7, 20, 38, 0.88) 100%);
+    }
+    .about-hero .w { position: relative; z-index: 1; padding-block: 2.75rem; }
+    .about-hero h1 { margin: 0.5rem 0 0.65rem; font-size: clamp(2rem, 4.5vw, 3.35rem); line-height: 1.06; letter-spacing: -0.03em; max-width: 18ch; }
+    .about-hero p { margin: 0; max-width: 54ch; color: #dbeafe; }
+
+    .about-section { padding-block: 3rem; display: grid; gap: 2.25rem; }
+    .about-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+    .about-stat {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      background: var(--bg-alt);
+      box-shadow: var(--shadow);
+    }
+    .about-stat strong { display: block; font-size: 1.7rem; font-weight: 800; color: var(--g-hover); line-height: 1.15; }
+    .about-stat span { font-size: 0.9rem; color: var(--mute); }
+
+    .about-timeline-wrap {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      background: var(--bg);
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 1.25rem;
+    }
+    .about-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .about-tab {
+      border: 1px solid var(--line);
+      background: var(--bg-alt);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .about-tab.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .about-story { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: 1.5rem; align-items: center; }
+    .about-story h2 { margin: 0 0 0.4rem; font-size: 1.45rem; }
+    .about-story p { margin: 0; color: var(--mute); }
+    .about-frame-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--bg-alt);
+    }
+    .about-frame-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .about-frame-cap { padding: 0.75rem 0.95rem; font-size: 0.84rem; color: var(--mute); }
+
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .about-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; background: var(--bg-alt); }
+    .about-card h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+    .about-card p { margin: 0; color: var(--mute); font-size: 0.92rem; }
+    @media (max-width: 820px) { .about-story { grid-template-columns: 1fr; } }
 
     /* Hero */
     .hero-wrap {
@@ -463,79 +543,21 @@
       justify-items: center;
       gap: 0.9rem;
     }
-    .cs-orbit {
-      position: relative;
-      width: 78px;
-      height: 78px;
-      display: grid;
-      place-items: center;
-    }
-    .cs-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 999px;
-      border: 2px solid transparent;
-      border-top-color: var(--g);
-      border-right-color: rgba(56, 189, 248, 0.65);
-      animation: cs-spin 2.8s linear infinite;
-    }
-    .cs-pulse {
-      position: absolute;
-      inset: 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      animation: cs-breathe 2.2s ease-in-out infinite;
-    }
-    .cs-icon {
-      position: relative;
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--g-hover);
-    }
-    .cs-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.3rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--g-hover);
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-    }
-    .cs-dots::after {
-      content: "";
-      display: inline-block;
-      width: 1.4em;
-      text-align: left;
-      animation: cs-dots 1.4s steps(4, end) infinite;
-    }
+    .cs-orbit { position: relative; width: 78px; height: 78px; display: grid; place-items: center; }
+    .cs-ring { position: absolute; inset: 0; border-radius: 999px; border: 2px solid transparent; border-top-color: var(--g); border-right-color: rgba(56, 189, 248, 0.65); animation: cs-spin 2.8s linear infinite; }
+    .cs-pulse { position: absolute; inset: 10px; border-radius: 999px; background: rgba(16, 185, 129, 0.14); animation: cs-breathe 2.2s ease-in-out infinite; }
+    .cs-icon { position: relative; font-size: 1.5rem; font-weight: 800; color: var(--g-hover); }
+    .cs-badge { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--g-hover); background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .cs-dots::after { content: ""; display: inline-block; width: 1.4em; text-align: left; animation: cs-dots 1.4s steps(4, end) infinite; }
     .cs-title { margin: 0; font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; letter-spacing: -0.02em; }
     .cs-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.35rem; }
     .cs-enter { animation: cs-rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
     @keyframes cs-spin { to { transform: rotate(360deg); } }
-    @keyframes cs-breathe {
-      0%, 100% { transform: scale(0.92); opacity: 0.65; }
-      50% { transform: scale(1.08); opacity: 1; }
-    }
-    @keyframes cs-dots {
-      0% { content: ""; }
-      25% { content: "."; }
-      50% { content: ".."; }
-      75% { content: "..."; }
-    }
-    @keyframes cs-rise {
-      from { opacity: 0; transform: translateY(12px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .cs-ring, .cs-pulse, .cs-dots::after, .cs-enter { animation: none !important; }
-    }
-
+    @keyframes cs-breathe { 0%, 100% { transform: scale(0.92); opacity: 0.65; } 50% { transform: scale(1.08); opacity: 1; } }
+    @keyframes cs-dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+    @keyframes cs-rise { from { opacity: 0; transform: translateY(12px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @media (prefers-reduced-motion: reduce) { .cs-ring, .cs-pulse, .cs-dots::after, .cs-enter { animation: none !important; } }
     @media (max-width: 900px) { .dash-shell, .auth-modal, .grid-2, .deposit-shell, .signals-grid { grid-template-columns: 1fr; } .dash-rail { position: static; } }
 
     /* Footer */
@@ -714,11 +736,66 @@
     <details><summary>How do I avoid scams?</summary><p>Be cautious of pressure to act fast or anyone asking for your password or login code.</p></details>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about" class="page w">
-    <h1>About BitBud</h1>
-    <p>BitBud is built to make crypto investing clear and accessible for first-time investors.</p>
-    <p class="note">Company name, address and licensing details: <strong>[to be added after registration]</strong>.</p>
+  <!-- ABOUT (FxPro-inspired About Us layout adapted for BitBud) -->
+  <section id="about" class="page">
+    <div class="about-hero">
+      <img id="about-hero-img" src="./assets/pit-crew-frame.jpg" alt="Overhead pit-lane execution crew in coordinated motion">
+      <div class="w">
+        <span class="hero-badge">About BitBud</span>
+        <h1>Precision execution, built for clarity.</h1>
+        <p>Inspired by high-coordination pit-lane discipline—without broker hype—BitBud pairs transparent plan versions with ledger-backed account views.</p>
+      </div>
+    </div>
+
+    <div class="w about-section">
+      <div class="about-stats">
+        <div class="about-stat"><strong>5 Tiers</strong><span>Structured crypto investment plans</span></div>
+        <div class="about-stat"><strong>3 Assets</strong><span>BTC, ETH &amp; USDC core coverage</span></div>
+        <div class="about-stat"><strong>Versioned</strong><span>Locked terms per allocation</span></div>
+        <div class="about-stat"><strong>24/7</strong><span>Reference pricing &amp; wallet views</span></div>
+      </div>
+
+      <div class="about-timeline-wrap">
+        <div class="dash-card-head">
+          <div>
+            <h2 style="margin:0;">Our journey</h2>
+            <span class="dash-wallet-id">Select a milestone to inspect BitBud’s build history</span>
+          </div>
+          <div class="about-tabs" id="about-milestone-tabs" role="tablist" aria-label="BitBud milestones">
+            <button type="button" class="about-tab on" data-mile="0">Concept</button>
+            <button type="button" class="about-tab" data-mile="1">Ledger Model</button>
+            <button type="button" class="about-tab" data-mile="2">Plan Tiers</button>
+            <button type="button" class="about-tab" data-mile="3">2027 Outlook</button>
+          </div>
+        </div>
+
+        <div class="about-story">
+          <div>
+            <h2 id="about-mile-title">Concept: Removing guesswork from crypto plans</h2>
+            <p id="about-mile-copy">BitBud started with a simple goal: show coin exposure, limits, duration, and fees upfront before a user commits funds.</p>
+          </div>
+          <div class="about-frame-card">
+            <img id="about-card-img" src="./assets/pit-crew-frame.jpg" alt="Synchronized crew operations representing BitBud workflows">
+            <div class="about-frame-cap" id="about-card-cap">Synchronized workflows · Replace ./assets/pit-crew-frame.jpg in your repo with the uploaded frame.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>Transparent fee disclosures</h3>
+          <p>Plan and transfer fees are surfaced prior to confirmation so balances match expectations.</p>
+        </div>
+        <div class="about-card">
+          <h3>PKCE authentication</h3>
+          <p>Email and Google sign-in flows use Supabase PKCE sessions with per-user wallet isolation.</p>
+        </div>
+        <div class="about-card">
+          <h3>Company registration</h3>
+          <p>Entity name, address, and licensing details: <strong>[to be added after registration]</strong>.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- FAQ -->
@@ -1147,6 +1224,43 @@
   addEventListener("hashchange", show);
   show();
 
+  // About Us milestone switcher
+  var aboutMilestones = [
+    {
+      title: "Concept: Removing guesswork from crypto plans",
+      copy: "BitBud started with a simple goal: show coin exposure, limits, duration, and fees upfront before a user commits funds.",
+      cap: "Overhead crew frame · Coordinated execution without broker jargon."
+    },
+    {
+      title: "Ledger Model: Audit-ready balances",
+      copy: "Balances and allocations are structured around immutable records and per-user session isolation rather than opaque overlays.",
+      cap: "Structured checkpoints · Every step verified before state changes."
+    },
+    {
+      title: "Plan Tiers: Version-locked terms",
+      copy: "Each investment tier preserves the version accepted by the user, keeping disclosures readable across market cycles.",
+      cap: "Clear boundaries · Minimums, durations, and risk notes stay visible."
+    },
+    {
+      title: "2027 Outlook: Faster wallet & market views",
+      copy: "Continuing to refine dual-axis market comparisons, live reference tickers, and streamlined deposit flows.",
+      cap: "Continuous iteration · Built for clarity across desktop and mobile."
+    }
+  ];
+  document.querySelectorAll("#about-milestone-tabs .about-tab").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var idx = Number(btn.getAttribute("data-mile")) || 0;
+      var item = aboutMilestones[idx] || aboutMilestones[0];
+      document.querySelectorAll("#about-milestone-tabs .about-tab").forEach(function (b) { b.classList.toggle("on", b === btn); });
+      var t = document.getElementById("about-mile-title");
+      var c = document.getElementById("about-mile-copy");
+      var cap = document.getElementById("about-card-cap");
+      if (t) t.textContent = item.title;
+      if (c) c.textContent = item.copy;
+      if (cap) cap.textContent = item.cap;
+    });
+  });
+
   async function loadTicker() {
     var status = document.getElementById("ticker-status");
     try {
@@ -1202,82 +1316,16 @@
     };
 
     var signals = [
-      {
-        pair: "EURUSD VS FR10Y-DE10Y",
-        cat: "Popular",
-        bias: "1.07 / 1.42%",
-        dir: "down",
-        leftLabel: "FR10Y-DE10Y",
-        leftVal: "1.42%",
-        rightLabel: "EURUSD",
-        rightVal: "1.07",
-        leftSeries: [0.3, 0.9, 1.35, 1.65, 1.15, 1.38, 0.65, 0.85, 0.55, 0.78, 0.42, 0.66, 0.46],
-        rightSeries: [0.95, 0.91, 0.93, 1.12, 1.42, 1.05, 1.15, 1.01, 1.06, 1.18, 1.15, 1.56, 1.48]
-      },
-      {
-        pair: "BTC / USD VS ETH / USD",
-        cat: "Popular",
-        bias: "Intraday",
-        dir: "up",
-        leftLabel: "ETH / USD",
-        leftVal: "3.42%",
-        rightLabel: "BTC / USD",
-        rightVal: "96.4k",
-        leftSeries: [0.4, 0.6, 0.55, 0.8, 1.1, 0.95, 1.2, 1.05, 1.3, 1.25, 1.4, 1.35, 1.48],
-        rightSeries: [0.85, 0.88, 0.92, 0.98, 1.04, 1.09, 1.16, 1.21, 1.25, 1.32, 1.38, 1.45, 1.51]
-      },
-      {
-        pair: "SOL / USD VS BTC / USD",
-        cat: "Crypto",
-        bias: "Intraday",
-        dir: "up",
-        leftLabel: "SOL / USD",
-        leftVal: "1.18%",
-        rightLabel: "BTC / USD",
-        rightVal: "96.4k",
-        leftSeries: [0.2, 0.35, 0.5, 0.48, 0.72, 0.9, 0.84, 1.02, 1.12, 1.08, 1.24, 1.32, 1.38],
-        rightSeries: [0.9, 0.92, 0.94, 0.96, 1.0, 1.03, 1.07, 1.11, 1.14, 1.18, 1.2, 1.23, 1.26]
-      },
-      {
-        pair: "USDC / USD VS SPREAD",
-        cat: "Stablecoins",
-        bias: "Pegged",
-        dir: "up",
-        leftLabel: "SPREAD",
-        leftVal: "0.02%",
-        rightLabel: "USDC",
-        rightVal: "1.00",
-        leftSeries: [0.1, 0.12, 0.11, 0.1, 0.13, 0.11, 0.12, 0.1, 0.11, 0.12, 0.11, 0.1, 0.11],
-        rightSeries: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
-      }
+      { pair: "EURUSD VS FR10Y-DE10Y", cat: "Popular", bias: "1.07 / 1.42%", dir: "down", leftLabel: "FR10Y-DE10Y", leftVal: "1.42%", rightLabel: "EURUSD", rightVal: "1.07", leftSeries: [0.3, 0.9, 1.35, 1.65, 1.15, 1.38, 0.65, 0.85, 0.55, 0.78, 0.42, 0.66, 0.46], rightSeries: [0.95, 0.91, 0.93, 1.12, 1.42, 1.05, 1.15, 1.01, 1.06, 1.18, 1.15, 1.56, 1.48] },
+      { pair: "BTC / USD VS ETH / USD", cat: "Popular", bias: "Intraday", dir: "up", leftLabel: "ETH / USD", leftVal: "3.42%", rightLabel: "BTC / USD", rightVal: "96.4k", leftSeries: [0.4, 0.6, 0.55, 0.8, 1.1, 0.95, 1.2, 1.05, 1.3, 1.25, 1.4, 1.35, 1.48], rightSeries: [0.85, 0.88, 0.92, 0.98, 1.04, 1.09, 1.16, 1.21, 1.25, 1.32, 1.38, 1.45, 1.51] },
+      { pair: "SOL / USD VS BTC / USD", cat: "Crypto", bias: "Intraday", dir: "up", leftLabel: "SOL / USD", leftVal: "1.18%", rightLabel: "BTC / USD", rightVal: "96.4k", leftSeries: [0.2, 0.35, 0.5, 0.48, 0.72, 0.9, 0.84, 1.02, 1.12, 1.08, 1.24, 1.32, 1.38], rightSeries: [0.9, 0.92, 0.94, 0.96, 1.0, 1.03, 1.07, 1.11, 1.14, 1.18, 1.2, 1.23, 1.26] },
+      { pair: "USDC / USD VS SPREAD", cat: "Stablecoins", bias: "Pegged", dir: "up", leftLabel: "SPREAD", leftVal: "0.02%", rightLabel: "USDC", rightVal: "1.00", leftSeries: [0.1, 0.12, 0.11, 0.1, 0.13, 0.11, 0.12, 0.1, 0.11, 0.12, 0.11, 0.1, 0.11], rightSeries: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] }
     ];
 
     var newsItems = [
-      {
-        tag: "Crypto",
-        title: "BTC & ETH allocation guide for multi-tier plans",
-        time: "Today · BitBud Research",
-        assets: [
-          { id: "bitcoin", symbol: "BTC / USD" },
-          { id: "ethereum", symbol: "ETH / USD" }
-        ]
-      },
-      {
-        tag: "Stablecoins",
-        title: "Understanding USDC liquidity and settlement risk",
-        time: "Today · BitBud Research",
-        assets: [{ id: "usd-coin", symbol: "USDC / USD" }]
-      },
-      {
-        tag: "Fees",
-        title: "Version-locked plan terms explained before deposit",
-        time: "Yesterday · BitBud Desk",
-        assets: [
-          { id: "bitcoin", symbol: "BTC / USD" },
-          { id: "ethereum", symbol: "ETH / USD" },
-          { id: "solana", symbol: "SOL / USD" }
-        ]
-      }
+      { tag: "Crypto", title: "BTC & ETH allocation guide for multi-tier plans", time: "Today · BitBud Research", assets: [{ id: "bitcoin", symbol: "BTC / USD" }, { id: "ethereum", symbol: "ETH / USD" }] },
+      { tag: "Stablecoins", title: "Understanding USDC liquidity and settlement risk", time: "Today · BitBud Research", assets: [{ id: "usd-coin", symbol: "USDC / USD" }] },
+      { tag: "Fees", title: "Version-locked plan terms explained before deposit", time: "Yesterday · BitBud Desk", assets: [{ id: "bitcoin", symbol: "BTC / USD" }, { id: "ethereum", symbol: "ETH / USD" }, { id: "solana", symbol: "SOL / USD" }] }
     ];
 
     function drawDualAxisChart(canvas, s, tf) {
@@ -1306,75 +1354,43 @@
       ctx.lineWidth = 1;
       for (var g = 0; g <= 4; g++) {
         var gy = padT + (plotH * g) / 4;
-        ctx.beginPath();
-        ctx.moveTo(padL, gy);
-        ctx.lineTo(w - padR, gy);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(w - padR, gy); ctx.stroke();
       }
 
       var lMin = Math.min.apply(null, leftData), lMax = Math.max.apply(null, leftData);
       var rMin = Math.min.apply(null, rightData), rMax = Math.max.apply(null, rightData);
-      var lSpan = (lMax - lMin) || 1;
-      var rSpan = (rMax - rMin) || 1;
+      var lSpan = (lMax - lMin) || 1, rSpan = (rMax - rMin) || 1;
 
-      function toPtL(i) {
-        var x = padL + (plotW * i) / Math.max(1, leftData.length - 1);
-        var y = padT + plotH - ((leftData[i] - lMin) / lSpan) * plotH;
-        return [x, y];
-      }
-      function toPtR(i) {
-        var x = padL + (plotW * i) / Math.max(1, rightData.length - 1);
-        var y = padT + plotH - ((rightData[i] - rMin) / rSpan) * plotH;
-        return [x, y];
-      }
+      function toPtL(i) { return [padL + (plotW * i) / Math.max(1, leftData.length - 1), padT + plotH - ((leftData[i] - lMin) / lSpan) * plotH]; }
+      function toPtR(i) { return [padL + (plotW * i) / Math.max(1, rightData.length - 1), padT + plotH - ((rightData[i] - rMin) / rSpan) * plotH]; }
 
       var lastR = toPtR(rightData.length - 1);
-      ctx.save();
-      ctx.setLineDash([3, 3]);
-      ctx.strokeStyle = "rgba(217, 45, 32, 0.65)";
-      ctx.beginPath();
-      ctx.moveTo(padL, lastR[1]);
-      ctx.lineTo(w - padR, lastR[1]);
-      ctx.stroke();
-      ctx.restore();
+      ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = "rgba(217, 45, 32, 0.65)";
+      ctx.beginPath(); ctx.moveTo(padL, lastR[1]); ctx.lineTo(w - padR, lastR[1]); ctx.stroke(); ctx.restore();
 
-      ctx.strokeStyle = "#3b82f6";
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
+      ctx.strokeStyle = "#3b82f6"; ctx.lineWidth = 2.2; ctx.beginPath();
       leftData.forEach(function (v, i) { var pt = toPtL(i); i === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]); });
       ctx.stroke();
 
-      ctx.strokeStyle = "#ef4444";
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
+      ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2.2; ctx.beginPath();
       rightData.forEach(function (v, i) { var pt = toPtR(i); i === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]); });
       ctx.stroke();
 
-      ctx.fillStyle = "#ef4444";
-      ctx.beginPath();
-      ctx.arc(lastR[0], lastR[1], 4, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(lastR[0], lastR[1], 4, 0, Math.PI * 2); ctx.fill();
 
-      ctx.font = "600 10px Inter, sans-serif";
-      ctx.fillStyle = "#94a3b8";
-      ctx.textAlign = "right";
+      ctx.font = "600 10px Inter, sans-serif"; ctx.fillStyle = "#94a3b8"; ctx.textAlign = "right";
       ctx.fillText(lMax.toFixed(2) + "%", padL - 6, padT + 8);
       ctx.fillText(lMin.toFixed(2) + "%", padL - 6, padT + plotH);
-
       ctx.textAlign = "left";
       ctx.fillText(rMax.toFixed(2), w - padR + 6, padT + 8);
       ctx.fillText(rMin.toFixed(2), w - padR + 6, padT + plotH);
 
-      ctx.fillStyle = "#2563eb";
-      ctx.fillRect(padL + 6, padT + 6, 118, 20);
-      ctx.fillStyle = "#fff";
-      ctx.fillText(s.leftLabel + " " + s.leftVal, padL + 12, padT + 19);
+      ctx.fillStyle = "#2563eb"; ctx.fillRect(padL + 6, padT + 6, 118, 20);
+      ctx.fillStyle = "#fff"; ctx.fillText(s.leftLabel + " " + s.leftVal, padL + 12, padT + 19);
 
       var pillY = Math.min(h - padB - 22, Math.max(padT + 34, lastR[1] - 10));
-      ctx.fillStyle = "#d92d20";
-      ctx.fillRect(w - padR - 104, pillY, 98, 20);
-      ctx.fillStyle = "#fff";
-      ctx.fillText(s.rightLabel + " " + s.rightVal, w - padR - 98, pillY + 13);
+      ctx.fillStyle = "#d92d20"; ctx.fillRect(w - padR - 104, pillY, 98, 20);
+      ctx.fillStyle = "#fff"; ctx.fillText(s.rightLabel + " " + s.rightVal, w - padR - 98, pillY + 13);
     }
 
     async function openMarketPriceModal(item) {
@@ -1386,28 +1402,21 @@
 
       try {
         var ids = item.assets.map(function (a) { return a.id; }).join(",");
-        var res = await fetch(
-          "https://api.coingecko.com/api/v3/simple/price?ids=" + encodeURIComponent(ids) +
-          "&vs_currencies=usd&include_24hr_change=true"
-        );
+        var res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=" + encodeURIComponent(ids) + "&vs_currencies=usd&include_24hr_change=true");
         if (!res.ok) throw new Error("Price feed unavailable");
         var data = await res.json();
 
         $("pm-body").replaceChildren(...item.assets.map(function (a) {
           var info = data[a.id];
-          var row = document.createElement("div");
-          row.className = "price-row";
+          var row = document.createElement("div"); row.className = "price-row";
           var left = document.createElement("strong"); left.textContent = a.symbol;
           var right = document.createElement("div"); right.style.textAlign = "right";
-          var price = document.createElement("div");
-          price.style.fontWeight = "800";
+          var price = document.createElement("div"); price.style.fontWeight = "800";
           price.textContent = info ? "$" + Number(info.usd).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—";
           var chgVal = info && info.usd_24h_change ? info.usd_24h_change : 0;
-          var chg = document.createElement("div");
-          chg.className = "price-chg" + (chgVal < 0 ? " down" : "");
+          var chg = document.createElement("div"); chg.className = "price-chg" + (chgVal < 0 ? " down" : "");
           chg.textContent = (chgVal >= 0 ? "▲ +" : "▼ ") + chgVal.toFixed(2) + "% (24h)";
-          right.append(price, chg);
-          row.append(left, right);
+          right.append(price, chg); row.append(left, right);
           return row;
         }));
         $("pm-status").textContent = "Live · CoinGecko · Updated " + new Date().toLocaleTimeString();
@@ -1429,12 +1438,10 @@
       $("notif-count").textContent = String(unread);
       $("notif-count").hidden = unread === 0;
       $("notif-list").replaceChildren(...notifications.map(function (n) {
-        var li = document.createElement("li");
-        li.className = "notif-item" + (n.read ? " read" : "");
+        var li = document.createElement("li"); li.className = "notif-item" + (n.read ? " read" : "");
         var txt = document.createElement("div"); txt.textContent = n.text;
         var tm = document.createElement("div"); tm.className = "notif-time"; tm.textContent = n.time;
-        li.append(txt, tm);
-        return li;
+        li.append(txt, tm); return li;
       }));
     }
 
@@ -1450,15 +1457,9 @@
       $("notif-panel").hidden = !open;
       $("notif-toggle").setAttribute("aria-expanded", String(open));
     };
-    $("notif-mark-read").onclick = function () {
-      notifications.forEach(function (n) { n.read = true; });
-      renderNotifications();
-    };
+    $("notif-mark-read").onclick = function () { notifications.forEach(function (n) { n.read = true; }); renderNotifications(); };
     document.addEventListener("click", function (e) {
-      if (!e.target.closest(".hdr-actions")) {
-        $("notif-panel").hidden = true;
-        $("notif-toggle").setAttribute("aria-expanded", "false");
-      }
+      if (!e.target.closest(".hdr-actions")) { $("notif-panel").hidden = true; $("notif-toggle").setAttribute("aria-expanded", "false"); }
     });
     renderNotifications();
 
@@ -1466,10 +1467,7 @@
       var cats = ["Popular", "Crypto", "Stablecoins"];
       var pills = document.createElement("div"); pills.className = "pill-row";
       cats.forEach(function (c) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "pill-btn" + (discoverCat === c ? " on" : "");
-        b.textContent = c;
+        var b = document.createElement("button"); b.type = "button"; b.className = "pill-btn" + (discoverCat === c ? " on" : ""); b.textContent = c;
         b.onclick = function () { discoverCat = c; renderAllDiscover(); };
         pills.append(b);
       });
@@ -1485,24 +1483,18 @@
 
         var wrap = document.createElement("div"); wrap.className = "spread-canvas-wrap compact";
         var cvs = document.createElement("canvas");
-        wrap.append(cvs);
-        card.append(top, wrap);
-        sGrid.append(card);
+        wrap.append(cvs); card.append(top, wrap); sGrid.append(card);
         requestAnimationFrame(function () { drawDualAxisChart(cvs, s, spreadTf); });
       });
 
       var nHead = document.createElement("h3"); nHead.textContent = "Market news"; nHead.style.margin = "0 0 0.75rem";
       var nGrid = document.createElement("div"); nGrid.className = "news-grid";
       newsItems.forEach(function (item) {
-        var nc = document.createElement("button");
-        nc.type = "button";
-        nc.className = "news-card";
+        var nc = document.createElement("button"); nc.type = "button"; nc.className = "news-card";
         var tag = document.createElement("span"); tag.className = "news-tag"; tag.textContent = item.tag;
         var ttl = document.createElement("strong"); ttl.textContent = item.title;
         var tm = document.createElement("span"); tm.className = "notif-time"; tm.textContent = item.time + " · View live prices →";
-        nc.append(tag, ttl, tm);
-        nc.onclick = function () { openMarketPriceModal(item); };
-        nGrid.append(nc);
+        nc.append(tag, ttl, tm); nc.onclick = function () { openMarketPriceModal(item); }; nGrid.append(nc);
       });
 
       target.replaceChildren(pills, sGrid, nHead, nGrid);
@@ -1523,12 +1515,7 @@
       };
     });
 
-    function el(t, x, cls) {
-      var e = document.createElement(t);
-      if (x !== undefined) e.textContent = x;
-      if (cls) e.className = cls;
-      return e;
-    }
+    function el(t, x, cls) { var e = document.createElement(t); if (x !== undefined) e.textContent = x; if (cls) e.className = cls; return e; }
     function row(a, b) { var d = document.createElement("div"); d.append(el("dt", a), el("dd", b)); return d; }
     function say(t) { $("msg").textContent = t; }
 
@@ -1551,31 +1538,21 @@
         ["Duration", x.term],
         ["Fees", x.fees],
         ["Risk", x.risk_level]
-      ].forEach(function (pair) {
-        var li = document.createElement("li");
-        li.append(el("span", pair[0]), el("strong", pair[1] || "—"));
-        ul.append(li);
-      });
+      ].forEach(function (pair) { var li = document.createElement("li"); li.append(el("span", pair[0]), el("strong", pair[1] || "—")); ul.append(li); });
 
-      var cta = el("button", "Get started", "btn");
-      cta.type = "button";
+      var cta = el("button", "Get started", "btn"); cta.type = "button";
       cta.onclick = async function () {
         var minAmt = Number(x.min_usd) || 250;
         try { sessionStorage.setItem("bitbud_deposit_amount", String(minAmt)); } catch (_) {}
-
         var res = await db.auth.getSession();
         var loggedIn = !!(res && res.data && res.data.session);
-
         if (!loggedIn) {
           try { sessionStorage.setItem("bitbud_after_auth", "#signup:deposit"); } catch (_) {}
           location.hash = "#signup";
           return;
         }
-
         applyDepositAmount(minAmt);
-        location.hash = "#signup";
-        show();
-        openDashTab("deposit");
+        location.hash = "#signup"; show(); openDashTab("deposit");
       };
 
       card.append(top, el("p", x.description, "plan-desc"), ul, cta);
@@ -1589,12 +1566,7 @@
         : [{ name: "Starter Allocation", coins: "BTC, ETH", min_usd: 250, status: "Not activated" }];
       grid.replaceChildren(...list.slice(0, 3).map(function (p, i) {
         var card = el("div", undefined, "acct-card");
-        card.append(
-          el("div", "#" + (310468370 + i) + " · " + (p.coins || "BTC, ETH"), "acct-num"),
-          el("strong", p.name),
-          el("div", p.description || "Add wallet funds to activate this tier.", "dash-wallet-id"),
-          el("div", "$0.00", "acct-bal")
-        );
+        card.append(el("div", "#" + (310468370 + i) + " · " + (p.coins || "BTC, ETH"), "acct-num"), el("strong", p.name), el("div", p.description || "Add wallet funds to activate this tier.", "dash-wallet-id"), el("div", "$0.00", "acct-bal"));
         return card;
       }));
     }
@@ -1602,15 +1574,8 @@
     async function load() {
       var p = await db.rpc("public_plans");
       var q = await db.rpc("public_fees");
-      if (!p.error && p.data) {
-        plans = p.data;
-        $("planlist").replaceChildren(...p.data.map(buildPlanCard));
-        $("home-planlist").replaceChildren(...p.data.map(buildPlanCard));
-        renderAllocations();
-      }
-      if (!q.error && q.data && q.data.length) {
-        $("feelist").replaceChildren(...q.data.map(function (x) { return row(x.label, x.amount); }));
-      }
+      if (!p.error && p.data) { plans = p.data; $("planlist").replaceChildren(...p.data.map(buildPlanCard)); $("home-planlist").replaceChildren(...p.data.map(buildPlanCard)); renderAllocations(); }
+      if (!q.error && q.data && q.data.length) { $("feelist").replaceChildren(...q.data.map(function (x) { return row(x.label, x.amount); })); }
     }
 
     async function panel() {
@@ -1620,93 +1585,52 @@
       var seen = {};
       plans = (r.data || []).filter(function (x) { return seen[x.plan_key] ? 0 : (seen[x.plan_key] = 1); });
       $("pick").replaceChildren(new Option("New plan", ""), ...plans.map(function (x) { return new Option(x.name, x.plan_key); }));
-      $("login").hidden = true;
-      $("panel").hidden = false;
+      $("login").hidden = true; $("panel").hidden = false;
     }
 
-    $("login").onsubmit = async function (e) {
-      e.preventDefault();
-      var r = await db.auth.signInWithPassword(Object.fromEntries(new FormData(e.target)));
-      if (r.error) say(r.error.message); else { say(""); panel(); }
-    };
-    $("pick").onchange = function () {
-      var f = $("plan"), x = plans.find(function (p) { return p.plan_key === $("pick").value; });
-      if (!x) { f.reset(); return; }
-      for (var el_ of f.elements) if (el_.name) el_.value = x[el_.name];
-    };
-    async function save(e, table, data) {
-      e.preventDefault();
-      var r = await db.from(table).insert(data);
-      say(r.error ? r.error.message : "Saved.");
-      if (!r.error) { e.target.reset(); load(); panel(); }
-    }
+    $("login").onsubmit = async function (e) { e.preventDefault(); var r = await db.auth.signInWithPassword(Object.fromEntries(new FormData(e.target))); if (r.error) say(r.error.message); else { say(""); panel(); } };
+    $("pick").onchange = function () { var f = $("plan"), x = plans.find(function (p) { return p.plan_key === $("pick").value; }); if (!x) { f.reset(); return; } for (var el_ of f.elements) if (el_.name) el_.value = x[el_.name]; };
+    async function save(e, table, data) { e.preventDefault(); var r = await db.from(table).insert(data); say(r.error ? r.error.message : "Saved."); if (!r.error) { e.target.reset(); load(); panel(); } }
     $("plan").onsubmit = function (e) { var d = Object.fromEntries(new FormData(e.target)); d.plan_key = $("pick").value || crypto.randomUUID(); save(e, "investment_plans", d); };
     $("fee").onsubmit = function (e) { var d = Object.fromEntries(new FormData(e.target)); d.fee_key = d.label.trim().toLowerCase(); save(e, "fee_schedules", d); };
 
     function note(t) { $("authmsg").textContent = t; }
     function walletKey() { return "bitbud_wallet_" + currentUserId; }
-    function getWallet() {
-      try { return JSON.parse(localStorage.getItem(walletKey()) || '{"balance":0,"tx":[]}'); }
-      catch (_) { return { balance: 0, tx: [] }; }
-    }
+    function getWallet() { try { return JSON.parse(localStorage.getItem(walletKey()) || '{"balance":0,"tx":[]}'); } catch (_) { return { balance: 0, tx: [] }; } }
     function setWallet(w) {
       try { localStorage.setItem(walletKey(), JSON.stringify(w)); } catch (_) {}
       var fmt = "$" + Number(w.balance || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      $("wallet-balance").textContent = fmt;
-      $("withdraw-avail").textContent = fmt;
-      $("tx-list").replaceChildren(...(w.tx || []).map(function (t) {
-        var li = document.createElement("li");
-        li.append(el("span", t.label), el("strong", t.amount));
-        return li;
-      }));
+      $("wallet-balance").textContent = fmt; $("withdraw-avail").textContent = fmt;
+      $("tx-list").replaceChildren(...(w.tx || []).map(function (t) { var li = document.createElement("li"); li.append(el("span", t.label), el("strong", t.amount)); return li; }));
     }
     async function syncWalletFromSupabase(userId) {
-      var local = getWallet();
-      setWallet(local);
+      var local = getWallet(); setWallet(local);
       var res = await db.from("wallets").select("balance_usd").eq("user_id", userId).maybeSingle();
       if (res.error) { pushNotification("Wallet sync warning: " + res.error.message); return; }
-      var dbBalance = Number(res.data && res.data.balance_usd != null ? res.data.balance_usd : 0);
-      setWallet({ balance: dbBalance, tx: local.tx || [] });
+      setWallet({ balance: Number(res.data && res.data.balance_usd != null ? res.data.balance_usd : 0), tx: local.tx || [] });
     }
     function addTx(label, delta) {
-      var w = getWallet();
-      if (w.balance + delta < 0) return false;
+      var w = getWallet(); if (w.balance + delta < 0) return false;
       w.balance += delta;
       var amtStr = (delta >= 0 ? "+" : "-") + "$" + Math.abs(delta).toFixed(2);
       w.tx = [{ label: label + " · " + new Date().toLocaleTimeString(), amount: amtStr }].concat(w.tx || []).slice(0, 10);
-      setWallet(w);
-      $("tx-list").hidden = false;
-      pushNotification(label + ": " + amtStr + " USD");
-      return true;
+      setWallet(w); $("tx-list").hidden = false; pushNotification(label + ": " + amtStr + " USD"); return true;
     }
 
     function openDashTab(tab) {
       document.querySelectorAll(".dash-nav-btn[data-tab]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === tab); });
-      $("dash-tab-wallet").hidden = tab !== "wallet";
-      $("dash-tab-spread").hidden = tab !== "spread";
-      $("dash-tab-deposit").hidden = tab !== "deposit";
-      $("dash-tab-withdraw").hidden = tab !== "withdraw";
-      $("dash-tab-transfer").hidden = tab !== "transfer";
-      $("dash-tab-discover").hidden = tab !== "discover";
+      $("dash-tab-wallet").hidden = tab !== "wallet"; $("dash-tab-spread").hidden = tab !== "spread";
+      $("dash-tab-deposit").hidden = tab !== "deposit"; $("dash-tab-withdraw").hidden = tab !== "withdraw";
+      $("dash-tab-transfer").hidden = tab !== "transfer"; $("dash-tab-discover").hidden = tab !== "discover";
       $("dash-tab-profile").hidden = tab !== "profile";
-      if (tab === "transfer") {
-        var cs = $("transfer-coming-soon");
-        if (cs) {
-          cs.classList.remove("cs-enter");
-          void cs.offsetWidth;
-          cs.classList.add("cs-enter");
-        }
-      }
+      if (tab === "transfer") { var cs = $("transfer-coming-soon"); if (cs) { cs.classList.remove("cs-enter"); void cs.offsetWidth; cs.classList.add("cs-enter"); } }
       if (tab === "spread") requestAnimationFrame(function () { drawDualAxisChart($("dash-spread-canvas"), signals[0], spreadTf); });
     }
     document.querySelectorAll(".dash-nav-btn[data-tab]").forEach(function (btn) { btn.onclick = function () { openDashTab(btn.getAttribute("data-tab")); }; });
 
-    $("btn-fund").onclick = function () { openDashTab("deposit"); };
-    $("btn-withdraw").onclick = function () { openDashTab("withdraw"); };
-    $("btn-transfer").onclick = function () { openDashTab("transfer"); };
-    $("cs-go-wallet").onclick = function () { openDashTab("wallet"); };
-    $("cs-go-deposit").onclick = function () { openDashTab("deposit"); };
-    $("toggle-tx-btn").onclick = function () { $("tx-list").hidden = !$("tx-list").hidden; };
+    $("btn-fund").onclick = function () { openDashTab("deposit"); }; $("btn-withdraw").onclick = function () { openDashTab("withdraw"); };
+    $("btn-transfer").onclick = function () { openDashTab("transfer"); }; $("cs-go-wallet").onclick = function () { openDashTab("wallet"); };
+    $("cs-go-deposit").onclick = function () { openDashTab("deposit"); }; $("toggle-tx-btn").onclick = function () { $("tx-list").hidden = !$("tx-list").hidden; };
 
     document.querySelectorAll(".method-btn[data-method]").forEach(function (btn) {
       btn.onclick = function () {
@@ -1714,46 +1638,27 @@
         document.querySelectorAll(".method-btn[data-method]").forEach(function (b) { b.classList.toggle("on", b === btn); });
         $("deposit-method-title").textContent = selectedMethod;
         var isCard = selectedMethod === "Credit/Debit Card";
-        $("card-fields").hidden = !isCard;
-        $("crypto-fields").hidden = isCard;
+        $("card-fields").hidden = !isCard; $("crypto-fields").hidden = isCard;
         $("deposit-method-hint").textContent = isCard ? "Instant ledger preview" : "Network preview address";
         if (!isCard) $("d-addr").value = addresses[selectedMethod] || "";
         $("deposit-status").textContent = "";
       };
     });
-    $("d-amount").oninput = function () {
-      var amt = Number($("d-amount").value || 0);
-      $("deposit-preview").textContent = "~$" + amt.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " USD";
-    };
-    $("deposit-form").onsubmit = function (e) {
-      e.preventDefault();
-      var amt = Number($("d-amount").value || 0);
-      if (!(amt > 0)) return;
-      addTx("Deposit (" + selectedMethod + ")", amt);
-      $("deposit-status").className = "deposit-status";
-      $("deposit-status").textContent = "Recorded $" + amt.toFixed(2) + " USD via " + selectedMethod + " in your wallet.";
-    };
+    $("d-amount").oninput = function () { var amt = Number($("d-amount").value || 0); $("deposit-preview").textContent = "~$" + amt.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " USD"; };
+    $("deposit-form").onsubmit = function (e) { e.preventDefault(); var amt = Number($("d-amount").value || 0); if (!(amt > 0)) return; addTx("Deposit (" + selectedMethod + ")", amt); $("deposit-status").className = "deposit-status"; $("deposit-status").textContent = "Recorded $" + amt.toFixed(2) + " USD via " + selectedMethod + " in your wallet."; };
 
     document.querySelectorAll(".method-btn[data-wmethod]").forEach(function (btn) {
       btn.onclick = function () {
         selectedWMethod = btn.getAttribute("data-wmethod");
         document.querySelectorAll(".method-btn[data-wmethod]").forEach(function (b) { b.classList.toggle("on", b === btn); });
-        $("withdraw-method-title").textContent = selectedWMethod;
-        $("withdraw-status").textContent = "";
+        $("withdraw-method-title").textContent = selectedWMethod; $("withdraw-status").textContent = "";
       };
     });
     $("withdraw-form").onsubmit = function (e) {
-      e.preventDefault();
-      var amt = Number($("w-amount").value || 0);
-      if (!(amt > 0)) return;
+      e.preventDefault(); var amt = Number($("w-amount").value || 0); if (!(amt > 0)) return;
       var ok = addTx("Withdrawal (" + selectedWMethod + ")", -amt);
-      if (!ok) {
-        $("withdraw-status").className = "deposit-status err";
-        $("withdraw-status").textContent = "Insufficient wallet balance for this withdrawal.";
-        return;
-      }
-      $("withdraw-status").className = "deposit-status";
-      $("withdraw-status").textContent = "Recorded $" + amt.toFixed(2) + " USD withdrawal via " + selectedWMethod + ".";
+      if (!ok) { $("withdraw-status").className = "deposit-status err"; $("withdraw-status").textContent = "Insufficient wallet balance for this withdrawal."; return; }
+      $("withdraw-status").className = "deposit-status"; $("withdraw-status").textContent = "Recorded $" + amt.toFixed(2) + " USD withdrawal via " + selectedWMethod + ".";
     };
 
     $("tab-active-accts").onclick = function () { showPreviewTiers = false; $("tab-active-accts").classList.add("on"); $("tab-demo-accts").classList.remove("on"); renderAllocations(); };
@@ -1767,44 +1672,29 @@
       $("auth-submit-btn").value = isSignupMode ? "signup" : "login";
       $("auth-switch-text").textContent = isSignupMode ? "Already have a profile?" : "Don't have a profile?";
       $("auth-mode-toggle").textContent = isSignupMode ? "Log In" : "Register";
-      $("country-wrap").hidden = !isSignupMode;
-      $("pw-hint").hidden = !isSignupMode;
-      note("");
+      $("country-wrap").hidden = !isSignupMode; $("pw-hint").hidden = !isSignupMode; note("");
     };
     $("pw-toggle").onclick = function () { var inp = $("auth-pw"); inp.type = inp.type === "password" ? "text" : "password"; };
 
     var here = location.origin + location.pathname;
     var viewPlansBtn = $("hero-view-plans");
-    if (viewPlansBtn) {
-      viewPlansBtn.addEventListener("click", function (e) {
-        e.preventDefault();
-        location.hash = "#plans";
-        show();
-      });
-    }
+    if (viewPlansBtn) { viewPlansBtn.addEventListener("click", function (e) { e.preventDefault(); location.hash = "#plans"; show(); }); }
 
     $("google").onclick = async function () { var r = await db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: here } }); if (r.error) note(r.error.message); };
     $("auth").onsubmit = async function (e) {
       e.preventDefault();
       var make = e.submitter && e.submitter.value === "signup";
       var raw = Object.fromEntries(new FormData(e.target));
-      var r = make
-        ? await db.auth.signUp({ email: raw.email, password: raw.password, options: { emailRedirectTo: here, data: { country: raw.country } } })
-        : await db.auth.signInWithPassword({ email: raw.email, password: raw.password });
-      if (r.error) note(r.error.message);
-      else { e.target.reset(); note(make && !r.data.session ? "Check your email to confirm your account." : ""); }
+      var r = make ? await db.auth.signUp({ email: raw.email, password: raw.password, options: { emailRedirectTo: here, data: { country: raw.country } } }) : await db.auth.signInWithPassword({ email: raw.email, password: raw.password });
+      if (r.error) note(r.error.message); else { e.target.reset(); note(make && !r.data.session ? "Check your email to confirm your account." : ""); }
     };
 
     function hydratePersonalDetails(user) {
-      var meta = (user && user.user_metadata) || {};
-      var saved = {};
+      var meta = (user && user.user_metadata) || {}, saved = {};
       try { saved = JSON.parse(localStorage.getItem("bitbud_profile_" + (user && user.id || "")) || "{}"); } catch (_) {}
-      $("p-first").value = saved.first_name || meta.first_name || "";
-      $("p-last").value = saved.last_name || meta.last_name || "";
-      $("p-dob").value = saved.dob || meta.dob || "";
-      $("p-country").value = saved.country || meta.country || "United States";
-      $("p-dial").value = saved.dial_code || meta.dial_code || "+1";
-      $("p-phone").value = saved.phone || meta.phone || "";
+      $("p-first").value = saved.first_name || meta.first_name || ""; $("p-last").value = saved.last_name || meta.last_name || "";
+      $("p-dob").value = saved.dob || meta.dob || ""; $("p-country").value = saved.country || meta.country || "United States";
+      $("p-dial").value = saved.dial_code || meta.dial_code || "+1"; $("p-phone").value = saved.phone || meta.phone || "";
       if (saved.first_name || meta.first_name) $("onboard-status").textContent = "Personal details saved";
     }
 
@@ -1816,60 +1706,34 @@
       try { localStorage.setItem("bitbud_profile_" + uid, JSON.stringify(data)); } catch (_) {}
       var up = await db.auth.updateUser({ data: data });
       if (up.error) { note(up.error.message); return; }
-      $("onboard-status").textContent = "Personal details saved";
-      pushNotification("Personal details updated.");
-      openDashTab("wallet");
+      $("onboard-status").textContent = "Personal details saved"; pushNotification("Personal details updated."); openDashTab("wallet");
     };
 
     $("signout").onclick = async function () { await db.auth.signOut(); setBrandLocked(false); location.reload(); };
 
     db.auth.onAuthStateChange(function (ev, s) {
-      var u = s && s.user;
-      currentUserId = u ? u.id : "";
-      setBrandLocked(!!u);
-      $("out").hidden = !!u;
-      $("in").hidden = !u;
-      $("who").textContent = u ? u.email : "";
+      var u = s && s.user; currentUserId = u ? u.id : ""; setBrandLocked(!!u);
+      $("out").hidden = !!u; $("in").hidden = !u; $("who").textContent = u ? u.email : "";
       $("wallet-code").textContent = "W" + (u ? u.id.replace(/\D/g, "").slice(0, 8).padEnd(8, "9") : "10962593") + "USD";
       $("hdr-cta").textContent = u ? "My account" : "Get started";
-      if (u) {
-        hydratePersonalDetails(u);
-        syncWalletFromSupabase(u.id);
-        renderAllocations();
-        showFloatingFundBanner();
-        renderAllDiscover();
-      } else {
-        clearTimeout(floatingBannerTimer);
-        $("floating-fund-banner").hidden = true;
-      }
+      if (u) { hydratePersonalDetails(u); syncWalletFromSupabase(u.id); renderAllocations(); showFloatingFundBanner(); renderAllDiscover(); }
+      else { clearTimeout(floatingBannerTimer); $("floating-fund-banner").hidden = true; }
 
       var nextHash = "";
-      try {
-        nextHash = sessionStorage.getItem("bitbud_after_auth") || "";
-        if (u && nextHash) sessionStorage.removeItem("bitbud_after_auth");
-      } catch (_) {}
-
+      try { nextHash = sessionStorage.getItem("bitbud_after_auth") || ""; if (u && nextHash) sessionStorage.removeItem("bitbud_after_auth"); } catch (_) {}
       if (u && nextHash === "#signup:deposit") {
-        var savedAmt = "";
-        try { savedAmt = sessionStorage.getItem("bitbud_deposit_amount") || ""; } catch (_) {}
+        var savedAmt = ""; try { savedAmt = sessionStorage.getItem("bitbud_deposit_amount") || ""; } catch (_) {}
         if (savedAmt) applyDepositAmount(savedAmt);
-        location.hash = "#signup";
-        show();
-        openDashTab("deposit");
+        location.hash = "#signup"; show(); openDashTab("deposit");
       } else if (u && location.search.includes("code=")) {
-        history.replaceState(null, "", here + (nextHash || "#signup"));
-        show();
+        history.replaceState(null, "", here + (nextHash || "#signup")); show();
       } else if (u && nextHash === "#plans") {
         location.hash = "#plans";
       }
     });
 
     load();
-    db.auth.getSession().then(function (r) {
-      var s = r && r.data && r.data.session;
-      setBrandLocked(!!s);
-      if (s) panel();
-    });
+    db.auth.getSession().then(function (r) { var s = r && r.data && r.data.session; setBrandLocked(!!s); if (s) panel(); });
   }
 </script>
 </body>
