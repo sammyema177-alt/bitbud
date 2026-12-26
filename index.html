@@ -447,6 +447,96 @@
     .deposit-summary { display: flex; justify-content: space-between; align-items: baseline; padding-top: 0.75rem; border-top: 1px solid var(--line); }
     .deposit-status { font-size: 0.88rem; color: var(--g-hover); font-weight: 600; min-height: 1.25rem; }
     .deposit-status.err { color: var(--accent-red); }
+
+    /* Animated Coming Soon state for Transfer */
+    .coming-soon-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 16px;
+      padding: clamp(2rem, 5vw, 3.25rem) 1.5rem;
+      background:
+        radial-gradient(520px 220px at 50% -10%, rgba(16, 185, 129, 0.18), transparent 70%),
+        var(--bg-alt);
+      text-align: center;
+      display: grid;
+      justify-items: center;
+      gap: 0.9rem;
+    }
+    .cs-orbit {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      display: grid;
+      place-items: center;
+    }
+    .cs-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      border-top-color: var(--g);
+      border-right-color: rgba(56, 189, 248, 0.65);
+      animation: cs-spin 2.8s linear infinite;
+    }
+    .cs-pulse {
+      position: absolute;
+      inset: 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      animation: cs-breathe 2.2s ease-in-out infinite;
+    }
+    .cs-icon {
+      position: relative;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--g-hover);
+    }
+    .cs-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--g-hover);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .cs-dots::after {
+      content: "";
+      display: inline-block;
+      width: 1.4em;
+      text-align: left;
+      animation: cs-dots 1.4s steps(4, end) infinite;
+    }
+    .cs-title { margin: 0; font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; letter-spacing: -0.02em; }
+    .cs-copy { margin: 0; max-width: 44ch; color: var(--mute); font-size: 0.96rem; }
+    .cs-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.35rem; }
+    .cs-enter { animation: cs-rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    @keyframes cs-spin { to { transform: rotate(360deg); } }
+    @keyframes cs-breathe {
+      0%, 100% { transform: scale(0.92); opacity: 0.65; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+    @keyframes cs-dots {
+      0% { content: ""; }
+      25% { content: "."; }
+      50% { content: ".."; }
+      75% { content: "..."; }
+    }
+    @keyframes cs-rise {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cs-ring, .cs-pulse, .cs-dots::after, .cs-enter { animation: none !important; }
+    }
+
     @media (max-width: 900px) { .dash-shell, .auth-modal, .grid-2, .deposit-shell, .signals-grid { grid-template-columns: 1fr; } .dash-rail { position: static; } }
 
     /* Footer */
@@ -880,43 +970,32 @@
             </div>
           </div>
 
-          <!-- Transfer Tab -->
+          <!-- Transfer Tab (Coming Soon) -->
           <div id="dash-tab-transfer" class="dash-card" hidden>
             <div class="dash-card-head">
               <div>
                 <h2 style="margin:0;">Transfer</h2>
                 <span class="dash-wallet-id">Move funds between your wallet and plan allocations</span>
               </div>
-              <span class="deposit-pill">Instant ledger</span>
+              <span class="deposit-pill">In development</span>
             </div>
 
-            <form id="transfer-form" class="deposit-box">
-              <div class="grid-2">
-                <div class="auth-field">
-                  <label for="t-from">From</label>
-                  <select id="t-from">
-                    <option value="Wallet" selected>BitBud Wallet (USD)</option>
-                    <option value="Starter Allocation">Starter Allocation</option>
-                  </select>
-                </div>
-                <div class="auth-field">
-                  <label for="t-to">To</label>
-                  <select id="t-to">
-                    <option value="Starter Allocation" selected>Starter Allocation</option>
-                    <option value="Growth Allocation">Growth Allocation</option>
-                    <option value="Wallet">BitBud Wallet (USD)</option>
-                  </select>
-                </div>
+            <div class="coming-soon-card" id="transfer-coming-soon">
+              <div class="cs-orbit" aria-hidden="true">
+                <div class="cs-ring"></div>
+                <div class="cs-pulse"></div>
+                <span class="cs-icon">⇅</span>
               </div>
-
-              <div class="auth-field">
-                <label for="t-amount">Transfer Amount (USD)</label>
-                <input id="t-amount" type="number" min="10" step="0.01" value="50" required>
+              <span class="cs-badge">Coming Soon<span class="cs-dots"></span></span>
+              <h3 class="cs-title">Instant Wallet &amp; Plan Transfers</h3>
+              <p class="cs-copy">
+                Direct transfers between your BitBud wallet and plan allocations are on the way with ledger-backed confirmation.
+              </p>
+              <div class="cs-actions">
+                <button class="btn" type="button" id="cs-go-wallet">Back to Wallet</button>
+                <button class="btn-soft" type="button" id="cs-go-deposit">Fund Wallet</button>
               </div>
-
-              <div id="transfer-status" class="deposit-status" role="status"></div>
-              <button class="btn" type="submit">Submit transfer</button>
-            </form>
+            </div>
           </div>
 
           <!-- Discover Tab inside Dashboard -->
@@ -1614,6 +1693,14 @@
       $("dash-tab-transfer").hidden = tab !== "transfer";
       $("dash-tab-discover").hidden = tab !== "discover";
       $("dash-tab-profile").hidden = tab !== "profile";
+      if (tab === "transfer") {
+        var cs = $("transfer-coming-soon");
+        if (cs) {
+          cs.classList.remove("cs-enter");
+          void cs.offsetWidth;
+          cs.classList.add("cs-enter");
+        }
+      }
       if (tab === "spread") requestAnimationFrame(function () { drawDualAxisChart($("dash-spread-canvas"), signals[0], spreadTf); });
     }
     document.querySelectorAll(".dash-nav-btn[data-tab]").forEach(function (btn) { btn.onclick = function () { openDashTab(btn.getAttribute("data-tab")); }; });
@@ -1621,6 +1708,8 @@
     $("btn-fund").onclick = function () { openDashTab("deposit"); };
     $("btn-withdraw").onclick = function () { openDashTab("withdraw"); };
     $("btn-transfer").onclick = function () { openDashTab("transfer"); };
+    $("cs-go-wallet").onclick = function () { openDashTab("wallet"); };
+    $("cs-go-deposit").onclick = function () { openDashTab("deposit"); };
     $("toggle-tx-btn").onclick = function () { $("tx-list").hidden = !$("tx-list").hidden; };
 
     document.querySelectorAll(".method-btn[data-method]").forEach(function (btn) {
@@ -1669,25 +1758,6 @@
       }
       $("withdraw-status").className = "deposit-status";
       $("withdraw-status").textContent = "Recorded $" + amt.toFixed(2) + " USD withdrawal via " + selectedWMethod + ".";
-    };
-
-    $("transfer-form").onsubmit = function (e) {
-      e.preventDefault();
-      var amt = Number($("t-amount").value || 0);
-      var from = $("t-from").value, to = $("t-to").value;
-      if (!(amt > 0) || from === to) return;
-      if (from === "Wallet") {
-        var ok = addTx("Transfer to " + to, -amt);
-        if (!ok) {
-          $("transfer-status").className = "deposit-status err";
-          $("transfer-status").textContent = "Insufficient wallet balance to transfer.";
-          return;
-        }
-      } else {
-        pushNotification("Transfer recorded: $" + amt.toFixed(2) + " USD from " + from + " to " + to + ".");
-      }
-      $("transfer-status").className = "deposit-status";
-      $("transfer-status").textContent = "Transferred $" + amt.toFixed(2) + " USD from " + from + " to " + to + ".";
     };
 
     $("tab-active-accts").onclick = function () { showPreviewTiers = false; $("tab-active-accts").classList.add("on"); $("tab-demo-accts").classList.remove("on"); renderAllocations(); };
