@@ -186,7 +186,7 @@
     section.page.on { display: block; }
     section#home.page, section#about.page, section#contact.page { padding-block: 0; }
 
-    /* About Us */
+    /* About Us (FxPro-inspired editorial layout, BitBud-only) */
     .about-hero {
       position: relative;
       min-height: clamp(340px, 48vw, 500px);
@@ -266,7 +266,7 @@
     .about-card p { margin: 0; color: var(--mute); font-size: 0.92rem; }
     @media (max-width: 820px) { .about-story { grid-template-columns: 1fr; } }
 
-    /* Contact Us layout & animations */
+    /* FxPro-inspired Contact Us layout & animations (BitBud-only) */
     .contact-hero {
       padding-block: 2.25rem 2.25rem;
       animation: contact-rise 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -819,7 +819,7 @@
     <details><summary>How do I avoid scams?</summary><p>Be cautious of pressure to act fast or anyone asking for your password or login code.</p></details>
   </section>
 
-  <!-- ABOUT -->
+  <!-- ABOUT (FxPro-inspired About Us layout adapted for BitBud) -->
   <section id="about" class="page">
     <div class="about-hero">
       <img id="about-hero-img" src="./pit-crew-frame.jpg" alt="Overhead pit-lane execution crew in coordinated motion" onerror="this.style.display='none'">
@@ -889,7 +889,7 @@
     <details><summary>Which coins are supported?</summary><p>Bitcoin (BTC), Ethereum (ETH), and USD Coin (USDC).</p></details>
   </section>
 
-  <!-- CONTACT -->
+  <!-- CONTACT (FxPro-inspired Contact Us layout & animations, BitBud-only) -->
   <section id="contact" class="page">
     <div class="w contact-hero">
       <div class="contact-crumb"><a href="#home">Home</a> · Contact Us</div>
@@ -1407,23 +1407,6 @@
     var plans = [], currentUserId = "", showPreviewTiers = false, selectedMethod = "Credit/Debit Card", selectedWMethod = "USDT", discoverCat = "Popular", spreadTf = "MAX";
     var floatingBannerTimer = null;
 
-    var hdrCta = $("hdr-cta");
-    if (hdrCta) {
-      hdrCta.addEventListener("click", async function (e) {
-        e.preventDefault();
-        var res = await db.auth.getSession();
-        var loggedIn = !!(res && res.data && res.data.session);
-        if (loggedIn) {
-          location.hash = "#plans";
-          show();
-        } else {
-          try { sessionStorage.setItem("bitbud_after_auth", "#plans"); } catch (_) {}
-          location.hash = "#signup";
-          show();
-        }
-      });
-    }
-
     function showFloatingFundBanner() {
       var banner = $("floating-fund-banner");
       if (!banner) return;
@@ -1842,7 +1825,7 @@
       var u = s && s.user; currentUserId = u ? u.id : ""; setBrandLocked(!!u);
       $("out").hidden = !!u; $("in").hidden = !u; $("who").textContent = u ? u.email : "";
       $("wallet-code").textContent = "W" + (u ? u.id.replace(/\D/g, "").slice(0, 8).padEnd(8, "9") : "10962593") + "USD";
-      $("hdr-cta").textContent = u ? "Investment plans" : "Register";
+      $("hdr-cta").textContent = u ? "My account" : "Get started";
       if (u) { hydratePersonalDetails(u); syncWalletFromSupabase(u.id); renderAllocations(); showFloatingFundBanner(); renderAllDiscover(); }
       else { clearTimeout(floatingBannerTimer); $("floating-fund-banner").hidden = true; }
 
@@ -1853,9 +1836,9 @@
         if (savedAmt) applyDepositAmount(savedAmt);
         location.hash = "#signup"; show(); openDashTab("deposit");
       } else if (u && location.search.includes("code=")) {
-        history.replaceState(null, "", here + (nextHash || "#plans")); show();
+        history.replaceState(null, "", here + (nextHash || "#signup")); show();
       } else if (u && nextHash === "#plans") {
-        location.hash = "#plans"; show();
+        location.hash = "#plans";
       }
     });
 
