@@ -77,7 +77,9 @@ export default async function handler(req, res) {
 
     const upstream = await fetch(targetUrl, fetchOptions);
     const text = await upstream.text();
-
+if (!upstream.ok) {
+  console.error("TW_UPSTREAM_ERROR", upstream.status, text);
+}
     let parsed;
     try {
       parsed = JSON.parse(text);
