@@ -9,13 +9,15 @@ const ALLOWED_ROUTES = {
   "domains": { method: "GET", path: "/amber-api/v1/domains" }
 };
 
-function buildCanonicalQuery(params) {
+function buildSortedQuery(params) {
+  const entries = Object.entries(params || {})
+    .filter(([, value]) => value !== undefined && value !== null && value !== "")
+    .sort(([a], [b]) => a.localeCompare(b));
+
   const searchParams = new URLSearchParams();
-  Object.entries(params || {}).forEach(([key, value]) => {
-    if (value !== undefined && value !== null && value !== "") {
-      searchParams.append(key, String(value));
-    }
-  });
+  for (const [key, value] of entries) {
+    searchParams.append(key, String(value));
+  }
   return searchParams.toString();
 }
 
@@ -48,7 +50,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "Unsupported action" });
     }
 
-    const query = route.method === "GET" ? buildCanonicalQuery(body.params || {}) : "";
+    const query = route.method === "GET" ? buildSortedQuery(body.params || {}) : "";
     const nonce = crypto.randomUUID();
     const date = new Date().toUTCString();
     const signature = signRequest({
@@ -77,9 +79,23 @@ export default async function handler(req, res) {
 
     const upstream = await fetch(targetUrl, fetchOptions);
     const text = await upstream.text();
-if (!upstream.ok) {
-  console.error("TW_UPSTREAM_ERROR", upstream.status, text);
-}
+
+    if (upstream.status === 403) {
+      console.error("TW_403_DEBUG", {
+        action,
+        method: route.method,
+        path: route.path,
+        query,
+        credentialPrefix: `${accessId.slice(0, 6)}...`,
+        nonce,
+        date,
+        targetUrl,
+        body: text
+      });
+    } else if (!upstream.ok) {
+      console.error("TW_UPSTREAM_ERROR", upstream.status, text);
+    }
+
     let parsed;
     try {
       parsed = JSON.parse(text);
