@@ -442,7 +442,7 @@
     }
     .news-card:hover { border-color: var(--g); transform: translateY(-2px); }
 
-    /* Trust Wallet Agent Search Panel */
+    /* Trust Wallet Agent Search & Route Preview Panels */
     .agent-search {
       margin-top: 1.5rem;
       border: 1px solid var(--line);
@@ -830,6 +830,50 @@
       </form>
       <p id="bitbud-search-status" class="dash-wallet-id" style="margin:0;" role="status"></p>
       <ul id="bitbud-search-results" class="agent-search-results"></ul>
+    </section>
+
+    <section id="bitbud-agent-route" class="agent-search" aria-label="Trust Wallet Swap Route Preview">
+      <h3>Swap Route Preview</h3>
+      <form id="bitbud-route-form" class="agent-search-form">
+        <input
+          id="bitbud-route-from-chain"
+          type="number"
+          value="60"
+          placeholder="From chain ID (e.g. 60)"
+          required
+        >
+        <input
+          id="bitbud-route-from-token"
+          type="text"
+          value="0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+          placeholder="From token address (or native)"
+          required
+        >
+        <input
+          id="bitbud-route-to-chain"
+          type="number"
+          value="60"
+          placeholder="To chain ID (e.g. 60)"
+          required
+        >
+        <input
+          id="bitbud-route-to-token"
+          type="text"
+          value="0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+          placeholder="To token address (or native)"
+          required
+        >
+        <input
+          id="bitbud-route-amount"
+          type="text"
+          value="1000000"
+          placeholder="Amount (smallest units)"
+          required
+        >
+        <button class="btn" type="submit">Preview Route</button>
+      </form>
+      <p id="bitbud-route-status" class="dash-wallet-id" style="margin:0;" role="status"></p>
+      <pre id="bitbud-route-output" class="agent-search-results" style="overflow:auto;padding:0.75rem;border-radius:10px;background:var(--bg-alt);border:1px solid var(--line);" hidden></pre>
     </section>
   </section>
 
@@ -1975,6 +2019,56 @@
           .join("");
       } catch (err) {
         statusEl.textContent = err.message || "Search failed.";
+      }
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    const form = document.getElementById("bitbud-route-form");
+    const fromChainEl = document.getElementById("bitbud-route-from-chain");
+    const fromTokenEl = document.getElementById("bitbud-route-from-token");
+    const toChainEl = document.getElementById("bitbud-route-to-chain");
+    const toTokenEl = document.getElementById("bitbud-route-to-token");
+    const amountEl = document.getElementById("bitbud-route-amount");
+    const statusEl = document.getElementById("bitbud-route-status");
+    const outputEl = document.getElementById("bitbud-route-output");
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (typeof window.callBitbudAgent !== "function") {
+        statusEl.textContent = "Agent helper is not loaded.";
+        return;
+      }
+
+      statusEl.textContent = "Fetching swap route...";
+      outputEl.hidden = true;
+      outputEl.textContent = "";
+
+      const payload = {
+        fromChainId: Number(fromChainEl.value),
+        fromTokenAddress: fromTokenEl.value.trim(),
+        toChainId: Number(toChainEl.value),
+        toTokenAddress: toTokenEl.value.trim(),
+        amount: amountEl.value.trim(),
+      };
+
+      try {
+        const data = await window.callBitbudAgent({
+          action: "route",
+          payload,
+        });
+
+        const quote = data?.quote || data?.data || data;
+        const outAmount = quote?.toAmount || quote?.outputAmount || quote?.amountOut;
+        statusEl.textContent = outAmount
+          ? `Route ready · Estimated output: ${outAmount}`
+          : "Route response received.";
+        outputEl.textContent = JSON.stringify(data, null, 2);
+        outputEl.hidden = false;
+      } catch (err) {
+        statusEl.textContent = err.message || "Route preview failed.";
       }
     });
   })();
