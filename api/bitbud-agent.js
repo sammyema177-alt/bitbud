@@ -1,5 +1,32 @@
 import crypto from "crypto";
 
+const BASE_URL = "https://tws.trustwallet.com";
+
+const ALLOWED_ROUTES = {
+  "search-assets": { method: "GET", path: "/v1/search/assets" },
+  "route": { method: "POST", path: "/amber-api/v1/route" },
+  "route-step": { method: "POST", path: "/amber-api/v1/route/step" },
+  "domains": { method: "GET", path: "/amber-api/v1/domains" }
+};
+
+function buildCanonicalQuery(params) {
+  const searchParams = new URLSearchParams();
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== "") {
+      searchParams.append(key, String(value));
+    }
+  });
+  return searchParams.toString();
+}
+
+function signRequest({ secret, method, path, query, credentialId, nonce, date }) {
+  const signingString = [method, path, query, credentialId, nonce, date].join(";");
+  return crypto
+    .createHmac("sha256", secret)
+    .update(signingString)
+    .digest("base64");
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -14,23 +41,52 @@ export default async function handler(req, res) {
 
   try {
     const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
-    const timestamp = Date.now().toString();
-    const payload = JSON.stringify(body);
+    const action = body.action || "search-assets";
+    const route = ALLOWED_ROUTES[action];
 
-    // HMAC-SHA256 signature generated safely on the server
-    const signature = crypto
-      .createHmac("sha256", hmacSecret)
-      .update(`${timestamp}.${payload}`)
-      .digest("hex");
+    if (!route) {
+      return res.status(400).json({ error: "Unsupported action" });
+    }
 
-    return res.status(200).json({
-      ok: true,
-      message: "api/bitbud-agent.js is live and reading Vercel credentials",
-      timestamp,
-      accessIdConfigured: Boolean(accessId),
-      signaturePreview: signature.slice(0, 12) + "..."
+    const query = route.method === "GET" ? buildCanonicalQuery(body.params || {}) : "";
+    const nonce = crypto.randomUUID();
+    const date = new Date().toUTCString();
+    const signature = signRequest({
+      secret: hmacSecret,
+      method: route.method,
+      path: route.path,
+      query,
+      credentialId: accessId,
+      nonce,
+      date
     });
+
+    const targetUrl = `${BASE_URL}${route.path}${query ? `?${query}` : ""}`;
+    const headers = {
+      "X-TW-CREDENTIAL": accessId,
+      "X-TW-NONCE": nonce,
+      "X-TW-DATE": date,
+      "Authorization": `HMAC-SHA256 Signature=${signature}`
+    };
+
+    const fetchOptions = { method: route.method, headers };
+    if (route.method === "POST") {
+      headers["Content-Type"] = "application/json";
+      fetchOptions.body = JSON.stringify(body.payload || {});
+    }
+
+    const upstream = await fetch(targetUrl, fetchOptions);
+    const text = await upstream.text();
+
+    let parsed;
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      parsed = { raw: text };
+    }
+
+    return res.status(upstream.status).json(parsed);
   } catch (err) {
-    return res.status(400).json({ error: err.message || "Invalid request" });
+    return res.status(500).json({ error: err.message || "Upstream request failed" });
   }
 }
