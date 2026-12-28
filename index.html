@@ -186,7 +186,7 @@
     section.page.on { display: block; }
     section#home.page, section#about.page, section#contact.page { padding-block: 0; }
 
-    /* About Us (FxPro-inspired editorial layout, BitBud-only) */
+    /* About Us */
     .about-hero {
       position: relative;
       min-height: clamp(340px, 48vw, 500px);
@@ -266,7 +266,7 @@
     .about-card p { margin: 0; color: var(--mute); font-size: 0.92rem; }
     @media (max-width: 820px) { .about-story { grid-template-columns: 1fr; } }
 
-    /* FxPro-inspired Contact Us layout & animations (BitBud-only) */
+    /* Contact */
     .contact-hero {
       padding-block: 2.25rem 2.25rem;
       animation: contact-rise 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -441,6 +441,49 @@
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
     .news-card:hover { border-color: var(--g); transform: translateY(-2px); }
+
+    /* Trust Wallet Agent Search Panel */
+    .agent-search {
+      margin-top: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--bg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 0.85rem;
+    }
+    .agent-search h3 { margin: 0; font-size: 1.08rem; }
+    .agent-search-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    .agent-search-form input,
+    .agent-search-form select {
+      padding: 0.58rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg-alt);
+      color: var(--ink);
+      font: inherit;
+    }
+    .agent-search-form input { flex: 1 1 220px; }
+    .agent-search-results {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .agent-search-results li {
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
 
     /* Dual-axis spread chart frame */
     .spread-frame {
@@ -768,6 +811,26 @@
       <a class="btn" href="#signup">Open Wallet</a>
     </div>
     <div id="discover-mount"></div>
+
+    <section id="bitbud-agent-search" class="agent-search" aria-label="Trust Wallet Asset Search">
+      <h3>Trust Wallet Asset Search</h3>
+      <form id="bitbud-search-form" class="agent-search-form">
+        <input
+          id="bitbud-search-query"
+          type="text"
+          placeholder="Search token (e.g., USDC, ETH)"
+          required
+        >
+        <select id="bitbud-search-network" aria-label="Network">
+          <option value="60">Ethereum (60)</option>
+          <option value="">All chains</option>
+          <option value="56">BNB Chain (56)</option>
+        </select>
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <p id="bitbud-search-status" class="dash-wallet-id" style="margin:0;" role="status"></p>
+      <ul id="bitbud-search-results" class="agent-search-results"></ul>
+    </section>
   </section>
 
   <!-- HOW IT WORKS -->
@@ -819,7 +882,7 @@
     <details><summary>How do I avoid scams?</summary><p>Be cautious of pressure to act fast or anyone asking for your password or login code.</p></details>
   </section>
 
-  <!-- ABOUT (FxPro-inspired About Us layout adapted for BitBud) -->
+  <!-- ABOUT -->
   <section id="about" class="page">
     <div class="about-hero">
       <img id="about-hero-img" src="./pit-crew-frame.jpg" alt="Overhead pit-lane execution crew in coordinated motion" onerror="this.style.display='none'">
@@ -889,7 +952,7 @@
     <details><summary>Which coins are supported?</summary><p>Bitcoin (BTC), Ethereum (ETH), and USD Coin (USDC).</p></details>
   </section>
 
-  <!-- CONTACT (FxPro-inspired Contact Us layout & animations, BitBud-only) -->
+  <!-- CONTACT -->
   <section id="contact" class="page">
     <div class="w contact-hero">
       <div class="contact-crumb"><a href="#home">Home</a> · Contact Us</div>
@@ -1845,6 +1908,76 @@
     load();
     db.auth.getSession().then(function (r) { var s = r && r.data && r.data.session; setBrandLocked(!!s); if (s) panel(); });
   }
+</script>
+
+<script>
+  (function () {
+    const form = document.getElementById("bitbud-search-form");
+    const queryInput = document.getElementById("bitbud-search-query");
+    const networkSelect = document.getElementById("bitbud-search-network");
+    const statusEl = document.getElementById("bitbud-search-status");
+    const resultsEl = document.getElementById("bitbud-search-results");
+
+    let lastRequestAt = 0;
+
+    async function callBitbudAgent(payload) {
+      const now = Date.now();
+      const waitMs = Math.max(0, 1100 - (now - lastRequestAt));
+      if (waitMs > 0) {
+        await new Promise((r) => setTimeout(r, waitMs));
+      }
+      lastRequestAt = Date.now();
+
+      const res = await fetch("/api/bitbud-agent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data?.error?.message || data?.error || `Request failed (${res.status})`);
+      }
+      return data;
+    }
+
+    window.callBitbudAgent = callBitbudAgent;
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const query = queryInput.value.trim();
+      if (!query) return;
+
+      statusEl.textContent = "Searching...";
+      resultsEl.innerHTML = "";
+
+      try {
+        const params = { query, limit: 5 };
+        if (networkSelect.value) params.networks = networkSelect.value;
+
+        const data = await callBitbudAgent({
+          action: "search-assets",
+          params,
+        });
+
+        const docs = Array.isArray(data?.docs) ? data.docs : [];
+        if (!docs.length) {
+          statusEl.textContent = "No matching assets found.";
+          return;
+        }
+
+        statusEl.textContent = `Found ${docs.length} asset(s):`;
+        resultsEl.innerHTML = docs
+          .map((asset) => {
+            const price = typeof asset.price === "number" ? `$${asset.price}` : "N/A";
+            return `<li><strong>${asset.symbol || "TOKEN"}</strong> — ${asset.name || "Unknown"} (${asset.type || "native"}) · ${price}</li>`;
+          })
+          .join("");
+      } catch (err) {
+        statusEl.textContent = err.message || "Search failed.";
+      }
+    });
+  })();
 </script>
 </body>
 </html>
